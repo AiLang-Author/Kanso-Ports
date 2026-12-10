@@ -173,31 +173,25 @@ BUILD_PREREQUIRES="
 
 BUILD()
 {
-	unzip -o $portDir/additional-files/haikuicons.zip -d $sourceDir
-
 	autoreconf
 
 	export BUILDCC=gcc
-	export CFLAGS="-lgnu -lnetwork -O2"
-	export CXXFLAGS="-lgnu -lnetwork -O2"
 
 	runConfigure --omit-dirs binDir ./configure \
 		--bindir="$commandBinDir" \
 		--disable-rpath \
-		--with-default-font=`finddir B_SYSTEM_FONTS_DIRECTORY`/ttfonts/NotoMono-Regular.ttf \
-		--with-default-font-family=Sans \
-		--with-default-monospace-font-family=Monospace \
 		--disable-dependency-tracking \
 		--disable-static \
 		--enable-run-as-root \
 		--disable-update-check \
 		--enable-fast-install \
-		--enable-lua
+		--enable-lua \
+		--disable-alsa \
+		--disable-pulse \
+		--disable-oss \
+		--disable-jack
 
 	make $jobArgs
-
-	cd haiku
-	gcc VLCLauncher.cpp -lbe -o "VLC media player"
 }
 
 INSTALL()
@@ -208,38 +202,8 @@ INSTALL()
 	rm -rf $binDir/{cvlc,qvlc,rvlc,vlc-wrapper}
 	find $libDir -name '*.la' -delete
 
-	mkdir -p $appsDir
-	cp "haiku/VLC media player" $appsDir
 	mv $commandBinDir/vlc $commandBinDir/VLC
 	ln -s $commandBinDir/VLC $commandBinDir/vlc
-
-	local APP_SIGNATURE="application/x-vnd.vlc"
-	local MAJOR="`echo "$portVersion" | cut -d. -f1`"
-	local MIDDLE="`echo "$portVersion" | cut -d. -f2`"
-	local MINOR="`echo "$portVersion" | cut -d. -f3`"
-	local LONG_INFO="$SUMMARY"
-	sed \
-		-e "s|@APP_SIGNATURE@|$APP_SIGNATURE|" \
-		-e "s|@MAJOR@|$MAJOR|" \
-		-e "s|@MIDDLE@|$MIDDLE|" \
-		-e "s|@MINOR@|$MINOR|" \
-		-e "s|@LONG_INFO@|$LONG_INFO|" \
-		$portDir/additional-files/vlc.rdef.in > vlc.rdef
-
-	addResourcesToBinaries vlc.rdef $commandBinDir/VLC
-
-	local APP_SIGNATURE="application/x-vnd.vlc-launcher"
-	sed \
-		-e "s|@APP_SIGNATURE@|$APP_SIGNATURE|" \
-		-e "s|@MAJOR@|$MAJOR|" \
-		-e "s|@MIDDLE@|$MIDDLE|" \
-		-e "s|@MINOR@|$MINOR|" \
-		-e "s|@LONG_INFO@|$LONG_INFO|" \
-		$portDir/additional-files/vlc_launcher.rdef.in > vlc_launcher.rdef
-
-	addResourcesToBinaries vlc_launcher.rdef "$appsDir/VLC media player"
-
-	addAppDeskbarSymlink "$appsDir/VLC media player"
 
 	prepareInstalledDevelLibs \
 		libvlc \
