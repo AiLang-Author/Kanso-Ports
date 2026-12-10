@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 103 green, 6 yellow, 15 red, 12 not started.
+Counts: 105 green, 6 yellow, 15 red, 10 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -105,6 +105,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | peek | green | haiku-apps | 1000 | Free image browser and viewer | `time` needs `<ctime>`. The mouse actions are `long` and are passed to `Set` as `int32`. `B_BACKGROUND_ERASE_TEXT` is `B_BACKGROUND_TEXT_OUTLINE`. `FindData` writes the byte count as `ssize_t`. `ViewImage.cpp` is not in the Makefile. Sources are in `src/renku/apps/peek`, output name `Peek`. |
 | ponpokodiff | green | haiku-apps | 1000 | A tool to compare text files | Node-monitor `device` and `node` are read as `int32` and `int64`. `DiffData.h` includes `Path.h`. `TextFileFilter.cpp` includes `string.h`. `DirectoryData.cpp` is not in the upstream Makefile and is excluded. Sources are in `src/renku/apps/ponpokodiff`. |
 | ppviewer | green | haiku-apps | 1000 | Decrypts your PowerPacker encrypted files | `ppcrack.c` is a separate program and is not in the build. Sources are in `src/renku/apps/ppviewer`, output name `ppviewer`. |
+| qscope | green | haiku-apps | 1000 | A triggered oscilloscope application | `<MediaKit.h>` is `<MediaDefs.h>`. The subscriber, the DAC stream, and the ADC stream are in the sources. `FindMessage` uses the index overload. Sources are in `src/renku/apps/qscope`, output name `QScope`. |
 | quicklaunch | green | haiku-apps | 100 | A tool to quickly start any installed application | No source change. The Deskbar replicant is compiled into the executable, which is what the upstream Makefile does. Sources are in `src/renku/apps/quicklaunch`. |
 | randomizer | green | haiku-apps | 1000 | A random character sequence generator | No source change. Sources are in `src/renku/apps/randomizer`. |
 | rawaes | green | haiku-apps | 1000 | Command-line encryption utility | The `be/` include prefix is dropped. `using namespace std` made Gladman's `byte` collide with `std::byte`, so the file names `std::cout` and `std::endl`. Sources are in `src/renku/apps/rawaes`, output name `rawaes`. |
@@ -130,6 +131,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | unicode_input_method | green | haiku-misc | 1000 | Unicode input method for Haiku | The input method compiles. Sources are in `src/renku/apps/unicode_input_method`. |
 | universalscroller | green | haiku-misc | 1000 | Enhanced input methods for BeOS and Haiku | The preferences application and the filter compile. `be/support/TypeConstants.h` is `<TypeConstants.h>`. Sources are in `src/renku/apps/universalscroller`. |
 | vcardpeople | green | haiku-misc | 1000 | Utilities to convert between VCard and BeOS 'Person' files | Two programs, `people2vcard` and `vcard2people`. Sources are in `src/renku/apps/vcardpeople`. |
+| virtualbelive | green | haiku-apps | 1000 | A basic video editing software | `<MediaKit.h>` is the public media headers. `media/`, `support/`, and `kernel/OS.h` are those headers. `list.h` is `<List.h>`. `AddOn` takes `int32*`. `VideoProducer.cpp`, `TrackView.cpp`, and `NodeParameterHandler.cpp` are not in the makefile. Sources are in `src/renku/apps/virtualbelive`, output name `VirtualBeLive`. |
 | vision | green | haiku-apps | 1000 | A fast and full-featured native IRC client | The old `app/`, `interface/`, and `storage/` prefixes are the public headers. Linux `fd_set` is a typedef, so the `struct` keyword is gone. `VERSION_STRING` is `0.10.6`. The Lua test scripts are not in the makefile. Sources are in `src/renku/apps/vision`, output name `Vision`. |
 | vncviewer | green | haiku-apps | 1000 | VNC Viewer for BeOS and Haiku | Little-endian x86 uses the Intel pixel swap. `FindInt32` takes `int32*`. Non-blocking reads use `O_NONBLOCK`. The zlib client is not in the makefile. Sources are in `src/renku/apps/vncviewer`, output name `VNCViewer`. |
 | vwget | green | haiku-apps | 300 | A visual version for GNU's wget | Haiku window over `wget`. The upstream app is not imported. Sources are in `src/renku/apps/vwget`, output name `VWGet`. |
@@ -168,7 +170,5 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | midikeyboard | not started | haiku-apps | 1000 | An on-screen MIDI Keyboard |  |
 | nanodot | not started | haiku-apps | 1000 | A minimal pattern-based MIDI sequencer |  |
 | q | not started | haiku-apps | 1000 | An interactive 'analogue' synth sequencer |  |
-| qscope | not started | haiku-apps | 1000 | A triggered oscilloscope application |  |
 | samedi | not started | haiku-apps | 1000 | Play back audio samples via MIDI |  |
 | sidplayer | not started | haiku-apps | 1000 | A replayer program for C64 music (SID tunes) for Haiku and Unix |  |
-| virtualbelive | not started | haiku-apps | 1000 | A basic video editing software |  |
