@@ -18,14 +18,14 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 81 green, 5 yellow, 19 red, 45 not started.
+Counts: 82 green, 5 yellow, 18 red, 45 not started.
 
-Triage of the 19 red rows. Leave a group alone until the missing piece exists.
+Triage of the 18 red rows. Leave a group alone until the missing piece exists.
 
 - Game kit, parked: babybe, bemines, bespider, bshisen, lightsoff, minesweeper, organizer, scoundrel, timebomb, wakeup.
 - Decorators, parked: hakidecors. The decorator add-on uses private app_server types.
 - Device publisher still to do: drive_encryption is the disk locker (TrueCrypt), not the CD player. It stays skipped. Linux already opens those volumes with `cryptsetup --type tcrypt`.
-- Tried again and still red: batchrename, catkeyseditor, eventual, querywatcher, stylededitplus, taskmanager, thememanager. The note on the row is the first error.
+- Tried again and still red: catkeyseditor, eventual, querywatcher, stylededitplus, taskmanager, thememanager. The note on the row is the first error.
 
 The not-started rows are media and network clients, screensavers, and the large applications, plus LnLauncher, which stays unported.
 
@@ -45,6 +45,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | backup | green | haiku-apps | 1000 | A backup application for Haiku | No source change. Sources are in `src/renku/apps/backup`. |
 | bafx | green | haiku-apps | 1000 | A file manager for Haiku | `kernel/fs_attr.h` is the flat `<fs_attr.h>`. `struct tm` needs `<ctime>`. A missing file reports `B_ENTRY_NOT_FOUND`. Sources are in `src/renku/apps/bafx`. |
 | bamkeys | green | haiku-apps | 1000 | Spatially map your display to navigate windows with the keyboard | The preflet and the input-server filter compile. `add-ons/input_server/InputServerFilter.h` is `<InputServerFilter.h>`. `shared/Prefs.cpp` replaces the gcc2 `libPrefs.a`. Also provides an add-on. Sources are in `src/renku/apps/bamkeys`. |
+| batchrename | green | haiku-apps | 1000 | An application and Tracker add-on to rename multiple files at once | The source group list owns its items, `BObjectList<Group, true>`. The rename-group list does not. `localtime_r` needs `<ctime>`. Sources are in `src/renku/apps/batchrename`, output name `batchrename`. |
 | bebattle | green | haiku-games | 1000 | A fun strategy board game | No source change. Sources are in `src/renku/apps/bebattle`. |
 | belife | green | haiku-apps | 1000 | Conway's Game of Life | `map.h` is `<map>`. The debug print uses `std::cout`. Sources are in `src/renku/apps/belife`. |
 | beohms | green | haiku-apps | 1000 | Ohm's Law calculator | `main()` had no return type. It is `int main` now. Sources are in `src/renku/apps/beohms`. |
@@ -121,7 +122,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | pecorename | yellow | haiku-apps | 1000 | A powerful renaming utility | The application compiles. The Tracker add-on is not in the build. Also provides an add-on. Sources are in `src/renku/apps/pecorename`. |
 | shredder | yellow | haiku-apps | 300 | Safely delete files | The application compiles. The Tracker add-on in `Shredder-S` is not in the build. Sources are in `src/renku/apps/shredder`. |
 | babybe | red | haiku-apps | 1000 | Simple game for small children | `SimpleGameSound.h`. The game kit is not ported. |
-| batchrename | red | haiku-apps | 1000 | An application and Tracker add-on to rename multiple files at once | `BObjectList` is still constructed with the old `(count, owning)` arguments. One list is owning and another of the same type is not, and both are passed to `Rename()`, so a single template-argument edit would change the wrong list. |
 | bemines | red | haiku-games | 1000 | More than a near-exact clone of the classic Windows game | `FileGameSound.h`. The game kit is not ported. `BObjectList` is also still constructed with the old `(count, owning)` arguments. |
 | bespider | red | haiku-games | 300 | A spider solitaire clone for Haiku | `FileGameSound.h`. The game kit is not ported. |
 | bshisen | red | haiku-apps | 1000 | BeOS tile matching game | `SimpleGameSound.h` and `FileGameSound.h`. The game kit is not ported. `map` does not name a type. |
