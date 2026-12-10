@@ -2,7 +2,7 @@
 
 Living list for the easy Haiku-native ports: a recipe whose
 `REQUIRES` is only `haiku`, that builds with `makefile_engine`,
-and that ships with no patches. 147 ports. The VFS work is
+and that ships with no patches. 146 ports. The VFS work is
 handed off and is not tracked here.
 
 Checked 2026-12-09 against the kit headers with host g++.
@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 83 green, 5 yellow, 15 red, 44 not started.
+Counts: 85 green, 5 yellow, 15 red, 41 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -28,7 +28,7 @@ Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
 The not-started rows are media and network clients, screensavers, and the large applications, plus LnLauncher, which stays unported.
 
-Removed from this list because Linux already supplies them: getconf, drive_encryption, and vmware-addons. The recipe tree also drops shells, Linux terminal emulators, printer drivers, Haiku kernel drivers, and firmware blobs.
+Removed from this list because Linux already supplies them: getconf, benormal, drive_encryption, and vmware-addons. The recipe tree also drops shells, Linux terminal emulators, printer drivers (including PDFWriter), Haiku kernel drivers, and firmware blobs. A port that is only a window on a Linux program keeps the Haiku window and calls that program. VWGet calls wget. Melt calls xorriso.
 
 
 Depot: the green and yellow apps are the catalog. No package is published yet. The `package` tool that writes an hpkg is not ported.
@@ -83,6 +83,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | keymapswitcher | green | haiku-apps | 1000 | An easy to use Keymap Switcher | The preference and the filter compile. Sources are in `src/renku/apps/keymapswitcher`. |
 | lockworkstation | green | haiku-apps | 1000 | Lock your Haiku workstation | The application and the preflet compile. `KernelKit.h` in this directory includes `OS.h` and `image.h`. The preflet output name is `LockWorkstationPreflet`. Sources are in `src/renku/apps/lockworkstation`. |
 | matching-columns | green | haiku-games | 1000 | A matching game | High-score names are copied with `memcpy`, because a `char` array cannot be assigned. The `Display` default argument stays on the declaration. Sources are in `src/renku/apps/matching-columns`, output name `matching-columns`. |
+| melt | green | haiku-apps | 1000 | A CD burning application | Haiku window over `xorriso`. An ISO path is written with `-as mkisofs`. A `/dev` path is burned. The upstream app is not imported. Sources are in `src/renku/apps/melt`. |
 | memochip | green | haiku-apps | 1000 | A simple desktop memo tool | `__declspec(dllexport)` was removed from `MCMiniIcon`. Sources are in `src/renku/apps/memochip`. |
 | mrpeeps | green | haiku-apps | 1000 | A simple, powerful contact manager | `LocaleRoster.h` is included by path so it is not the kit header. `B_NOT_ALLOWED` is `B_ERROR`, so the debug printer keeps the `B_ERROR` case. `time` and `localtime` need `<ctime>`. Sources are in `src/renku/apps/mrpeeps`, output name `MrPeeps`. |
 | netpulse | green | haiku-apps | 1000 | A replicant showing the network status | No source change. Sources are in `src/renku/apps/netpulse`. |
@@ -114,6 +115,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | unicode_input_method | green | haiku-misc | 1000 | Unicode input method for Haiku | The input method compiles. Sources are in `src/renku/apps/unicode_input_method`. |
 | universalscroller | green | haiku-misc | 1000 | Enhanced input methods for BeOS and Haiku | The preferences application and the filter compile. `be/support/TypeConstants.h` is `<TypeConstants.h>`. Sources are in `src/renku/apps/universalscroller`. |
 | vcardpeople | green | haiku-misc | 1000 | Utilities to convert between VCard and BeOS 'Person' files | Two programs, `people2vcard` and `vcard2people`. Sources are in `src/renku/apps/vcardpeople`. |
+| vwget | green | haiku-apps | 300 | A visual version for GNU's wget | Haiku window over `wget`. The upstream app is not imported. Sources are in `src/renku/apps/vwget`, output name `VWGet`. |
 | webwatch | green | haiku-apps | 1000 | A time utility that runs inside the Deskbar | No source change. Sources are in `src/renku/apps/webwatch`. |
 | whereismymouse | green | haiku-apps | 1000 | Find your mouse pointer with animated concentric circles | No source change. Sources are in `src/renku/apps/whereismymouse`. |
 | wordclock | green | haiku-apps | 1000 | An imprecise clock | No source change. Sources are in `src/renku/apps/wordclock`. |
@@ -147,7 +149,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | bebuilder | not started | haiku-apps | 1000 | GUI designer for BeOS |  |
 | befar | not started | haiku-apps | 1000 | A two-panel filemanager |  |
 | benettris | not started | haiku-games | 1000 | Tetris client and server |  |
-| benormal | not started | haiku-apps | 1000 | An application that normalizes WAV files |  |
 | bic | not started | haiku-apps | 1000 | WYSIWYG GUI designer |  |
 | brie | not started | haiku-apps | 1000 | An IDE for rapid development of apps |  |
 | digiclock | not started | haiku-misc | 1000 | A screensaver showing a binary clock |  |
@@ -159,7 +160,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | internalmidi | not started | haiku-apps | 1000 | A MIDI node creator |  |
 | konfetti | not started | haiku-misc | 1000 | A little screensaver which draws confetti on your desktop |  |
 | lnlauncher | not started | haiku-apps | 1000 | A tool to launch applications | Left unported. Mikael Eiman's Haiku edge dock. 8Dock, QuickLaunch, and LaunchBox already launch apps. |
-| melt | not started | haiku-apps | 1000 | A CD burning application |  |
 | mev | not started | haiku-apps | 1000 | A MIDI/music sequencer |  |
 | microbe | not started | haiku-apps | 1000 | Source code editor |  |
 | midikeyboard | not started | haiku-apps | 1000 | An on-screen MIDI Keyboard |  |
@@ -180,6 +180,5 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | virtualbelive | not started | haiku-apps | 1000 | A basic video editing software |  |
 | vision | not started | haiku-apps | 1000 | A fast and full-featured native IRC client |  |
 | vncviewer | not started | haiku-apps | 1000 | VNC Viewer for BeOS and Haiku |  |
-| vwget | not started | haiku-apps | 300 | A visual version for GNU's wget |  |
 | weather | not started | haiku-apps | 1000 | A simple weather application |  |
 | wolle | not started | haiku-misc | 1000 | A screensaver displaying woollen string |  |
