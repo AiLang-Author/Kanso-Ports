@@ -1,6 +1,6 @@
 # RenkuPorts status
 
-Living list for the easy Haiku-native ports. 158 ports.
+Living list for the easy Haiku-native ports. 159 ports.
 The opening set required only `haiku`, `makefile_engine`, and no patches.
 The later rows are other apps that require only `haiku`.
 The VFS work is handed off and is not tracked here.
@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 127 green, 6 yellow, 15 red, 10 not started.
+Counts: 128 green, 6 yellow, 15 red, 10 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -90,6 +90,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | foldershaper | green | haiku-apps | 1000 | A tool to retro-fit looks and layout of existing folders | No source change. Sources are in `src/renku/apps/foldershaper`. |
 | fontboy | green | haiku-apps | 1000 | A small application to show your installed fonts | The app's `ColorItem.h` and `ColorPreview.h` are included by path, so they are not the kit headers of the same name. `os/support/ByteOrder.h` is `<ByteOrder.h>`, and `htonl` needs `<arpa/inet.h>`. `TestFFont.cpp` and the SplitPane demo are separate programs and are not in the Makefile. Sources are in `src/renku/apps/fontboy`, output name `FontBoy`. |
 | fortuna | green | haiku-apps | 1000 | A small GUI for showing the well known fortunes | No source change. Sources are in `src/renku/apps/fortuna`, output name `Fortuna`. |
+| friss | green | haiku-apps | 1000 | RSS and ATOM feeds reader | Old `be/` and `storage/` prefixes are the public headers. The unused synchronous listener and `DataReceived` are gone. Feeds load through `BUrlProtocolRoster::MakeRequest`, and the body is a `BMallocIO`. `BUrl` takes the encode flag. `BObjectList` takes the block size only. `time` needs `<ctime>`. `___parse_rdf.cpp` is not in the Jamfile and is excluded. `UrlProtocolRoster.h`, `UrlRequest.h`, and `UrlProtocolListener.h` are on lane/url and are not on the PORTS tree yet. Sources are in `src/renku/apps/friss`, output name `friss`. |
 | ftppositive | green | haiku-apps | 1000 | A simple graphical FTP client | Linux sockets replace `sin_len` and `SO_NONBLOCK`. The EUC-JP and Shift-JIS encoder add-ons compile and are not in the application. Also provides an add-on. Sources are in `src/renku/apps/ftppositive`. |
 | functionplotter | green | haiku-apps | 1000 | Plots an abitrary number of functions in parameter form | `be/support/List.h` is `<List.h>`. `cout` is `std::cout`. Sources are in `src/renku/apps/functionplotter`. |
 | genesis_commander | green | haiku-apps | 1000 | A traditional two pane filemanager | Node-monitor `device` and `node` are read as `int32` and `int64`. Sources are in `src/renku/apps/genesis_commander`, output name `GenesisCommander`. |
