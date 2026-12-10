@@ -1,3 +1,9 @@
+# Kanso ports
+
+This tree builds software for Kanso. Kanso is based on Haiku, but it is not the official distribution from the Haiku Project. https://haiku-os.org
+
+The recipes are a fork of HaikuPorts. Recipe names, REQUIRES tokens, and the haiku-* category directories stay so an upstream HaikuPorts fetch still applies.
+
 # Haiku
 Learn more about Haiku: https://www.haiku-os.org/  
 Getting involved with Haiku: https://www.haiku-os.org/community/getting-involved

@@ -33,7 +33,7 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "PrefWin.h"
 
 #define AB_VERSION_NUMBER	"1.1"
-#define AB_ABOUT_TEXT		"A small calendar for the lovely Haiku."
+#define AB_ABOUT_TEXT		"A small calendar for the lovely Kanso."
 #define AB_BIG_WINDOW_SIZE	82
 #define AB_SMALL_WINDOW_SIZE	50
 

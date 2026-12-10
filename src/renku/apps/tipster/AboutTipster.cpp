@@ -16,7 +16,7 @@ AboutTipster::AboutTipster()
 		"application/x-vnd.tipster")
 {
 	AddDescription(B_TRANSLATE("An application to show "
-		"usability tips for Haiku."));
+		"usability tips for Kanso."));
 	const char* extraCopyrights[] = {
 		"2016 Hannah Pan",
 		"2016-2018 Humdinger",

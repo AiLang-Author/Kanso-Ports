@@ -6,8 +6,8 @@ resource app_version {
     minor      = 1,
     variety    = B_APPV_FINAL,
     internal   = 0,
-    short_info = "Haiku Backup",
-    long_info  = "A backup application for your Haiku Desktop"
+    short_info = "Kanso Backup",
+    long_info  = "A backup application for your Kanso desktop"
 };
 
 resource app_flags B_SINGLE_LAUNCH;

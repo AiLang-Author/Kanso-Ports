@@ -231,7 +231,7 @@ MainWindow::MessageReceived(BMessage* message)
 	{
 		BAboutWindow* fAboutWin =
 			new BAboutWindow(B_TRANSLATE_SYSTEM_NAME("Slayer"), slayer_signature);
-		fAboutWin->AddDescription(B_TRANSLATE("A thread manager for Haiku"));
+		fAboutWin->AddDescription(B_TRANSLATE("A thread manager for Kanso"));
 		fAboutWin->SetVersion(SLAYER_VERSION);
 		fAboutWin->AddCopyright(1999, "Arto Jalkanen");
 		const char* authors[] = {"Arto Jalkanen (ajalkane@cc.hut.fi)", NULL};

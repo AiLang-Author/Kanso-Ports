@@ -345,7 +345,7 @@ VisionApp::InitDefaults()
 	fCommands[CMD_UNIGNORE] = "*** $N is no longer ignored.";
 	fCommands[CMD_AWAY] = "is idle: $R";
 	fCommands[CMD_BACK] = "has returned";
-	fCommands[CMD_UPTIME] = "OS Uptime [Haiku]: $U";
+	fCommands[CMD_UPTIME] = "OS Uptime [Kanso]: $U";
 	uint32 i = 0;
 
 	for (const char* eventName = kSoundEventNames[i]; eventName != NULL;
@@ -724,7 +724,7 @@ VisionApp::AboutRequested()
 {
 	BAboutWindow* fAboutWin = new BAboutWindow(B_TRANSLATE_SYSTEM_NAME("Vision"), kVisionSig);
 	fAboutWin->AddDescription(
-		B_TRANSLATE("A native Haiku IRC client that is "
+		B_TRANSLATE("A native Kanso IRC client that is "
 					"feature filled, fast, lightweight, and stable."));
 	fAboutWin->SetVersion(VERSION_STRING);
 	fAboutWin->AddCopyright(2017, "The Vision Team");

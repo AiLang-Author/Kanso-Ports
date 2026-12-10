@@ -5,7 +5,7 @@ resource app_name_catalog_entry "x-vnd.SuperPrefs:System name:SuperPrefs";
 
 resource app_version {
 	short_info = "SuperPrefs",
-	long_info  = "Control Panel with Categorization and Search for Haiku"
+	long_info  = "Control Panel with Categorization and Search for Kanso"
 };
 
 resource vector_icon {

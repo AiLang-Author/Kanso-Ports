@@ -16,7 +16,7 @@
 #include <string>
 #include <map>
 
-#define HAIKU_WEBSEARCH_DIRECTORY "HaikuWebSearch"
+#define HAIKU_WEBSEARCH_DIRECTORY "KansoWebSearch"
 #define HAIKU_WEBSEARCH_ENGINES	  "engines"
 
 class _EXPORT SearchView;

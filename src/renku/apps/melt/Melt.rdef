@@ -9,7 +9,7 @@ resource app_version {
 	internal = 0,
 
 	short_info = "CD and ISO writer",
-	long_info = "Haiku window on xorriso."
+	long_info = "Kanso window on xorriso."
 };
 
 resource app_flags B_MULTIPLE_LAUNCH;

@@ -12,7 +12,7 @@ resource app_version {
 	internal = 0,
 
 	short_info = "Lock Workstation",
-	long_info = "Lock your Haiku workstation with this application"
+	long_info = "Lock your Kanso workstation with this application"
 };
 
 resource(1, "login_gfx") #'bits' array {

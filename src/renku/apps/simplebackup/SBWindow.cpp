@@ -483,8 +483,8 @@ void SBWindow::AboutRequested()
 				"This program is intended for creating "
 				"large backups.  Tell me what you think.\n\n"
 				"Contact information and the latest version\n"
-				"of this application can be found in\n"
-				"HaikuDepot", "OK"))->Go(NULL);
+				"of this application can be found with\n"
+				"the other applications.", "OK"))->Go(NULL);
 	return;
 }
 
