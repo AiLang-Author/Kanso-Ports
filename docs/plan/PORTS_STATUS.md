@@ -1,6 +1,6 @@
 # RenkuPorts status
 
-Living list for the easy Haiku-native ports. 149 ports.
+Living list for the easy Haiku-native ports. 158 ports.
 The opening set required only `haiku`, `makefile_engine`, and no patches.
 The later rows are other apps that require only `haiku`.
 The VFS work is handed off and is not tracked here.
@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 118 green, 6 yellow, 15 red, 10 not started.
+Counts: 127 green, 6 yellow, 15 red, 10 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -66,6 +66,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | bong | green | haiku-games | 1000 | BeOS version of Pong | `KernelKit.h` in this directory includes `OS.h` and `image.h`. The old `device/` and `media/` prefixes are the public headers. `BJoystick` reads evdev. Sources are in `src/renku/apps/bong`. |
 | bookmarkconverter | green | haiku-apps | 1000 | A tool to convert browser bookmarks | No source change. Sources are in `src/renku/apps/bookmarkconverter`, output name `bookmarkconverter`. |
 | brie | green | haiku-apps | 1000 | An IDE for rapid development of apps | `URLView.cpp` includes `Clipboard.h`. Sources are in `src/renku/apps/brie`, output name `BRIE`. |
+| bsap | green | haiku-apps | 1000 | A desktop app to use various dictionaries | `strstr` results stay `const char*`. Clipboard text length is `ssize_t`. `bydpdict.cpp`, `engine_sq2.cpp`, and `main.cpp` are not in the makefile. Sources are in `src/renku/apps/bsap`, output name `BSAP`. |
 | bsnow | green | haiku-apps | 1000 | An app to make it snow | No source change. Sources are in `src/renku/apps/bsnow`. |
 | butterfly | green | haiku-apps | 1000 | A picture browser based on the translators | `B_BACKGROUND_ERASE_TEXT` is `B_BACKGROUND_TEXT_OUTLINE`. `oldPrefsView.cpp` is not in the makefile. Sources are in `src/renku/apps/butterfly`. |
 | catkeyseditor | green | haiku-apps | 300 | A tool to translate catkeys used to localize Haiku apps | The editor compiles. `CatKeyStore` and the translation widgets live in `shared/`. The Pootle client is a second program and is not in this build. Sources are in `src/renku/apps/catkeyseditor`, output name `CatKeysEditor`. |
@@ -84,6 +85,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | emailviews | green | haiku-apps | 1000 | Native query-based email client | `mail/` and `private/` prefixes are the public headers. Node-monitor `device` and `node` are read as `int32` and `int64`. Sources are in `src/renku/apps/emailviews`, output name `EmailViews`. |
 | filecropper | green | haiku-apps | 1000 | A tool to truncate files of any kind | No source change. Sources are in `src/renku/apps/filecropper`, output name `FileCropper`. |
 | filwip | green | haiku-apps | 1000 | A tool to clean temporary and unwanted files | Node-monitor `device`, `node`, and directory ids are read as `int32` and `int64`. `RLIMIT_NOVMON` has no Linux equivalent, so that call returns without setting a limit. Sources are in `src/renku/apps/filwip`. |
+| finance | green | haiku-apps | 1000 | Manage all your finances with this easy-to-use app! | No source change. Sources are in `src/renku/apps/finance`, output name `Finance`. |
 | flyingtroll | green | haiku-apps | 300 | A simple app for browsing local documentation | No source change. Sources are in `src/renku/apps/flyingtroll`. |
 | foldershaper | green | haiku-apps | 1000 | A tool to retro-fit looks and layout of existing folders | No source change. Sources are in `src/renku/apps/foldershaper`. |
 | fontboy | green | haiku-apps | 1000 | A small application to show your installed fonts | The app's `ColorItem.h` and `ColorPreview.h` are included by path, so they are not the kit headers of the same name. `os/support/ByteOrder.h` is `<ByteOrder.h>`, and `htonl` needs `<arpa/inet.h>`. `TestFFont.cpp` and the SplitPane demo are separate programs and are not in the Makefile. Sources are in `src/renku/apps/fontboy`, output name `FontBoy`. |
@@ -97,6 +99,8 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | haikuwebsearch | green | haiku-apps | 1000 | A search application | The search button runs `xdg-open` on the query URL. Sources are in `src/renku/apps/haikuwebsearch`. |
 | hdialog | green | haiku-apps | 1000 | Create GUI dialogs from shell scripts | No source change. Sources are in `src/renku/apps/hdialog`, output name `hdialog`. |
 | hexvexed | green | haiku-games | 1000 | A tile puzzle game for Haiku | No source change. Sources are in `src/renku/apps/hexvexed`. |
+| iff_catalog | green | haiku-misc | 1000 | Catalog add-on for IFF locale files | No source change. The makefile output name is `IFF`. Also provides an add-on. Sources are in `src/renku/apps/iff_catalog`. |
+| imagetoicon | green | haiku-misc | 1000 | Tracker add-on which creates BeOS style bitmap icons from images | No source change. Also provides an add-on. Sources are in `src/renku/apps/imagetoicon`, output name `ImageToIcon`. |
 | jammin | green | haiku-apps | 1000 | The Jamfile Administrator | `iostream.h` is `<iostream>`. Default arguments stay on the declarations. Sources are in `src/renku/apps/jammin`. |
 | joystickutilizer | green | haiku-apps | 1000 | Converts joystick signals to keyboard events | The application and the input device compile. `BJoystick` reads evdev and names the sticks `joystick1` onward. Also provides an add-on. Sources are in `src/renku/apps/joystickutilizer`. |
 | keycursor | green | haiku-apps | 1000 | Control your mouse with the keyboard | The preflet and the add-on compile. The preflet is built with `I_AM_THE_PREFLET`. The old `add-ons/input_server` headers are the public input-server headers. Also provides an add-on. Sources are in `src/renku/apps/keycursor`. |
@@ -106,6 +110,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | melt | green | haiku-apps | 1000 | A CD burning application | Haiku window over `xorriso`. An ISO path is written with `-as mkisofs`. A `/dev` path is burned. The upstream app is not imported. Sources are in `src/renku/apps/melt`. |
 | memochip | green | haiku-apps | 1000 | A simple desktop memo tool | `__declspec(dllexport)` was removed from `MCMiniIcon`. Sources are in `src/renku/apps/memochip`. |
 | microbe | green | haiku-apps | 1000 | Source code editor | The makefile builds the editor. The Python and LLVM plugins are not in it. Sources are in `src/renku/apps/microbe`, output name `Microbe`. |
+| minimizeall | green | haiku-apps | 1000 | Minimize all your apps with the press of a button! | No source change. Also provides an add-on. Sources are in `src/renku/apps/minimizeall`, output name `MinimizeAll`. |
 | mrpeeps | green | haiku-apps | 1000 | A simple, powerful contact manager | `LocaleRoster.h` is included by path so it is not the kit header. `B_NOT_ALLOWED` is `B_ERROR`, so the debug printer keeps the `B_ERROR` case. `time` and `localtime` need `<ctime>`. Sources are in `src/renku/apps/mrpeeps`, output name `MrPeeps`. |
 | netpulse | green | haiku-apps | 1000 | A replicant showing the network status | No source change. Sources are in `src/renku/apps/netpulse`. |
 | nightandday | green | haiku-apps | 1000 | Automatic desktop color changer | `time` and `localtime` need `<ctime>`. Sources are in `src/renku/apps/nightandday`, output name `NightAndDay`. |
@@ -132,14 +137,18 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | simplebackup | green | haiku-apps | 1000 | Graphical interface to run the zip command | `time()` needs `<ctime>`. Default arguments stay on the declarations. `CURRENT_S` is the select-directory message. `BackupQueue.cpp` is a second program, `SimpleBackupQueue`. Sources are in `src/renku/apps/simplebackup`. |
 | slayer | green | haiku-apps | 1000 | A tool to manage teams and threads | `private/shared/StringForSize.h` is `<StringForSize.h>`. `KernelKit.h` in this directory includes `OS.h` and `image.h`. Sources are in `src/renku/apps/slayer`. |
 | snapshot | green | haiku-apps | 1000 | Tracker add-on to take snapshots of files or folders | No source change. Sources are in `src/renku/apps/snapshot`. |
+| superfreecell | green | haiku-games | 1000 | A freecell clone | `time` needs `<ctime>`. Sources are in `src/renku/apps/superfreecell`, output name `SuperFreeCell`. |
 | superprefs | green | haiku-apps | 1000 | Control Panel with Categorization and Search for Haiku | `private/interface/AboutWindow.h` is the public `<AboutWindow.h>`. Sources are in `src/renku/apps/superprefs`. |
+| systeminfo | green | haiku-apps | 1000 | A system monitor for Haiku | `ColourPrefs.cpp` needs `DigitalView.h`, which is not in the archive, and is excluded. Sources are in `src/renku/apps/systeminfo`, output name `SystemInfo`. |
 | takenotes | green | haiku-apps | 1000 | A note taking application | `kernel/fs_index.h` is `<fs_index.h>`. `SettingsWindow.cpp` is not in the Makefile, and `SettingsWindow.h` is not in the archive. Sources are in `src/renku/apps/takenotes`, output name `TakeNotes`. |
 | taresizer | green | haiku-apps | 1000 | A tool to quickly manipulate images | No source change. Sources are in `src/renku/apps/taresizer`. |
 | thememanager | green | haiku-apps | 1000 | A tool to manage Haiku themes | The kit already defines `make_color`, so the R5 copy is gone. `be_apps/Tracker/Background.h` is `<Background.h>`. `be_apps/Deskbar/Deskbar.h` is `<Deskbar.h>`. `B_BACKGROUND_ERASE_TEXT` is `B_BACKGROUND_TEXT_OUTLINE`. `PulseAddon.cpp` is not in the makefile. Sources are in `src/renku/apps/thememanager`, output name `ThemeManager`. |
+| timecop | green | haiku-apps | 1000 | A tool to collect statistics about your computer usage | The makefile builds the application and the daemon. `BalkenWindow.cpp` is not in the makefile and is excluded. Sources are in `src/renku/apps/timecop`, output name `TimeCop`. |
 | timetracker | green | haiku-apps | 1000 | Keeps track of the time you spend on your various projects | `KernelKit.h` in this directory includes `OS.h` and `image.h`. Sources are in `src/renku/apps/timetracker`. |
 | tipster | green | haiku-apps | 100 | An application to display Haiku usage tips | Same AboutWindow include as 2Pow. Sources are in `src/renku/apps/tipster`. |
 | tolmach | green | haiku-apps | 1000 | A dictionary for Haiku | The unused `KernelExport.h` include is gone. Encode tables are in `tables.h`. Sources are in `src/renku/apps/tolmach`. |
 | toner | green | haiku-apps | 1000 | A tone generator | No source change. `TonePlayer` is a `BSoundPlayer`. Sources are in `src/renku/apps/toner`. |
+| trackrunner | green | haiku-apps | 1000 | A Tracker addon which runs commands and scripts on selected files | `private/shared/ToolBar.h` is `<ToolBar.h>`. `private/shared/CommandPipe.h` is `<CommandPipe.h>`. `private/tracker/IconMenuItem.h` is `<IconMenuItem.h>`. `BUrl` takes the encode flag. Also provides an add-on. Sources are in `src/renku/apps/trackrunner`, output name `TrackRunner`. |
 | transplus | green | haiku-apps | 1000 | Extension to the data-stream translation kit | `__declspec(dllexport)` was removed from `TranslatorWP`. `TransWP.cp` is built as `TransWP.cpp`. The output name is `libtransplus`. Sources are in `src/renku/apps/transplus`. |
 | unicode_input_method | green | haiku-misc | 1000 | Unicode input method for Haiku | The input method compiles. Sources are in `src/renku/apps/unicode_input_method`. |
 | universalscroller | green | haiku-misc | 1000 | Enhanced input methods for BeOS and Haiku | The preferences application and the filter compile. `be/support/TypeConstants.h` is `<TypeConstants.h>`. Sources are in `src/renku/apps/universalscroller`. |
