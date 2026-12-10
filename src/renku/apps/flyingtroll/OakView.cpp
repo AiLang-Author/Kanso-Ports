@@ -3478,7 +3478,7 @@ void OakView::InitHome()
 		"text=\"#ffffff\" link=\"#c0c0c0\">");
 	html->Append("<table width=\"100%\"><tr><td align=\"right\"><img src=\"images/haikulogo\"></td></tr>"
 				 "<tr><td bgcolor=\"#4376a8\" align=\"right\"><hr color=#336698><font size=\"+5\">Flying Troll DR<b>4.<font size=-2>1</font></b></font><br>");
-	html->Append("<font color=#f0f0f0 size=3>Mini browser for Haiku-OS.</font>");
+	html->Append("<font color=#f0f0f0 size=3>Mini browser for Kanso.</font>");
 	html->Append("</td></tr>");
 	html->Append("</table>");
 	

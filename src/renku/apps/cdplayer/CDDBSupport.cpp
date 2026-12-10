@@ -900,7 +900,7 @@ CDDBQuery::_IdentifySelf()
 
 	BString tmp;
 	tmp << "cddb hello " << username << " " << hostname
-		<< " HaikuCDPlayer 1.0\n";
+		<< " KansoCDPlayer 1.0\n";
 
 	STRACE((">%s", tmp.String()));
 	if (fSocket.Send(tmp.String(), tmp.Length())==-1) {

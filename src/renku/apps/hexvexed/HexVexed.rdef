@@ -12,8 +12,8 @@ resource app_version {
 	variety = B_APPV_BETA,
 	internal = 1,
 
-	short_info = "HexVexed game for Haiku",
-	long_info = "HexVexed game for Haiku. (C) 2017-2026 Scott McCreary"
+	short_info = "HexVexed game for Kanso",
+	long_info = "HexVexed game for Kanso. (C) 2017-2026 Scott McCreary"
 };
 
 resource app_flags B_MULTIPLE_LAUNCH;

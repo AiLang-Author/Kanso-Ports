@@ -24,7 +24,7 @@ App::App()
 void
 App::AboutRequested() {
 	BAboutWindow* about = new BAboutWindow(kAppName, kSignature);
-	about->AddDescription("Control Panel with Search for Haiku");
+	about->AddDescription("Control Panel with Search for Kanso");
 	about->AddCopyright(2017, 
 		"\nAnirudh M\n(m.anirudh18@gmail.com)\nhttp://www.anirudhmurali.com");
 	about->SetVersion("1.0");
