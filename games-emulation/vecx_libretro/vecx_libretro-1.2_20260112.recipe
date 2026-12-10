@@ -23,12 +23,10 @@ PROVIDES="
 	addon:vecx_libretro$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	retroarch$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	mesa${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="

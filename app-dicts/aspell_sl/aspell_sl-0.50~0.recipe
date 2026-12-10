@@ -17,7 +17,6 @@ PROVIDES="
 	aspell_sl = $portVersion
 	"
 REQUIRES="
-	kanso
 	aspell >= 0.60
 	"
 
@@ -25,7 +24,6 @@ BUILD_REQUIRES="
 	devel:libaspell
 	"
 BUILD_PREREQUIRES="
-	kanso_devel
 	cmd:basename
 	cmd:make
 	cmd:prezip_bin

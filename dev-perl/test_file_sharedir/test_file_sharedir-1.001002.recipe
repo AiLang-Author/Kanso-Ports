@@ -18,7 +18,6 @@ PROVIDES="
 	test_file_sharedir = $portVersion
 	"
 REQUIRES="
-	kanso
 	class_tiny
 	file_copy_recursive
 	file_sharedir
@@ -28,7 +27,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

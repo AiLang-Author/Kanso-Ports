@@ -18,11 +18,9 @@ PROVIDES="
 	cmd:ucs2any$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:util_macros
 	"
 BUILD_PREREQUIRES="

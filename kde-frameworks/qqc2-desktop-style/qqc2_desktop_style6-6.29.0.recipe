@@ -20,7 +20,6 @@ PROVIDES="
 	qqc2_desktop_style6$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKF6ColorScheme$secondaryArchSuffix
 	lib:libKF6ConfigCore$secondaryArchSuffix
@@ -45,7 +44,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libKF6ColorScheme$secondaryArchSuffix >= $libVersion

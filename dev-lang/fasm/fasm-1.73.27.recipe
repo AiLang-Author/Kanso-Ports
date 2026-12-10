@@ -23,11 +23,9 @@ PROVIDES="
 	cmd:fasm = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc

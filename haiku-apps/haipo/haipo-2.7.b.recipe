@@ -32,7 +32,6 @@ PROVIDES="
 	cmd:LaunchHaiPO
 	"
 REQUIRES="
-	kanso
 	haiku_pyapi_python310
 	pyenchant_python310
 	hunspell

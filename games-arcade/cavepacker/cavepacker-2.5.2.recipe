@@ -21,7 +21,6 @@ PROVIDES="
 	app:CavePacker = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libatomic$secondaryArchSuffix
 	lib:libBox2D$secondaryArchSuffix
 #	lib:libgtest$secondaryArchSuffix
@@ -37,7 +36,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	glm${secondaryArchSuffix}_devel
 	devel:libBox2D$secondaryArchSuffix
 #	devel:libgtest$secondaryArchSuffix

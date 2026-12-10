@@ -23,7 +23,6 @@ PROVIDES="
 	app:NetSurf = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcss$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libdom$secondaryArchSuffix
@@ -46,7 +45,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcheck$secondaryArchSuffix
 	devel:libcss$secondaryArchSuffix >= 0.9.2
 	devel:libcurl$secondaryArchSuffix

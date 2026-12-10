@@ -34,14 +34,12 @@ PROVIDES="
 	app:SVGear = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libagg$secondaryArchSuffix
 	lib:libhviftools$secondaryArchSuffix
 	lib:libimagetracer$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libagg$secondaryArchSuffix
 	devel:libhviftools$secondaryArchSuffix
 	devel:libimagetracer$secondaryArchSuffix

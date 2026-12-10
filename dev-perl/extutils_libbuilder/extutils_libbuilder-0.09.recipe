@@ -17,12 +17,10 @@ PROVIDES="
 	extutils_libbuilder = $portVersion
 	"
 REQUIRES="
-	kanso
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	module_build
 	"
 BUILD_PREREQUIRES="
@@ -31,7 +29,6 @@ BUILD_PREREQUIRES="
 
 if [ "$targetArchitecture" = x86_gcc2 ]; then
 	TEST_REQUIRES="
-		kanso_x86_devel
 		cmd:gcc_x86
 		"
 else

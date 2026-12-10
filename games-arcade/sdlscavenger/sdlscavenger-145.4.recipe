@@ -19,12 +19,10 @@ PROVIDES="
 	app:SDLScavenger = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libSDL_1.2
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libSDL
 	"
 BUILD_PREREQUIRES="

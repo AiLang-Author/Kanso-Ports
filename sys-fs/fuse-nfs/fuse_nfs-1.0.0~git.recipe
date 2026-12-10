@@ -28,13 +28,11 @@ PROVIDES="
 	fuse_nfs$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	userland_fs
 	lib:libnfs$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	docbook_xsl_stylesheets
 	userland_fs
 	devel:libnfs$secondaryArchSuffix

@@ -20,7 +20,6 @@ PROVIDES="
 	cmd:yoshi=$portVersion
 	"
 REQUIRES="
-	kanso
 	yab>=1.7.8
 	cmd:yab
 	lib:libz
@@ -28,7 +27,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:unzip

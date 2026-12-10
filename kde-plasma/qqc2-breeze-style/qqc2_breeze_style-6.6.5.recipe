@@ -21,7 +21,6 @@ PROVIDES="
 	qqc2_breeze_style$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libKirigamiPlatform$secondaryArchSuffix
 	# KF6
 	lib:libKF6ColorScheme$secondaryArchSuffix
@@ -41,7 +40,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libKirigamiPlatform$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

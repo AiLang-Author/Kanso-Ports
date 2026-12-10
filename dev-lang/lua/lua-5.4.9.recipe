@@ -35,7 +35,6 @@ PROVIDES="
 	lib:liblua$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libreadline$secondaryArchSuffix
 	"
 
@@ -48,7 +47,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libreadline$secondaryArchSuffix >= 8
 	"
 BUILD_PREREQUIRES="

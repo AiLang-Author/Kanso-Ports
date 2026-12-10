@@ -16,7 +16,6 @@ PROVIDES="
 	dolphin_plugins$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
 	# KF5
@@ -37,7 +36,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	# KF5
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libdolphinvcs$secondaryArchSuffix

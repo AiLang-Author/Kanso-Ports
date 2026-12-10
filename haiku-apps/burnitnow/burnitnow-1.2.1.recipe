@@ -19,14 +19,12 @@ PROVIDES="
 	app:BurnItNow = $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:cdrecord
 	cmd:mkisofs
 	cmd:readcd
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

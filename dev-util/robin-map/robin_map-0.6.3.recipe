@@ -17,11 +17,9 @@ PROVIDES="
 	devel:robin_map = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

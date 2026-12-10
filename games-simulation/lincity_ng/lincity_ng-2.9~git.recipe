@@ -25,7 +25,6 @@ PROVIDES="
 	app:Lincity_NG = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libphysfs$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
@@ -38,7 +37,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix
 	devel:libphysfs$secondaryArchSuffix

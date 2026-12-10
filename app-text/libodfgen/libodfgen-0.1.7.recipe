@@ -22,7 +22,6 @@ PROVIDES="
 	lib:libodfgen_$portVers$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:librevenge_0.0$secondaryArchSuffix
 	lib:librevenge_generators_0.0$secondaryArchSuffix
 	lib:librevenge_stream_0.0$secondaryArchSuffix
@@ -38,7 +37,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:librevenge_0.0$secondaryArchSuffix
 	devel:librevenge_generators_0.0$secondaryArchSuffix
 	devel:librevenge_stream_0.0$secondaryArchSuffix

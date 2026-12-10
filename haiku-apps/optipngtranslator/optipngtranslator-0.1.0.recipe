@@ -23,12 +23,10 @@ PROVIDES="
 	add_on:OptiPNGTranslator$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:optipng
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

@@ -26,11 +26,9 @@ PROVIDES="
 	addon:NanoSVGTranslator$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:g++$secondaryArchSuffix

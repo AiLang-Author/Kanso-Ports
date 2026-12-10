@@ -30,7 +30,6 @@ PROVIDES="
 	lib:libexttextcat_2.0$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_tools="
@@ -39,7 +38,6 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	libexttextcat$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -51,7 +49,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:aclocal

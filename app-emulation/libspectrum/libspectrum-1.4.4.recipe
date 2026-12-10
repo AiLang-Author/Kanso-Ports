@@ -18,7 +18,6 @@ PROVIDES="
 	lib:libspectrum$secondaryArchSuffix = 8.8.14 compat >= 8
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libaudiofile$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libgcrypt$secondaryArchSuffix
@@ -36,7 +35,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libaudiofile$secondaryArchSuffix
 	devel:libbz2$secondaryArchSuffix
 	devel:libgcrypt$secondaryArchSuffix

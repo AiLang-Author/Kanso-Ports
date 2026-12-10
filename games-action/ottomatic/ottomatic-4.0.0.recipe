@@ -33,13 +33,11 @@ PROVIDES="
 	app:OttoMatic = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libsdl2_2.0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgl$secondaryArchSuffix
 	devel:libsdl2_2.0$secondaryArchSuffix
 	"

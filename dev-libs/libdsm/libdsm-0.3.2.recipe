@@ -36,7 +36,6 @@ PROVIDES="
 	lib:libdsm$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libtasn1$secondaryArchSuffix
 	"
@@ -50,7 +49,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libtasn1$secondaryArchSuffix
 	"

@@ -21,7 +21,6 @@ PROVIDES="
 	lib:libluajit_5.1$secondaryArchSuffix = $portVersion compat >= 2
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -33,7 +32,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix

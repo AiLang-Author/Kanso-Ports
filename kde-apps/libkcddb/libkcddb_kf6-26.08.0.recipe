@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libKCddb6$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libmusicbrainz5$secondaryArchSuffix
 	# KF6
@@ -56,7 +55,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libmusicbrainz5$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

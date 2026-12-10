@@ -18,7 +18,6 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso
 	lib:libhangul
 	"
 
@@ -29,7 +28,6 @@ BUILD_REQUIRES="
 	"
 
 BUILD_PREREQUIRES="
-	kanso_devel
 	cmd:gcc
 	cmd:make
 	"

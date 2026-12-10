@@ -24,7 +24,6 @@ PROVIDES="
 	cmd:zxtune123 = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libboost_filesystem$secondaryArchSuffix
 	lib:libboost_locale$secondaryArchSuffix
 	lib:libboost_program_options$secondaryArchSuffix
@@ -37,7 +36,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libboost_filesystem$secondaryArchSuffix >= $boostVersion
 	devel:libboost_locale$secondaryArchSuffix >= $boostVersion
 	devel:libboost_program_options$secondaryArchSuffix >= $boostVersion

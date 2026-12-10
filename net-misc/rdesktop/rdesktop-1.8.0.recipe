@@ -23,13 +23,11 @@ PROVIDES="
 	cmd:rdesktop = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libcrypto
 	lib:libssl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libssl
 	"
 BUILD_PREREQUIRES="

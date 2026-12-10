@@ -18,7 +18,6 @@ PROVIDES="
 	svgpart_kf5$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF5
 	lib:libKF5Auth$secondaryArchSuffix
@@ -50,7 +49,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	# KF5
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libKF5Auth$secondaryArchSuffix

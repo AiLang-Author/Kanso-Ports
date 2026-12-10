@@ -20,7 +20,6 @@ PROVIDES="
 	app:DOSBox_X = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:kdialog
 	lib:libGL$secondaryArchSuffix
 	lib:libglu$secondaryArchSuffix
@@ -30,7 +29,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libglu$secondaryArchSuffix
 	devel:libncurses$secondaryArchSuffix

@@ -14,14 +14,12 @@ PROVIDES="
 	alien_build_plugin_download_gitlab = $portVersion
 	"
 REQUIRES="
-	kanso
 	alien_build_plugin
 	uri
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

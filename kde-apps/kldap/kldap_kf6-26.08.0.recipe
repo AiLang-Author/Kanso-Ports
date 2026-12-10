@@ -22,7 +22,6 @@ PROVIDES="
 	lib:libKPim6LdapWidgets$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:liblber$secondaryArchSuffix
 	lib:libldap$secondaryArchSuffix
@@ -62,7 +61,6 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:liblber$secondaryArchSuffix >= 2.0.200
 	devel:libldap$secondaryArchSuffix >= 2.0.200
 	devel:libQt6Keychain$secondaryArchSuffix

@@ -31,7 +31,6 @@ PROVIDES="
 	app:KDiff3 = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libicuuc$secondaryArchSuffix
 	# KF6
@@ -66,7 +65,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libboost_filesystem$secondaryArchSuffix >= $boostMinimumVersion
 	devel:libicuuc$secondaryArchSuffix >= 74
 	# KF6

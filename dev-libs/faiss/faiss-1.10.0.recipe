@@ -26,7 +26,6 @@ PROVIDES="
 	lib:libfaiss_avx2$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgomp$secondaryArchSuffix
 	lib:libopenblas$secondaryArchSuffix
 	"
@@ -41,7 +40,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libopenblas$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
@@ -62,7 +60,6 @@ eval "PROVIDES_python$pythonPackage=\"
 	\""
 eval "REQUIRES_python$pythonPackage=\"
 	faiss$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	cmd:python$pythonVersion
 	\""
 

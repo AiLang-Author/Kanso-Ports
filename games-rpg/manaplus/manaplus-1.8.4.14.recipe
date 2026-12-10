@@ -26,7 +26,6 @@ PROVIDES="
 	cmd:manaplus$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
@@ -45,7 +44,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libcurl$secondaryArchSuffix
 	devel:libexecinfo$secondaryArchSuffix

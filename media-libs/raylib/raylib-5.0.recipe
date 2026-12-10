@@ -21,7 +21,6 @@ PROVIDES="
 	lib:libraylib$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
 	lib:libglfw$secondaryArchSuffix
@@ -39,7 +38,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix
 	devel:libglfw$secondaryArchSuffix

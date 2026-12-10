@@ -21,14 +21,12 @@ PROVIDES="
 	app:Puck_Man = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_gfx$secondaryArchSuffix
 	lib:libSDL_image_1.2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL_1.2$secondaryArchSuffix
 	devel:libSDL_gfx$secondaryArchSuffix
 	devel:libSDL_image_1.2$secondaryArchSuffix

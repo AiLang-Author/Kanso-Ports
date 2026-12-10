@@ -17,7 +17,6 @@ PROVIDES="
 	cmd:kcursorgen$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKF6AuthCore$secondaryArchSuffix
 	lib:libKF6Codecs$secondaryArchSuffix
@@ -46,7 +45,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libkdecorations3$secondaryArchSuffix == $portVersion
 	devel:libKF6AuthCore$secondaryArchSuffix

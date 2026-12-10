@@ -24,12 +24,10 @@ PROVIDES="
 	addon:PDFTranslator$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libmupdf$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libmupdf$secondaryArchSuffix >= 1.20
 	"
 BUILD_PREREQUIRES="

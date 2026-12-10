@@ -20,11 +20,9 @@ PROVIDES="
 	app:BasiliskII
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	makefile_engine
 	"
 BUILD_PREREQUIRES="

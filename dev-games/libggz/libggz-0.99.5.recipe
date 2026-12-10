@@ -42,7 +42,6 @@ PROVIDES="
 	lib:libggzmod$secondaryArchSuffix = $libVersionCompatGGZMOD
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
 	lib:libgcrypt$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
@@ -57,14 +56,12 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	libggz$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix # for ggz_config
 	lib:libexpat$secondaryArchSuffix # for ggz_config
 	lib:libgcrypt$secondaryArchSuffix # for ggz_config
 	lib:libintl$secondaryArchSuffix # for ggz_config
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libexpat$secondaryArchSuffix
 	devel:libgcrypt$secondaryArchSuffix
 	devel:libintl$secondaryArchSuffix

@@ -26,7 +26,6 @@ PROVIDES="
 	app:HTTraQt = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libhttrack$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -36,7 +35,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libhttrack$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix
 	devel:libQt5Gui$secondaryArchSuffix

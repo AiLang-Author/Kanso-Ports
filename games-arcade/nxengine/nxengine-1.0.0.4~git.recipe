@@ -32,14 +32,12 @@ PROVIDES="
 	app:nxengine$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_ttf_2.0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel >= r1~alpha4_pm_hrev51410-1
 	devel:libfreetype$secondaryArchSuffix
 	devel:libSDL$secondaryArchSuffix
 	devel:libSDL_ttf$secondaryArchSuffix

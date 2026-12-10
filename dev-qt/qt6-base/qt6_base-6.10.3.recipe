@@ -43,7 +43,6 @@ PROVIDES="
 	lib:libQt6Xml$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	haiku_svg_icon_theme
 	cmd:qsystray
 	cmd:qnotify
@@ -93,7 +92,6 @@ PROVIDES_devel="
 	devel:libQt6FBSupport$secondaryArchSuffix
 	"
 REQUIRES_devel="
-	kanso${secondaryArchSuffix}_devel
 	qt6_base$secondaryArchSuffix == $portVersion base
 	devel:libGL$secondaryArchSuffix
 	devel:libharfbuzz$secondaryArchSuffix
@@ -102,7 +100,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libbrotlidec$secondaryArchSuffix
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libdouble_conversion$secondaryArchSuffix >= 3

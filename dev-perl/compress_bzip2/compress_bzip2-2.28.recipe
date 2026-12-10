@@ -21,13 +21,11 @@ if [ -n "$secondaryArchSuffix" ]; then
 		"
 fi
 REQUIRES="
-	kanso$secondaryArchSuffix
 	vendor_perl
 	lib:libbz2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

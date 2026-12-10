@@ -17,14 +17,12 @@ PROVIDES="
 	app:minipro_gui$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt6Core$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

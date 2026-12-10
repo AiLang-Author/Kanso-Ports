@@ -20,12 +20,10 @@ PROVIDES="
 	app:UltraDV = $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:grep
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc

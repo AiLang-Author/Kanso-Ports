@@ -32,7 +32,6 @@ PROVIDES="
 	lib:libgsasl$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcom_err$secondaryArchSuffix
 	lib:libgnutls$secondaryArchSuffix
 	lib:libgcrypt$secondaryArchSuffix
@@ -60,7 +59,6 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	gsasl$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	lib:libcom_err$secondaryArchSuffix
 	lib:libgnutls$secondaryArchSuffix
 	lib:libgcrypt$secondaryArchSuffix
@@ -75,7 +73,6 @@ REQUIRES_tools="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgnutls$secondaryArchSuffix
 	devel:libgcrypt$secondaryArchSuffix
 	devel:libidn$secondaryArchSuffix

@@ -16,12 +16,10 @@ PROVIDES="
 	besol = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libie
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libie
 	"
 BUILD_PREREQUIRES="

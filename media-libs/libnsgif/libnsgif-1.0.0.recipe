@@ -18,7 +18,6 @@ PROVIDES="
 	lib:libnsgif$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -30,7 +29,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	netsurf_buildsystem >= 1.10

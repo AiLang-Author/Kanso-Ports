@@ -12,7 +12,6 @@ CHECKSUM_SHA256="e5c6e8d3fbad53479cab09ac03729e0a9faf2bee3db8208a550daf5af81a593
 ARCHITECTURES="any"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 PYTHON_VERSIONS=(3.10 3.14)
@@ -38,7 +37,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		cmd:python$pythonVersion
 		\""
 

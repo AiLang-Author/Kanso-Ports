@@ -34,7 +34,6 @@ PROVIDES="
 	lib:libkolourpaint_lgpl$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKSaneWidgets6$secondaryArchSuffix
 	# KF6
@@ -67,7 +66,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libKSaneWidgets6$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

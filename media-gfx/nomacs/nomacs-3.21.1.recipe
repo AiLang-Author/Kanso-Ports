@@ -29,7 +29,6 @@ PROVIDES="
 	app:Nomacs = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libexiv2$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
@@ -51,7 +50,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libexiv2$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix

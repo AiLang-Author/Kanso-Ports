@@ -20,12 +20,10 @@ PROVIDES="
 	app:TrackGit = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libgit2
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libgit2 >= 1.9
 	"
 BUILD_PREREQUIRES="

@@ -45,7 +45,6 @@ PROVIDES="
 	app:Notes = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Concurrent$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -59,7 +58,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	xlibe${secondaryArchSuffix}_devel
 	devel:libQt6Concurrent$secondaryArchSuffix
 	devel:libQt6Core$secondaryArchSuffix

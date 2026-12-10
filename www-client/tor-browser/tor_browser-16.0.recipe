@@ -231,7 +231,6 @@ PROVIDES="
 	cmd:torbrowser = $portVersion
 	"
 REQUIRES="
-	kanso
 	noto_emoji
 	noto_emoji_color	
 	lib:libcairo
@@ -254,7 +253,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libevent
 	devel:libffi
 	devel:libfontconfig

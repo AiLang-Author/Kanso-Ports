@@ -23,7 +23,6 @@ PROVIDES="
 	lib:libcmocka$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -32,11 +31,9 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	cmocka$secondaryArchSuffix == $portVersion base
-	kanso${secondaryArchSuffix}_devel
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

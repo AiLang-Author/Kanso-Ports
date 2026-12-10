@@ -30,7 +30,6 @@ PROVIDES="
 	app:KBruch = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
 	lib:libKF6ColorScheme$secondaryArchSuffix
@@ -47,7 +46,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	# KF6
 	devel:libKF6ConfigCore$secondaryArchSuffix

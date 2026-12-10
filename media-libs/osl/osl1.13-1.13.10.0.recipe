@@ -39,7 +39,6 @@ PROVIDES="
 	lib:osl.imageio$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libboost_atomic$secondaryArchSuffix
 	lib:libboost_chrono$secondaryArchSuffix
 	lib:libboost_date_time$secondaryArchSuffix
@@ -78,7 +77,6 @@ CONFLICTS_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	gcc${secondaryArchSuffix}_syslibs_devel
 	devel:libboost_atomic$secondaryArchSuffix >= 1.83.0
 	devel:libboost_chrono$secondaryArchSuffix >= 1.83.0

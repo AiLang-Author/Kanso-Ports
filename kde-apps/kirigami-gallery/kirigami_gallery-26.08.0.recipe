@@ -20,7 +20,6 @@ PROVIDES="
 	cmd:kirigami2gallery$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	qqc2_breeze_style$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
@@ -37,7 +36,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libKF6ItemModels$secondaryArchSuffix

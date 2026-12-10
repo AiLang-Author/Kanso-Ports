@@ -19,7 +19,6 @@ PROVIDES="
 	speed_dreams$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libenet$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
@@ -34,7 +33,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libenet$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix

@@ -34,7 +34,6 @@ PROVIDES="
 	cmd:ktouch$commandSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	kqtquickcharts_kf6$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libxml2$secondaryArchSuffix
@@ -65,7 +64,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:kqtquickcharts_kf6$secondaryArchSuffix
 	devel:libxml2$secondaryArchSuffix
 	# KF6

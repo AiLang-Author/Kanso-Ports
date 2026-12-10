@@ -30,14 +30,11 @@ PROVIDES="
 	cmd:"fusesmb_control.sh"
 	"
 REQUIRES="
-	kanso
 	samba
 	userland_fs
 	"
 
 BUILD_REQUIRES="
-	kanso
-	kanso_devel
 	samba_devel
 	userland_fs
 	"

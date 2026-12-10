@@ -20,7 +20,6 @@ PROVIDES="
 	app:Lokalize = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libhunspell_1.7$secondaryArchSuffix
 	# KF5
@@ -58,7 +57,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libhunspell_1.7$secondaryArchSuffix
 	# KF5
 	extra_cmake_modules$secondaryArchSuffix

@@ -24,12 +24,10 @@ PROVIDES="
 	lib:librxtxSerial$secondaryArchSuffix = 0.0.0 compat >= 0
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	openjdk8$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	openjdk8$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

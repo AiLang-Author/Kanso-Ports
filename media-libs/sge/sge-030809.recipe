@@ -19,7 +19,6 @@ PROVIDES="
 	lib:libSGE$secondaryArchSuffix = $portVersion compat >= 0
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_image_1.2$secondaryArchSuffix
@@ -35,7 +34,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfreetype$secondaryArchSuffix
 	devel:libSDL_1.2$secondaryArchSuffix
 	devel:libSDL_image_1.2$secondaryArchSuffix

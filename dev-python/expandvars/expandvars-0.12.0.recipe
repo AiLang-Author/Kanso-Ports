@@ -18,11 +18,9 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 # Add more versions here as necessary:

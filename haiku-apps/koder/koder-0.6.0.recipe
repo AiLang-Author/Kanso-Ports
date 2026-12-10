@@ -24,14 +24,12 @@ PROVIDES="
 	app:Koder = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libscintilla$secondaryArchSuffix >= 5
 	lib:liblexilla$secondaryArchSuffix
 	lib:libyaml_cpp$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libscintilla$secondaryArchSuffix >= 5
 	devel:liblexilla$secondaryArchSuffix
 	devel:libyaml_cpp$secondaryArchSuffix

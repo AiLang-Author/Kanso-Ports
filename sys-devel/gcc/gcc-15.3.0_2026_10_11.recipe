@@ -69,7 +69,6 @@ PROVIDES="
 	cmd:${effectiveTargetMachineTriple//-/_}_gcc_$gccVersion$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	gcc${secondaryArchSuffix}_syslibs == $portVersion base
 	cmd:as$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
@@ -90,7 +89,6 @@ PROVIDES_fortran="
 	devel:libcaf_single$secondaryArchSuffix = $libgfortranLibVersion compat >= $libgfortranSoVersion
 	"
 REQUIRES_fortran="
-	kanso$secondaryArchSuffix
 	gcc$secondaryArchSuffix == $portVersion base
 	gcc${secondaryArchSuffix}_syslibs == $portVersion
 	"
@@ -102,7 +100,6 @@ PROVIDES_jit="
 	lib:libgccjit$secondaryArchSuffix = $libgccjitLibVersion compat >= $libgccjitSoVersion
 	"
 REQUIRES_jit="
-	kanso$secondaryArchSuffix
 	gcc${secondaryArchSuffix} == $portVersion base
 	lib:libgmp$secondaryArchSuffix
 	lib:libmpc$secondaryArchSuffix
@@ -142,7 +139,6 @@ if $targetHasLibquadmath; then
 	"
 fi
 REQUIRES_syslibs="
-	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
@@ -182,7 +178,6 @@ REQUIRES_syslibs_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgmp$secondaryArchSuffix >= 10.4.1
 	devel:libmpc$secondaryArchSuffix >= 3.2.1
 	devel:libmpfr$secondaryArchSuffix >= 6.2

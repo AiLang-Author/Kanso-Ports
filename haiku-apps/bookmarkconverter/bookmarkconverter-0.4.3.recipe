@@ -18,11 +18,9 @@ PROVIDES="
 	cmd:bookmarkconverter = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	makefile_engine
 	"
 BUILD_PREREQUIRES="

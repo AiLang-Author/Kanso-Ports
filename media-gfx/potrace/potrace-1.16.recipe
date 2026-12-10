@@ -42,7 +42,6 @@ if [ -z "$secondaryArchSuffix" ]; then
 fi
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
@@ -51,12 +50,10 @@ PROVIDES_devel="
 	devel:libpotrace$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES_devel="
-	kanso$secondaryArchSuffix
 	potrace$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libz$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

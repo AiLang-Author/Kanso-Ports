@@ -43,7 +43,6 @@ PROVIDES="
 	lib:libflif_dec$secondaryArchSuffix = 0
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libpng16$secondaryArchSuffix
 	lib:libltdl$secondaryArchSuffix
@@ -65,7 +64,6 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	flif$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libpng16$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
@@ -73,7 +71,6 @@ REQUIRES_tools="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libpng16$secondaryArchSuffix
 	devel:libSDL2_2.0$secondaryArchSuffix
 	devel:libltdl$secondaryArchSuffix

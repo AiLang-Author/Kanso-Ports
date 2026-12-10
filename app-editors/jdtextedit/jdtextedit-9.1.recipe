@@ -27,7 +27,6 @@ PROVIDES="
 	app:jdTextEdit = $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:python3.10
 	chardet_python310
 	charset_normalizer_python310
@@ -40,7 +39,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	setuptools_python310
 	"
 

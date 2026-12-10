@@ -22,13 +22,11 @@ PROVIDES="
 	app:criticalmass = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libGL
 	lib:libGLU
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libGL
 	devel:libGLU
 	"

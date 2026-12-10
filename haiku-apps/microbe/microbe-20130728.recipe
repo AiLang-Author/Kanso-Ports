@@ -18,11 +18,9 @@ PROVIDES="
 	app:Microbe = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	makefile_engine
 	cmd:g++
 	cmd:make

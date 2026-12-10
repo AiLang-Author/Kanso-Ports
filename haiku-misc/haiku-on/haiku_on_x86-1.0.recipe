@@ -21,7 +21,6 @@ PROVIDES="
 	haiku_on$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	openjdk$secondaryArchSuffix
 	"
 

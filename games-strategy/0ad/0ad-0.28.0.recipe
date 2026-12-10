@@ -23,7 +23,6 @@ PROVIDES="
 	lib:libnvtt$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	0ad_data == $portVersion
 	lib:libcrypto$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
@@ -48,7 +47,6 @@ REQUIRES="
 
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libboost_system$secondaryArchSuffix >= 1.88.0
 	devel:libcrypto$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix

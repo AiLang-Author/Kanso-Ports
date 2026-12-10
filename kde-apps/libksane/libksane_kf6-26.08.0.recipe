@@ -19,7 +19,6 @@ PROVIDES="
 	lib:libKSaneWidgets6$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKSaneCore6$secondaryArchSuffix
 	# KF6
@@ -43,7 +42,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libKSaneCore6$secondaryArchSuffix
 	devel:libsane$secondaryArchSuffix
 	# KF6

@@ -19,7 +19,6 @@ PROVIDES="
 	breeze_gtk$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	# Plasma
 	breeze6$secondaryArchSuffix
 	# Qt6
@@ -27,7 +26,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix
 	pycairo_$pythonPackage

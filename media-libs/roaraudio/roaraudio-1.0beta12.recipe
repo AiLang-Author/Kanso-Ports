@@ -63,7 +63,6 @@ PROVIDES="
 	lib:libroarsndio$secondaryArchSuffix = 2
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libao$secondaryArchSuffix
 	lib:libFLAC$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -93,12 +92,10 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	roaraudio$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libao$secondaryArchSuffix
 	devel:libFLAC$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix

@@ -26,7 +26,6 @@ PROVIDES="
 	lib:libfprint$secondaryArchSuffix = 0.0.0 compat >= 0
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
 	lib:libnss3$secondaryArchSuffix
@@ -44,7 +43,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libglib_2.0$secondaryArchSuffix
 	devel:libnss3$secondaryArchSuffix
 	devel:libpixman_1$secondaryArchSuffix

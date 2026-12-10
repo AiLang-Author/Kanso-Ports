@@ -47,7 +47,6 @@ PROVIDES="
 	cmd:luvi
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	luv_luajit${secondaryArchSuffix}
 	lib:libluajit_5.1$secondaryArchSuffix
 	lib:libpcre2_8$secondaryArchSuffix
@@ -56,7 +55,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	luv_luajit${secondaryArchSuffix}_devel
 	devel:libluajit_5.1$secondaryArchSuffix
 	devel:libpcre2_8$secondaryArchSuffix

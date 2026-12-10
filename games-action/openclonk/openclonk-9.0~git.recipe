@@ -26,7 +26,6 @@ PROVIDES="
 	cmd:openclonk_server$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libalut$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libepoxy$secondaryArchSuffix
@@ -53,7 +52,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libalut$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix
 	devel:libepoxy$secondaryArchSuffix

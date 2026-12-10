@@ -35,7 +35,6 @@ PROVIDES="
 	cmd:plasma_open_settings$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKF6ColorScheme$secondaryArchSuffix
 	lib:libKF6Completion$secondaryArchSuffix
@@ -62,7 +61,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libKF6ColorScheme$secondaryArchSuffix
 	devel:libKF6Completion$secondaryArchSuffix

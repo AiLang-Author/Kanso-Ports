@@ -1,8 +1,8 @@
 # RenkuPorts status
 
 Living list for the easy Haiku-native ports. 161 ports.
-The opening set required only `kanso`, `makefile_engine`, and no patches.
-The later rows are other apps that require only `kanso`.
+The opening set had no package requirements beyond the system image, plus `makefile_engine`, and no patches.
+The later rows are other apps with no package requirements beyond the system image.
 The VFS work is handed off and is not tracked here.
 
 Checked 2026-12-09 against the kit headers with host g++.

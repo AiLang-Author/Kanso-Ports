@@ -34,7 +34,6 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 PYTHON_PACKAGES=(python310)
@@ -47,7 +46,6 @@ for i in "${!PYTHON_PACKAGES[@]}"; do
 		${portName}_$pythonPackage = $portVersion
 		\""
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		pygments_$pythonPackage
 		wcwidth_$pythonPackage
 		cmd:python$pythonVersion

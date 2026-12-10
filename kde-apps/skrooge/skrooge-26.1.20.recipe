@@ -42,7 +42,6 @@ PROVIDES="
 	lib:libskgbasemodeler$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
 	lib:libKF6Bookmarks$secondaryArchSuffix
@@ -92,7 +91,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libqca_qt6$secondaryArchSuffix
 	devel:libsqlcipher$secondaryArchSuffix
 	devel:libsqlite3$secondaryArchSuffix

@@ -26,7 +26,6 @@ PROVIDES="
 	lib:libyab_$portVersion = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 PROVIDES_devel="
@@ -38,7 +37,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:bison

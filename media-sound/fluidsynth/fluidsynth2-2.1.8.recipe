@@ -29,7 +29,6 @@ PROVIDES="
 	lib:libfluidsynth$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libFLAC$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libgomp$secondaryArchSuffix
@@ -63,11 +62,9 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	fluidsynth2$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libFLAC$secondaryArchSuffix
 	devel:libglib_2.0$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix

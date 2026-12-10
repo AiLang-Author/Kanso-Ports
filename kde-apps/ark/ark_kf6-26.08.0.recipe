@@ -28,7 +28,6 @@ PROVIDES="
 	lib:libkerfuffle$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libarchive$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
@@ -70,7 +69,6 @@ CONFLICTS="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libarchive$secondaryArchSuffix
 	devel:libbz2$secondaryArchSuffix
 	devel:liblzma$secondaryArchSuffix

@@ -19,7 +19,6 @@ PROVIDES="
 	cmd:arianna$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libKF5Archive$secondaryArchSuffix
 	lib:libKF5Baloo$secondaryArchSuffix
 	lib:libKF5ConfigCore$secondaryArchSuffix
@@ -42,7 +41,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	kirigami_addons$secondaryArchSuffix
 	kquickcharts$secondaryArchSuffix

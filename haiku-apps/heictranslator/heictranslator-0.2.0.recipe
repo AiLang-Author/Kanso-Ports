@@ -21,7 +21,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libheif$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

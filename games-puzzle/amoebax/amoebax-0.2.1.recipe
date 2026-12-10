@@ -23,14 +23,12 @@ PROVIDES="
 	app:AmoeBax = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_image_1.2$secondaryArchSuffix
 	lib:libSDL_mixer_1.2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL$secondaryArchSuffix
 	devel:libSDL_image$secondaryArchSuffix
 	devel:libSDL_mixer$secondaryArchSuffix

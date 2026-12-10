@@ -22,7 +22,6 @@ PROVIDES="
 	app:yab_buildfactory = $portVersion
 	"
 REQUIRES="
-	kanso
 	yab
 	devel:libz
 	devel:yab

@@ -18,7 +18,6 @@ PROVIDES="
 	lib:libSDL_rtf_0.1 = 0.0.0 compat >= 0
 	"
 REQUIRES="
-	kanso
 	lib:libSDL_1.2
 	lib:libSDL_ttf_2.0
 	"
@@ -33,7 +32,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libSDL_1.2
 	devel:libSDL_ttf_2.0
 	"

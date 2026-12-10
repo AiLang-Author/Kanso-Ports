@@ -21,11 +21,9 @@ PROVIDES="
 	cmd:make = $portVersion compat >= 3.82
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc

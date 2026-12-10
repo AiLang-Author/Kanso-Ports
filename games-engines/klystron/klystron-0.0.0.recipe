@@ -40,7 +40,6 @@ PROVIDES="
 "
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libsdl2$secondaryArchSuffix
 	devel:libsdl2_mixer$secondaryArchSuffix
 "

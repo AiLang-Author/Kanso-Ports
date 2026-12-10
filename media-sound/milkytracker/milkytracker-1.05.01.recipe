@@ -34,13 +34,11 @@ PROVIDES="
 	app:MilkySettings = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	lib:libzzip_0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libz$secondaryArchSuffix >= 1.2.3
 	devel:libzzip_0$secondaryArchSuffix
 	"

@@ -20,14 +20,12 @@ if [ -n "$secondaryArchSuffix" ]; then
 		"
 fi
 REQUIRES="
-	kanso$secondaryArchSuffix
 	file_sharedir
 	vendor_perl
 	lib:libexpat$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	file_sharedir_install
 	devel:libexpat$secondaryArchSuffix
 	"

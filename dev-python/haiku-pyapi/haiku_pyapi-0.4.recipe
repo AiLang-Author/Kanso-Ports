@@ -28,10 +28,8 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix
@@ -54,7 +52,6 @@ for i in "${!PYTHON_VERSIONS[@]}"; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso$secondaryArchSuffix
 		cmd:python$pythonVersion
 		\""
 	BUILD_PREREQUIRES+="

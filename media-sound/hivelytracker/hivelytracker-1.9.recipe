@@ -22,7 +22,6 @@ PROVIDES="
 	app:HivelyTracker = $portVersion
 	"
 REQUIRES="
-	kanso
 	dejavu
 	lib:libfreetype
 	lib:libSDL_1.2
@@ -32,7 +31,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libfreetype
 	devel:libSDL_1.2
 	devel:libSDL_image_1.2

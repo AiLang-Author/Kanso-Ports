@@ -16,11 +16,9 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 PYTHON_PACKAGES=(python310)
@@ -46,7 +44,6 @@ for i in "${!PYTHON_PACKAGES[@]}"; do
 			\""
 	fi
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		pillow_$pythonPackage
 		cmd:python$pythonVersion
 		\""

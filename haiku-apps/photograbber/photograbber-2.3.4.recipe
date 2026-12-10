@@ -24,13 +24,11 @@ PROVIDES="
 	app:PhotoGrabber = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libexif
 	lib:libiconv
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libexif
 	devel:libiconv
 	"

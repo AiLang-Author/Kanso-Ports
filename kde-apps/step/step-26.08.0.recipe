@@ -46,7 +46,6 @@ PROVIDES="
 	app:Step = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libgsl$secondaryArchSuffix
 	lib:libqalculate$secondaryArchSuffix
@@ -80,7 +79,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:eigen$secondaryArchSuffix
 	devel:libgsl$secondaryArchSuffix
 	devel:libqalculate$secondaryArchSuffix

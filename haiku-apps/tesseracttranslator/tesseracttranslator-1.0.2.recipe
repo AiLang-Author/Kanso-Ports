@@ -16,12 +16,10 @@ PROVIDES="
 	addon:TesseractTranslator$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libtesseract$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:liblept$secondaryArchSuffix
 	devel:libtesseract$secondaryArchSuffix
 	"

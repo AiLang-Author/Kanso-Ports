@@ -16,7 +16,6 @@ PROVIDES="
 	hack = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_PREREQUIRES="

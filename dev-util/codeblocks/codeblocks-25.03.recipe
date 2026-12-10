@@ -30,7 +30,6 @@ PROVIDES="
 	lib:libcodeblocks$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libatk_1.0$secondaryArchSuffix
 	lib:libcairo$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -90,7 +89,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	wxgtk${secondaryArchSuffix}_devel
 	devel:libcairo$secondaryArchSuffix
 	devel:libjpeg$secondaryArchSuffix

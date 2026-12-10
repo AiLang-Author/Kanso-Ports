@@ -18,7 +18,6 @@ PROVIDES="
 	app:Pingus = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libglu$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -30,7 +29,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libboost_system$secondaryArchSuffix >= 1.88.0
 	devel:libGL$secondaryArchSuffix
 	devel:libglu$secondaryArchSuffix

@@ -27,12 +27,10 @@ PROVIDES="
 	lsp_dragonscript$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:node$secondaryArchSuffix >= 20
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 
 INSTALL()

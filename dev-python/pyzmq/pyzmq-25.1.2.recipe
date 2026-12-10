@@ -16,11 +16,9 @@ PROVIDES="
 	pyzmq$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libzmq$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
@@ -45,7 +43,6 @@ for i in "${!PYTHON_VERSIONS[@]}"; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso$secondaryArchSuffix
 		lib:libzmq$secondaryArchSuffix
 		cmd:python$pythonVersion
 		\""

@@ -42,7 +42,6 @@ PROVIDES="
 	app:chessx = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libQt5Gui$secondaryArchSuffix
 	lib:libQt5Multimedia$secondaryArchSuffix
@@ -55,7 +54,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgl$secondaryArchSuffix
 	devel:libQt5Gui$secondaryArchSuffix
 	devel:libQt5Multimedia$secondaryArchSuffix

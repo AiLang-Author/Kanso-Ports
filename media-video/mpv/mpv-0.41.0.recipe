@@ -31,7 +31,6 @@ PROVIDES="
 	lib:libmpv$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libass$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavdevice$secondaryArchSuffix
@@ -62,7 +61,6 @@ PROVIDES_devel="
 	devel:libmpv$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES_devel="
-	kanso$secondaryArchSuffix
 	mpv$secondaryArchSuffix == $portVersion base
 	ffmpeg8${secondaryArchSuffix}_devel
 	devel:libass$secondaryArchSuffix
@@ -83,7 +81,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	ffmpeg8${secondaryArchSuffix}_devel
 	devel:libass$secondaryArchSuffix
 	devel:libbluray$secondaryArchSuffix

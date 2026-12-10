@@ -30,7 +30,6 @@ PROVIDES="
 	cmd:ndisasm$commandSuffix = $portVersion compat >= 1
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 if [ "$targetArchitecture" = x86_gcc2 ]; then
 	REPLACES="
@@ -39,7 +38,6 @@ if [ "$targetArchitecture" = x86_gcc2 ]; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:awk

@@ -20,12 +20,10 @@ PROVIDES="
 	cmd:runhugs$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libncursesw$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libncursesw$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

@@ -22,7 +22,6 @@ PROVIDES="
 	lib:libvterm$secondaryArchSuffix = 0.0.0 compat >= 0
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -33,12 +32,10 @@ PROVIDES_devel="
 	devel:libvterm$secondaryArchSuffix = 0.0.0 compat >= 0
 "
 REQUIRES_devel="
-	kanso$secondaryArchSuffix
 	libvterm$secondaryArchSuffix == $portVersion base
 "
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix

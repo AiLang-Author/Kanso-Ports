@@ -25,7 +25,6 @@ PROVIDES="
 	lib:libQt6TextToSpeech$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libflite$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libopenal$secondaryArchSuffix
@@ -45,7 +44,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libflite$secondaryArchSuffix
 	devel:libQt6Core$secondaryArchSuffix == $libVersion
 	devel:libQt6Multimedia$secondaryArchSuffix == $libVersion

@@ -23,7 +23,6 @@ PROVIDES="
 	app:Sigil$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	chardet_$pythonPackage
 	cssselect_$pythonPackage
 	html5lib_$pythonPackage
@@ -40,7 +39,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	chardet_$pythonPackage
 	cssselect_$pythonPackage
 	html5lib_$pythonPackage

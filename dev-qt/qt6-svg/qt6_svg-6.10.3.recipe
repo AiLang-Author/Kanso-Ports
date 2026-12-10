@@ -25,7 +25,6 @@ PROVIDES="
 	lib:libQt6SvgWidgets$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix == $libVersion
 	lib:libQt6Gui$secondaryArchSuffix == $libVersion
@@ -47,7 +46,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt6Core$secondaryArchSuffix == $libVersion
 	devel:libQt6Gui$secondaryArchSuffix == $libVersion
 	devel:libQt6Widgets$secondaryArchSuffix == $libVersion

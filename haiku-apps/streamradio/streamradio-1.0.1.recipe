@@ -25,12 +25,10 @@ PROVIDES="
 	app:StreamRadio = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libstdc++$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

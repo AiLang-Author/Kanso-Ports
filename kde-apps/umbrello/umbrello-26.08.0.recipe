@@ -24,7 +24,6 @@ PROVIDES="
 	app:Umbrello = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libxml2$secondaryArchSuffix
 	lib:libxslt$secondaryArchSuffix
@@ -62,7 +61,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	kdevelop_pg_qt6${secondaryArchSuffix}_devel
 	devel:libKDevPlatformUtil$secondaryArchSuffix
 	devel:libomp$secondaryArchSuffix

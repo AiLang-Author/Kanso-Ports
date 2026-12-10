@@ -29,14 +29,12 @@ PROVIDES="
 	cmd:kapidox_generate	= $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:python$pythonVersion
 	jinja2_$pythonPackage
 	pyyaml_$pythonPackage
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	build_$pythonPackage
 	installer_$pythonPackage
 	setuptools_$pythonPackage

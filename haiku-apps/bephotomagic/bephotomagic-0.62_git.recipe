@@ -18,13 +18,11 @@ PROVIDES="
 	app:BePhotoMagic = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libbz2
 	lib:libimagemanip
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libbz2
 	devel:libimagemanip
 	"

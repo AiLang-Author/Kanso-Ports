@@ -30,7 +30,6 @@ PROVIDES="
 	lib:libKDSoapWSDiscoveryClient$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libkdsoap$secondaryArchSuffix
 	lib:libkdsoap_server$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -47,7 +46,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libkdsoap$secondaryArchSuffix
 	devel:libkdsoap_server$secondaryArchSuffix

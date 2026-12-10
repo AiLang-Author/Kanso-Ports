@@ -29,7 +29,6 @@ PROVIDES="
 	lib:liblabplot$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libqtadvanceddocking_qt6$secondaryArchSuffix
 	lib:libcantorlibs$secondaryArchSuffix
 	lib:libcerf$secondaryArchSuffix
@@ -97,7 +96,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:eigen$secondaryArchSuffix
 	devel:libqtadvanceddocking_qt6$secondaryArchSuffix
 	devel:libcantorlibs$secondaryArchSuffix

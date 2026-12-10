@@ -27,7 +27,6 @@ if [ -z "$secondaryArchSuffix" ]; then
 fi
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libncurses$secondaryArchSuffix
 	"
 PROVIDES_devel="
@@ -37,11 +36,9 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	dialog$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libncurses$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

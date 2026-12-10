@@ -168,7 +168,6 @@ PROVIDES="
 	cmd:swiftc$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	llvm17$secondaryArchSuffix
 	lib:libatomic$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
@@ -180,7 +179,6 @@ CONFLICTS="
 	swift_lang$secondaryArchSuffix
 	"
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	gcc${secondaryArchSuffix}_syslibs_devel
 	devel:libcharset$secondaryArchSuffix
 	devel:libedit$secondaryArchSuffix

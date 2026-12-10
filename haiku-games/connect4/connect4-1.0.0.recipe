@@ -18,11 +18,9 @@ PROVIDES="
 	app:Connect4 = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

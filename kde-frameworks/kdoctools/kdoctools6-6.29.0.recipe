@@ -23,7 +23,6 @@ PROVIDES="
 	lib:libKF6DocTools$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libexslt$secondaryArchSuffix
 	lib:libKF6Archive$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -48,7 +47,6 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	docbook_xml_dtd
 	docbook_xsl_stylesheets >= 1.79.2
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion

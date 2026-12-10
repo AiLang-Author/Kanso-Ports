@@ -76,7 +76,6 @@ PROVIDES="
 	app:LibreOffice = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libabw_0.1$secondaryArchSuffix
 	lib:libargon2$secondaryArchSuffix
 	lib:libboost_date_time$secondaryArchSuffix
@@ -182,7 +181,6 @@ REPLACES_${langcode}=\"\
 done
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	glm${secondaryArchSuffix}_devel
 	poppler23${secondaryArchSuffix}_devel
 	poppler23_qt6${secondaryArchSuffix}_devel

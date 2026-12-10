@@ -19,12 +19,10 @@ PROVIDES="
 	app:CmakeHaiku = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:cmake
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

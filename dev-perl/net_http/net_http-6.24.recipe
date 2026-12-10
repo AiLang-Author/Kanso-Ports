@@ -19,13 +19,11 @@ PROVIDES="
 	net_http = $portVersion
 	"
 REQUIRES="
-	kanso
 	uri
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -73,11 +73,9 @@ PROVIDES="
 	edk2$secondaryArchSuffix = $portVersion compat >= 0
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
  	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libuuid$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

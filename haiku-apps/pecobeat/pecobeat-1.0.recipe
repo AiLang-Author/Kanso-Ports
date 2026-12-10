@@ -19,12 +19,10 @@ PROVIDES="
 	app:PecoBeat = $portVersion
 	"
 REQUIRES="
-	kanso
 	internalmidi
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

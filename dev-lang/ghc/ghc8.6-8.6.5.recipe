@@ -42,15 +42,12 @@ PROVIDES="
 	lib:libHSinteger_gmp_1.0.2.0_ghc$portVersion$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix >= $kansoVersion
 	lib:libiconv$secondaryArchSuffix
 	lib:libncursesw$secondaryArchSuffix >= 6
 	lib:libz$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel >= $kansoVersion
-	kanso_devel >= $kansoVersion
 	devel:libgmp$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix
 	devel:libncursesw$secondaryArchSuffix >= 6

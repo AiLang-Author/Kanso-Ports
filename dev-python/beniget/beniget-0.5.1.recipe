@@ -25,7 +25,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		gast_$pythonPackage
 		cmd:python$pythonVersion
 		\""

@@ -22,14 +22,11 @@ PROVIDES="
 	lib:libfSub
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
-	kanso_devel
 	makefile_engine
 	cmd:gcc
 	cmd:make

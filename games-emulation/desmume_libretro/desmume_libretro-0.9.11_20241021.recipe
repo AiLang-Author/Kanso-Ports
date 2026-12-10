@@ -22,12 +22,10 @@ PROVIDES="
 	addon:desmume_libretro$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	retroarch$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	libpcap${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="

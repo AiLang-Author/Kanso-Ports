@@ -26,13 +26,11 @@ PROVIDES="
 	monsterz = $portVersion
 	"
 REQUIRES="
-	kanso
 	pygame_$pythonPackage
 	cmd:python$pythonVersion
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 PATCH()

@@ -12,7 +12,6 @@ ARCHITECTURES="all !x86_gcc2"
 SECONDARY_ARCHITECTURES="x86"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libglib_2.0$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
@@ -54,7 +53,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso$secondaryArchSuffix
 		cmd:python$pythonVersion
 		lib:libffi$secondaryArchSuffix
 		lib:libgirepository_2.0$secondaryArchSuffix

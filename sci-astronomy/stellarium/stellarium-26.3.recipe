@@ -19,7 +19,6 @@ PROVIDES="
 	app:Stellarium = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libmd4c_html$secondaryArchSuffix
 	lib:libnlopt$secondaryArchSuffix
@@ -45,7 +44,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libmd4c$secondaryArchSuffix

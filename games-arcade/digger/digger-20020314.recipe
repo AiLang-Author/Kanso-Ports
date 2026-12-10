@@ -32,13 +32,11 @@ PROVIDES="
 	app:Digger = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL_1.2$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"

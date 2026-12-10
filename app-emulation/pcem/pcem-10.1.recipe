@@ -18,7 +18,6 @@ PROVIDES="
 	app:pcem$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:liballeg$secondaryArchSuffix
 	lib:libalut$secondaryArchSuffix
 	lib:libopenal$secondaryArchSuffix
@@ -30,7 +29,6 @@ BUILD_REQUIRES="
 	devel:libopenal$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:autoconf
 	cmd:automake
 	cmd:cp

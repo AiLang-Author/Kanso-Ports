@@ -27,7 +27,6 @@ PROVIDES="
 	cmd:a68g$commandSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgsl$secondaryArchSuffix
 	lib:libgslcblas$secondaryArchSuffix
 	lib:libncurses$secondaryArchSuffix
@@ -36,7 +35,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgsl$secondaryArchSuffix
 	devel:libgslcblas$secondaryArchSuffix
 	devel:libncurses$secondaryArchSuffix

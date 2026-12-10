@@ -28,13 +28,11 @@ PROVIDES="
 	cmd:lpe = $portVersion compat >= 2
 	"
 REQUIRES="
-	kanso
 	lib:libpcre
 	lib:libpcreposix
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libpcre
 	devel:libpcreposix
 	"

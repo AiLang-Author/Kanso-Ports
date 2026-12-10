@@ -22,7 +22,6 @@ PROVIDES="
 	app:SevenKingdoms
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libenet$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -42,7 +41,6 @@ PROVIDES_doc="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:curl_config$secondaryArchSuffix
 	devel:libopenal$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix

@@ -18,7 +18,6 @@ PROVIDES="
 	tuxracer_data = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="

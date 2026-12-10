@@ -20,13 +20,11 @@ PROVIDES="
 	addon:3dengine_libretro$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	retroarch$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

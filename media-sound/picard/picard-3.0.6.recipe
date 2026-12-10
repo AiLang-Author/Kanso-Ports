@@ -34,7 +34,6 @@ PROVIDES="
 	cmd:picard_cli = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	charset_normalizer_python$pythonVersion
 	discid_python$pythonVersion
 	markdown_python$pythonVersion
@@ -49,7 +48,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	build_python$pythonVersion
 	installer_python$pythonVersion
 	pyqt6_python$pythonVersion

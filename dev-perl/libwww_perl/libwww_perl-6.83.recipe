@@ -41,7 +41,6 @@ PROVIDES="
 	cmd:lwp_request
 	"
 REQUIRES="
-	kanso
 	encode_locale
 	file_listing
 	html_parser
@@ -55,7 +54,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -20,7 +20,6 @@ PROVIDES="
 	app:OpenMortal = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libperl$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
@@ -30,7 +29,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfreetype$secondaryArchSuffix
 	devel:libSDL_1.2$secondaryArchSuffix
 	devel:libSDL_image_1.2$secondaryArchSuffix

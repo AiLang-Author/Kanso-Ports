@@ -21,11 +21,9 @@ ARCHITECTURES="all !x86_gcc2"
 SECONDARY_ARCHITECTURES="x86"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libxml2$secondaryArchSuffix
 	devel:libxslt$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
@@ -68,7 +66,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso$secondaryArchSuffix
 		cmd:python$pythonVersion
 		lib:libxml2$secondaryArchSuffix
 		lib:libxslt$secondaryArchSuffix

@@ -14,13 +14,11 @@ PROVIDES="
 	business_ismn = $portVersion
 	"
 REQUIRES="
-	kanso
 	tie_cycle
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

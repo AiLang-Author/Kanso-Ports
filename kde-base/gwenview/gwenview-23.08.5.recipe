@@ -28,7 +28,6 @@ PROVIDES="
 	"
 REQUIRES="
 	dbus$secondaryArchSuffix
-	kanso$secondaryArchSuffix
 	lib:libexiv2$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -80,7 +79,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libexiv2$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix

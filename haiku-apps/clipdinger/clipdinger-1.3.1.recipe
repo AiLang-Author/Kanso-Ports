@@ -39,12 +39,10 @@ PROVIDES="
 	app:Clipdinger = $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:curl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

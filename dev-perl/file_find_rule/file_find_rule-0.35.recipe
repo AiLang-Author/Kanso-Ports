@@ -16,14 +16,12 @@ PROVIDES="
 	cmd:findrule
 	"
 REQUIRES="
-	kanso
 	number_compare
 	text_glob
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -23,7 +23,6 @@ PROVIDES="
 	app:GoldenDict$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libao$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
@@ -52,7 +51,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libao$secondaryArchSuffix
 	devel:libavcodec$secondaryArchSuffix
 	devel:libavformat$secondaryArchSuffix

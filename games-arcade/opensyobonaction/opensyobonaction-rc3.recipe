@@ -40,7 +40,6 @@ PROVIDES="
 	app:syobonaction = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_gfx$secondaryArchSuffix
 	lib:libSDL_image_1.2$secondaryArchSuffix
@@ -56,7 +55,6 @@ BUILD_REQUIRES="
 	devel:libSDL_ttf$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:g++$secondaryArchSuffix
 	cmd:make
 	"

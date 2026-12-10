@@ -61,7 +61,6 @@ PROVIDES="
 	lib:libwordsprivate$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libetonyek_0.1$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
@@ -127,7 +126,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:eigen$secondaryArchSuffix
 	devel:libboost_thread$secondaryArchSuffix >= 1.90.0
 	devel:libetonyek_0.1$secondaryArchSuffix

@@ -23,13 +23,11 @@ PROVIDES="
 	cmd:odin= $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libLLVM$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libLLVM$secondaryArchSuffix >= 20
 	"

@@ -19,7 +19,6 @@ PROVIDES="
 	lib:libKF5Attica$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	"
 
@@ -29,11 +28,9 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	attica$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libQt5Core$secondaryArchSuffix
 	"

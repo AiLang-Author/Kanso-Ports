@@ -28,7 +28,6 @@ PROVIDES="
 	app:ArxLibertatis
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libglew$secondaryArchSuffix
@@ -38,7 +37,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	glm${secondaryArchSuffix}_devel
 	devel:libboost_system$secondaryArchSuffix >= 1.83.0
 	devel:libfreetype$secondaryArchSuffix

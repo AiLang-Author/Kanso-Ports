@@ -27,7 +27,6 @@ PROVIDES="
 	lib:libPtex$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
@@ -40,7 +39,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libz$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

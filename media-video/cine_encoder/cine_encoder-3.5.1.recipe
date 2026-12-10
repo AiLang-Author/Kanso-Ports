@@ -22,7 +22,6 @@ PROVIDES="
 	app:CineEncoder$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:ffmpeg
 	cmd:mediainfo
 	lib:libGL$secondaryArchSuffix
@@ -34,7 +33,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libmediainfo$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix
 	devel:libQt5Gui$secondaryArchSuffix

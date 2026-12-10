@@ -19,7 +19,6 @@ PROVIDES="
 	jamfile_engine = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD()

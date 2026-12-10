@@ -19,7 +19,6 @@ PROVIDES="
 	app:Klickety = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKDEGames6$secondaryArchSuffix
 	# KF6
@@ -49,7 +48,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libKDEGames6$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

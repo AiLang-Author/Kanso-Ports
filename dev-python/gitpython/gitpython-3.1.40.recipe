@@ -14,11 +14,9 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 TEST_REQUIRES="
@@ -35,7 +33,6 @@ for i in "${!PYTHON_VERSIONS[@]}"; do
 		${portName}_$pythonPackage = $portVersion
 		\""
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		gitdb_$pythonPackage
 		cmd:python$pythonVersion
 		\""

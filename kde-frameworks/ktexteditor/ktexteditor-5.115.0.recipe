@@ -22,7 +22,6 @@ PROVIDES="
 	lib:libKF5TextEditor$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libKF5Archive$secondaryArchSuffix
 	lib:libKF5Auth$secondaryArchSuffix
 	lib:libKF5Codecs$secondaryArchSuffix
@@ -66,7 +65,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libeditorconfig$secondaryArchSuffix
 	devel:libKF5Archive$secondaryArchSuffix == $portVersion

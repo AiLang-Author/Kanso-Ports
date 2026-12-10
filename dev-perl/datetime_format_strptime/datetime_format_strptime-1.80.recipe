@@ -16,13 +16,11 @@ PROVIDES="
 	datetime_format_strptime = $portVersion
 	"
 REQUIRES="
-	kanso
 	datetime
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

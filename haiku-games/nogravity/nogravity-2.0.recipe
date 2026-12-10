@@ -31,7 +31,6 @@ PROVIDES="
 	app:nogravity = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libgl
 	lib:libogg
 	lib:libpng16
@@ -40,7 +39,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libgl
 	devel:libpng16
 	devel:libvorbis

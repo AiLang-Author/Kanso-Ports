@@ -33,12 +33,10 @@ PROVIDES="
 	app:DjVuViewer = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libdjvulibre
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libdjvulibre
 	"
 BUILD_PREREQUIRES="

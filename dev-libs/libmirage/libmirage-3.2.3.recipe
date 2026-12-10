@@ -24,7 +24,6 @@ PROVIDES="
 	lib:libmirage$secondaryArchSuffix = 11.0.0 compat >= 11
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgio_2.0$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libgmodule_2.0$secondaryArchSuffix
@@ -43,7 +42,6 @@ REQUIRES_devel="
 "
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libglib_2.0$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

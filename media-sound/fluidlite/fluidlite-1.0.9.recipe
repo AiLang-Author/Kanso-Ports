@@ -28,7 +28,6 @@ PROVIDES="
 	lib:libfluidlite$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libogg$secondaryArchSuffix
 	lib:libvorbis$secondaryArchSuffix
 	lib:libvorbisfile$secondaryArchSuffix
@@ -47,7 +46,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libogg$secondaryArchSuffix
 	devel:libvorbis$secondaryArchSuffix
 	devel:libvorbisfile$secondaryArchSuffix

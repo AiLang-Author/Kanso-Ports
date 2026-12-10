@@ -22,7 +22,6 @@ PROVIDES="
 	app:TeXstudio = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libhunspell_1.7$secondaryArchSuffix
@@ -49,7 +48,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libhunspell_1.7$secondaryArchSuffix

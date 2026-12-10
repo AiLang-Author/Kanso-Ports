@@ -18,7 +18,6 @@ PROVIDES="
 	app:dragonmemory = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libGL
 	lib:libSDL_1.2
 	lib:libSDL_image_1.2
@@ -26,7 +25,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libGL
 	devel:libSDL_1.2
 	devel:libSDL_image_1.2

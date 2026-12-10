@@ -19,12 +19,10 @@ PROVIDES="
 	cmd:xmlbmessage
 	"
 REQUIRES="
-	kanso
 	lib:libtinyxml
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libtinyxml
 	"
 

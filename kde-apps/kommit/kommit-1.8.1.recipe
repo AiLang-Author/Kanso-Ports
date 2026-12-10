@@ -34,7 +34,6 @@ PROVIDES="
 	lib:libkommitwidgets$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libdolphinvcs$secondaryArchSuffix
 	lib:libgit2$secondaryArchSuffix
@@ -85,7 +84,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libdolphinvcs$secondaryArchSuffix >= 6
 	devel:libgit2$secondaryArchSuffix >= 1.9
 	devel:libpcre$secondaryArchSuffix

@@ -29,11 +29,9 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 PYTHON_VERSIONS=(3.10)
@@ -47,7 +45,6 @@ for i in "${!PYTHON_VERSIONS[@]}"; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		cmd:python$pythonVersion
 		\""
 

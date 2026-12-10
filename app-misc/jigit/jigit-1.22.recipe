@@ -34,7 +34,6 @@ PROVIDES="
 	lib:libjte$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -61,7 +60,6 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	jigit$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	cmd:awk
 	cmd:bash
 	cmd:wc
@@ -72,7 +70,6 @@ REQUIRES_tools="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"

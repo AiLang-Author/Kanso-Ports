@@ -24,7 +24,6 @@ PROVIDES="
 	app:MasterPiece = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	docutils_python310
 	cmd:rst2pdf
 	lib:liblayout$secondaryArchSuffix
@@ -33,7 +32,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libpython3.10$secondaryArchSuffix
 	devel:libsqlite3$secondaryArchSuffix
 	"

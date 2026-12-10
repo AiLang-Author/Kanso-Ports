@@ -58,7 +58,6 @@ PROVIDES="
 	app:LibreOffice = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libabw_0.1$secondaryArchSuffix
 	lib:libboost_date_time$secondaryArchSuffix
 	lib:libboost_filesystem$secondaryArchSuffix
@@ -168,7 +167,6 @@ REPLACES_${langcode}=\"
 done
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	glm${secondaryArchSuffix}_devel
 	icu74${secondaryArchSuffix}_devel
 	unixodbc${secondaryArchSuffix}_devel

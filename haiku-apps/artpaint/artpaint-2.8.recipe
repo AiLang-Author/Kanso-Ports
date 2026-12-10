@@ -22,12 +22,10 @@ PROVIDES="
 	app:ArtPaint = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:find
 	devel:libz$secondaryArchSuffix
 	"

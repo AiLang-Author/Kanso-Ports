@@ -22,7 +22,6 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libenet$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -35,7 +34,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libenet$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

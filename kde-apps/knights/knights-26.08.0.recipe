@@ -36,7 +36,6 @@ PROVIDES="
 	app:KNights = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:gnuchess
 	cmd:stockfish
 	lib:libGL$secondaryArchSuffix
@@ -71,7 +70,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libKDEGames6$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

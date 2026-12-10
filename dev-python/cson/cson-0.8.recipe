@@ -10,7 +10,6 @@ CHECKSUM_SHA256="163a18fccbb5bd0911d20f0ef5876ce5a08057b05ba212571579578f292ed10
 ARCHITECTURES="any"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 PYTHON_VERSIONS=(3.10 3.14)
@@ -33,7 +32,6 @@ for pythonVersion in "${PYTHON_VERSIONS[@]}"; do
 		cson_$pythonPackage = $portVersion
 		\""
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		cmd:python$pythonVersion
 		speg_$pythonPackage
 		\""

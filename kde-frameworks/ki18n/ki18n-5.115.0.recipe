@@ -24,7 +24,6 @@ PROVIDES="
 	lib:libKF5I18nLocaleData$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	"
@@ -39,7 +38,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libintl$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

@@ -21,7 +21,6 @@ PROVIDES="
 	app:MuseScore = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libmp3lame$secondaryArchSuffix
@@ -42,7 +41,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfreetype$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libmp3lame$secondaryArchSuffix

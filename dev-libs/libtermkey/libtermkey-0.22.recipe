@@ -21,7 +21,6 @@ PROVIDES="
 	lib:libtermkey$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libncurses$secondaryArchSuffix
 	"
 
@@ -34,7 +33,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libncurses$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

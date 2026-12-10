@@ -33,7 +33,6 @@ PROVIDES="
 	elforkane_data
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_PREREQUIRES="

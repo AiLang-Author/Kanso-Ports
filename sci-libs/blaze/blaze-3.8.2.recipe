@@ -24,12 +24,10 @@ PROVIDES="
 	devel:blaze$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libopenblas$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libopenblas$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

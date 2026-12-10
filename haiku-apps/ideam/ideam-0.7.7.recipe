@@ -23,12 +23,10 @@ PROVIDES="
 	app:Ideam = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libscintilla$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libscintilla$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

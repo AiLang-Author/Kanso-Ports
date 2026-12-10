@@ -29,12 +29,10 @@ PROVIDES="
 	app:Recibe = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libsqlite3
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libsqlite3
 	"
 BUILD_PREREQUIRES="

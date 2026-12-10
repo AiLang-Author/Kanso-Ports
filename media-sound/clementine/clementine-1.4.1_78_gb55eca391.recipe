@@ -48,7 +48,6 @@ PROVIDES="
 	"
 REQUIRES="
 	dbus$secondaryArchSuffix
-	kanso$secondaryArchSuffix
 	lib:libcdio$secondaryArchSuffix
 	lib:libchromaprint$secondaryArchSuffix
 	lib:libfftw3$secondaryArchSuffix
@@ -76,7 +75,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	sparsehash$secondaryArchSuffix
 	devel:libboost_atomic$secondaryArchSuffix >= 1.90.0
 	devel:libboost_chrono$secondaryArchSuffix >= 1.90.0

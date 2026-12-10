@@ -35,7 +35,6 @@ PROVIDES="
 	app:Photivo = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libexiv2$secondaryArchSuffix
 	lib:libfftw3$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -61,7 +60,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libexiv2$secondaryArchSuffix
 	devel:libfftw3$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

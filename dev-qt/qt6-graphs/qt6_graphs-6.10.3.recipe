@@ -29,7 +29,6 @@ PROVIDES="
 	lib:libQt6GraphsWidgets$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix == $libVersion
 	lib:libQt6Gui$secondaryArchSuffix == $libVersion
@@ -54,7 +53,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt6Core$secondaryArchSuffix == $libVersion
 	devel:libQt6Quick$secondaryArchSuffix == $libVersion
 	devel:libQt6Quick3D$secondaryArchSuffix == $libVersion

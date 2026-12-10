@@ -16,12 +16,10 @@ PROVIDES="
 	devel:libfblend$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:liballeg$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:liballeg$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

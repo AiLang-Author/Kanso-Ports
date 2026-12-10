@@ -23,7 +23,6 @@ PROVIDES="
 	lib:libIrrlicht$secondaryArchSuffix = $portVersion compat >= 1.8
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
@@ -42,7 +41,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix
 	devel:libjpeg$secondaryArchSuffix

@@ -31,7 +31,6 @@ PROVIDES="
 	lib:libKSeExprUI$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKF5I18n$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -52,7 +51,6 @@ CONFLICTS_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 #	qt5_tools${secondaryArchSuffix}_devel
 	devel:libKF5I18n$secondaryArchSuffix

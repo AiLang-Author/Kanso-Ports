@@ -17,13 +17,11 @@ PROVIDES="
 	test_fatal = $portVersion
 	"
 REQUIRES="
-	kanso
 	try_tiny
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

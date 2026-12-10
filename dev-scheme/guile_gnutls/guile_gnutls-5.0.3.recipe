@@ -20,14 +20,12 @@ PROVIDES="
 	guile_gnutls$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgc$secondaryArchSuffix
 	lib:libgnutls$secondaryArchSuffix
 	lib:libguile_$GUILE_VERSION$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgc$secondaryArchSuffix
 	devel:libgmp$secondaryArchSuffix
 	devel:libgnutls$secondaryArchSuffix

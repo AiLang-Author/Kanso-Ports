@@ -17,7 +17,6 @@ PROVIDES="
 	retroarch_assets = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 INSTALL()

@@ -22,12 +22,10 @@ PROVIDES="
 	cmd:luacheck.lua
 	"
 REQUIRES="
-	kanso
 	lib:liblua >= 5.3
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:liblua >= 5.3
 	"
 BUILD_PREREQUIRES="

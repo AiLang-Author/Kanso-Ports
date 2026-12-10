@@ -41,7 +41,6 @@ PROVIDES="
 	cmd:xemacs = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libncurses$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
@@ -52,7 +51,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libncurses$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix >= 1.2.8

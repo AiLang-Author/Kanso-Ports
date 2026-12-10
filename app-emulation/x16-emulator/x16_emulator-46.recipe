@@ -22,13 +22,11 @@ PROVIDES="
 	cmd:x16emu
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL2$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"

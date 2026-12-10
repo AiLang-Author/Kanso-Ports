@@ -18,7 +18,6 @@ PROVIDES="
 	params_validationcompiler = $portVersion
 	"
 REQUIRES="
-	kanso
 	class_xsaccessor
 	eval_closure
 	exception_class
@@ -26,7 +25,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

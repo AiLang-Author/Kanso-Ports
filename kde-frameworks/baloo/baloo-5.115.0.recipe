@@ -22,7 +22,6 @@ PROVIDES="
 	lib:libKF5BalooEngine$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libKF5ConfigCore$secondaryArchSuffix
 	lib:libKF5CoreAddons$secondaryArchSuffix
 	lib:libKF5FileMetaData$secondaryArchSuffix
@@ -43,7 +42,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libKF5Auth$secondaryArchSuffix == $portVersion
 	devel:libKF5Bookmarks$secondaryArchSuffix == $portVersion

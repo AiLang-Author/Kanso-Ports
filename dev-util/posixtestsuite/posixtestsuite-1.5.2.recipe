@@ -21,7 +21,6 @@ PROVIDES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cc$secondaryArchSuffix

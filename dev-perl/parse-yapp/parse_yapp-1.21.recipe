@@ -18,13 +18,11 @@ PROVIDES="
 	cmd:yapp
 	"
 REQUIRES="
-	kanso
 	vendor_perl
 	cmd:perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

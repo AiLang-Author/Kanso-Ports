@@ -18,7 +18,6 @@ PROVIDES="
 	lib:libKF5Pty$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libKF5ConfigGui$secondaryArchSuffix
 	lib:libKF5CoreAddons$secondaryArchSuffix
 	lib:libKF5I18n$secondaryArchSuffix
@@ -37,7 +36,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libKF5ConfigGui$secondaryArchSuffix == $portVersion
 	devel:libKF5CoreAddons$secondaryArchSuffix == $portVersion

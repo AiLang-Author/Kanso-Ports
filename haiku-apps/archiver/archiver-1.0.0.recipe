@@ -17,12 +17,10 @@ PROVIDES="
 	app:$APP = $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:zip
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

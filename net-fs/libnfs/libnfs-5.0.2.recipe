@@ -29,7 +29,6 @@ PROVIDES="
 	lib:libnfs$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -48,12 +47,10 @@ PROVIDES_tools="
 	cmd:nfs_stat$secondaryArchSuffix = $portVersion
 	"
 REQUIRES_tools="
-	kanso$secondaryArchSuffix
 	libnfs$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

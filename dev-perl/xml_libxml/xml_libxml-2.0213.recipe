@@ -34,7 +34,6 @@ if [ -n "$secondaryArchSuffix" ]; then
 fi
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	vendor_perl
 	xml_namespacesupport
 	xml_sax
@@ -45,7 +44,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	alien_build$secondaryArchSuffix
 	alien_libxml2$secondaryArchSuffix
 	devel:libxml2$secondaryArchSuffix

@@ -34,7 +34,6 @@ PROVIDES="
 	lib:libfossil$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
@@ -47,7 +46,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libncursesw$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"
@@ -68,7 +66,6 @@ PROVIDES_fnc="
 	cmd:fnc
 	"
 REQUIRES_fnc="
-	kanso$secondaryArchSuffix
 	libfossil$secondaryArchSuffix == $portVersion base
 	lib:libncursesw$secondaryArchSuffix
 	lib:libpanelw$secondaryArchSuffix
@@ -113,7 +110,6 @@ PROVIDES_tools="
 	cmd:f_zip
 	"
 REQUIRES_tools="
-	kanso$secondaryArchSuffix
 	libfossil$secondaryArchSuffix == $portVersion base
 	lib:libncursesw$secondaryArchSuffix
 	lib:libpanelw$secondaryArchSuffix

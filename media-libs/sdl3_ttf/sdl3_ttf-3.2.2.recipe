@@ -24,7 +24,6 @@ PROVIDES="
 	lib:libSDL3_ttf$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso${secondaryArchSuffix}
 	lib:libfreetype$secondaryArchSuffix
 	lib:libharfbuzz$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -43,7 +42,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfreetype$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libglu$secondaryArchSuffix

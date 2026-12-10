@@ -30,7 +30,6 @@ PROVIDES="
 	cmd:bacongui_gtk4$commandSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcairo$secondaryArchSuffix
 	lib:libcairo_gobject$secondaryArchSuffix
 	lib:libgio_2.0$secondaryArchSuffix
@@ -47,7 +46,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgtk_4$secondaryArchSuffix
 	devel:libgtksourceview_5$secondaryArchSuffix
 	"

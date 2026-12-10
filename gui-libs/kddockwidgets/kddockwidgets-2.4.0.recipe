@@ -25,7 +25,6 @@ PROVIDES="
 	lib:libkddockwidgets_qt6$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	nlohmann_json
 	lib:libfmt$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -49,7 +48,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:nlohmann_json
 	devel:libfmt$secondaryArchSuffix >= 11
 	devel:libspdlog$secondaryArchSuffix

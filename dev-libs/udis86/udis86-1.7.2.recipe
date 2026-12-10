@@ -24,11 +24,9 @@ PROVIDES="
 	devel:libudis86
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_PREREQUIRES="
-	kanso_devel
 	cmd:aclocal
 	cmd:autoconf
 	cmd:gcc

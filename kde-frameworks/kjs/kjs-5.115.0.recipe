@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libKF5JSApi$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libKF5DocTools$secondaryArchSuffix
 	lib:libpcre$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -36,7 +35,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	docbook_xml_dtd
 	docbook_xsl_stylesheets == 1.79.2
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion

@@ -41,13 +41,11 @@ PROVIDES="
 	cmd:update_distcc_symlinks$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libpopt$secondaryArchSuffix
 	lib:libpython${PYTHON_VERSION}$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libpopt$secondaryArchSuffix
 	devel:libpython${PYTHON_VERSION}$secondaryArchSuffix
 	"

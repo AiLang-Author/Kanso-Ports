@@ -24,7 +24,6 @@ PROVIDES="
 	app:Powder = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libfftw3$secondaryArchSuffix
@@ -37,7 +36,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix
 	devel:libfftw3$secondaryArchSuffix

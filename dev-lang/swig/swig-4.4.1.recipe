@@ -35,13 +35,11 @@ PROVIDES="
 	cmd:swig = $portVersion compat >= 4
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libpcre2_8$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libpcre2_8$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"

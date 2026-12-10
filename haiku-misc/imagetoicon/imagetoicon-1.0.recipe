@@ -19,11 +19,9 @@ PROVIDES="
 	app:ImageToIcon
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	jamfile_engine
 	"
 BUILD_PREREQUIRES="

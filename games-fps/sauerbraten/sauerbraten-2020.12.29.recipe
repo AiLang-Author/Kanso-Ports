@@ -22,7 +22,6 @@ PROVIDES="
 	app:sauer_server
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	lib:libSDL2_image_2.0$secondaryArchSuffix
@@ -31,7 +30,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgl$secondaryArchSuffix
 	devel:libSDL2$secondaryArchSuffix
 	devel:libSDL2_image$secondaryArchSuffix

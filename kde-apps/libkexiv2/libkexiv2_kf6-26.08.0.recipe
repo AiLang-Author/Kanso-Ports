@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libKExiv2Qt6$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libexiv2$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -39,7 +38,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libexiv2$secondaryArchSuffix
 	devel:libQt6Core$secondaryArchSuffix

@@ -45,7 +45,6 @@ PROVIDES="
 	lib:libasr$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libssl$secondaryArchSuffix
 	"
 
@@ -58,7 +57,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libssl$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

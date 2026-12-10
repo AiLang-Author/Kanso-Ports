@@ -17,7 +17,6 @@ PROVIDES="
 	lib:libKF5ItemViews$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	lib:libQt5Gui$secondaryArchSuffix
 	lib:libQt5Widgets$secondaryArchSuffix
@@ -32,7 +31,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix
 	"

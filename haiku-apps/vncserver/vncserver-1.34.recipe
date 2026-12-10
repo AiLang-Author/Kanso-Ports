@@ -36,12 +36,10 @@ PROVIDES="
 	cmd:vncserver = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libz
 	"
 BUILD_PREREQUIRES="

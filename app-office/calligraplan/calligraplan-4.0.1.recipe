@@ -53,7 +53,6 @@ PROVIDES="
 	lib:libcalligraplanworkprivate$secondaryArchSuffix = $libVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKChart6$secondaryArchSuffix
 	lib:libKGantt6$secondaryArchSuffix
@@ -94,7 +93,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libKChart6$secondaryArchSuffix
 	devel:libKGantt6$secondaryArchSuffix
 	devel:libqca_qt6$secondaryArchSuffix

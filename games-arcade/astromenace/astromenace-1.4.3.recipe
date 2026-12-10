@@ -28,7 +28,6 @@ PROVIDES="
 	app:AstroMenace
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libalut$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -42,7 +41,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libalut$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

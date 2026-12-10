@@ -25,7 +25,6 @@ PROVIDES="
 	lib:libKF6Archive$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:liblzma$secondaryArchSuffix
@@ -51,7 +50,6 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix

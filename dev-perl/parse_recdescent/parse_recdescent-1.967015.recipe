@@ -26,12 +26,10 @@ PROVIDES="
 	parse_recdescent = $portVersion
 	"
 REQUIRES="
-	kanso
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	module_build
 	"
 BUILD_PREREQUIRES="

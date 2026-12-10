@@ -31,7 +31,6 @@ PROVIDES="
 	app:QtCreator = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libarchive$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -70,7 +69,6 @@ REQUIRES+="
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libarchive$secondaryArchSuffix
 	devel:libexecinfo$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

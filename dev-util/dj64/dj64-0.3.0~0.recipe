@@ -31,12 +31,10 @@ PROVIDES="
 	lib:libdjstub64$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libelf$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libelf$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

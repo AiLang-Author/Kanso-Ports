@@ -28,7 +28,6 @@ PROVIDES="
 	app:Tellico = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcdio$secondaryArchSuffix
 	lib:libexempi$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -82,7 +81,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libcdio$secondaryArchSuffix >= 19
 	devel:libexempi$secondaryArchSuffix

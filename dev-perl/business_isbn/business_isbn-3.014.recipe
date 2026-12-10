@@ -18,13 +18,11 @@ PROVIDES="
 	business_isbn = $portVersion
 	"
 REQUIRES="
-	kanso
 	business_isbn_data
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

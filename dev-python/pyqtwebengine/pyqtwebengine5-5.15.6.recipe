@@ -31,7 +31,6 @@ PROVIDES="
 	pyqtwebengine5$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libQt5Bluetooth$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	lib:libQt5Designer$secondaryArchSuffix
@@ -68,7 +67,6 @@ PROVIDES_python310="
 	pyqtwebengine5${secondaryArchSuffix}_python310 = $portVersionCompat
 	"
 REQUIRES_python310="
-	kanso$secondaryArchSuffix
 	pyqtwebengine5$secondaryArchSuffix == $portVersion base
 	pyqt5_python310
 	pyqt5_sip_python310
@@ -83,7 +81,6 @@ if [ "$targetArchitecture" = "x86_gcc2" ]; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	pyqt_builder_python310
 	pyqt5_python310
 	setuptools_python310

@@ -22,12 +22,10 @@ PROVIDES="
 	gphotofs$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgphoto2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	userland_fs
 	devel:libglib_2.0$secondaryArchSuffix >= 0.38
 	devel:libgphoto2$secondaryArchSuffix

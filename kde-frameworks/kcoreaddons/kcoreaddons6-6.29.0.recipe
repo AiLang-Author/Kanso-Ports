@@ -28,7 +28,6 @@ PROVIDES="
 	lib:libKF6coreaddons$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
 	lib:libQt6Network$secondaryArchSuffix
 	lib:libQt6Qml$secondaryArchSuffix
@@ -51,7 +50,6 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	gcc${secondaryArchSuffix}_syslibs_devel
 	qt6_tools${secondaryArchSuffix}_devel

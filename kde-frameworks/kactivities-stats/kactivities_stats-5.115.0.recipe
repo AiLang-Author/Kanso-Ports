@@ -21,7 +21,6 @@ PROVIDES="
 	lib:libKF5ActivitiesStats$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libKF5Activities$secondaryArchSuffix
 	lib:libKF5ConfigCore$secondaryArchSuffix
 	lib:libKF5CoreAddons$secondaryArchSuffix
@@ -39,7 +38,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libboost_system$secondaryArchSuffix
 	devel:libKF5Activities$secondaryArchSuffix == $portVersion

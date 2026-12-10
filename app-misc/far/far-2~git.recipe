@@ -22,11 +22,9 @@ PROVIDES="
 	cmd:far = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	wxqt${secondaryArchSuffix}_devel
 	devel:libglib_2.0$secondaryArchSuffix
 	"

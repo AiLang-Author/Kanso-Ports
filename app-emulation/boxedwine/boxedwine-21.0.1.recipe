@@ -29,7 +29,6 @@ PROVIDES="
 	app:Boxedwine
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
@@ -42,7 +41,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix
 	devel:libgl$secondaryArchSuffix

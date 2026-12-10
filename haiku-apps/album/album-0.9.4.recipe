@@ -26,13 +26,11 @@ PROVIDES="
 	app:Album = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libintl
 	lib:libiptcdata
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libintl
 	devel:libiptcdata
 	"

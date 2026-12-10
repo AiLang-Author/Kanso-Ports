@@ -25,7 +25,6 @@ PROVIDES="
 	lib:liborc_test_0.4$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -36,12 +35,10 @@ PROVIDES_devel="
 	devel:liborc_test_0.4$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES_devel="
-	kanso$secondaryArchSuffix
 	orc$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix

@@ -28,7 +28,6 @@ PROVIDES="
 	lib:libqjs$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 REPLACES="quickjs$secondaryArchSuffix"
 
@@ -42,7 +41,6 @@ REQUIRES_devel="
 REPLACES_devel="quickjs${secondaryArchSuffix}_devel"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

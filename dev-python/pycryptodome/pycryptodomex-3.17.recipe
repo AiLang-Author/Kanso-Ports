@@ -26,11 +26,9 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgmp$secondaryArchSuffix
 	"
 
@@ -48,7 +46,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 			\""
 	fi
 	eval "REQUIRES_$pythonPackage=\"
-		kanso$secondaryArchSuffix
 		lib:libgmp$secondaryArchSuffix
 		cmd:python$pythonVersion
 		\""

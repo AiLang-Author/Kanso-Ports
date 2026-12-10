@@ -22,13 +22,11 @@ PROVIDES="
 	cmd:kovelcli$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libbson$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libbson$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	"

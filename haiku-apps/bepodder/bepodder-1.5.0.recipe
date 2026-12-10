@@ -44,7 +44,6 @@ PROVIDES="
 	app:BePodder = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libxml2$secondaryArchSuffix
 	"
@@ -57,7 +56,6 @@ fi
 
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libxml2$secondaryArchSuffix
 	"

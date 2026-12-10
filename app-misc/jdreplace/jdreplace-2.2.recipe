@@ -16,14 +16,12 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso
 	cmd:python3.10
 	pyqt5_python310
 	jdtranslationhelper_python310
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	setuptools_python310
 	"
 

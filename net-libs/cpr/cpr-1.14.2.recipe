@@ -22,7 +22,6 @@ PROVIDES="
 	lib:libcpr$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libssl$secondaryArchSuffix
@@ -37,7 +36,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libssl$secondaryArchSuffix >= 3
 	"

@@ -29,7 +29,6 @@ PROVIDES="
 	qml_box2d_qt5$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	lib:libQt5Gui$secondaryArchSuffix
 	lib:libQt5Network$secondaryArchSuffix
@@ -41,7 +40,6 @@ REPLACES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt5Core$secondaryArchSuffix
 	devel:libQt5Qml$secondaryArchSuffix
 	devel:libQt5Quick$secondaryArchSuffix

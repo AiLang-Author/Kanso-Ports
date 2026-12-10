@@ -22,14 +22,12 @@ PROVIDES="
 	http_cookies = $portVersion
 	"
 REQUIRES="
-	kanso
 	http_date
 	http_message
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

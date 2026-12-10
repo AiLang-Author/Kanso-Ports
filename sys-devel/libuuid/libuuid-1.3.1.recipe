@@ -24,7 +24,6 @@ PROVIDES="
 	lib:libuuid$secondaryArchSuffix = $portVersion compat >= 1.3
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 CONFLICTS="
 	util_linux${secondaryArchSuffix}_libuuid
@@ -42,7 +41,6 @@ CONFLICTS_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix

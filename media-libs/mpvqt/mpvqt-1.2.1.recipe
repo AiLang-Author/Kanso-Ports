@@ -27,7 +27,6 @@ PROVIDES="
 	lib:libMpvQt$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libmpv$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -46,7 +45,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libmpv$secondaryArchSuffix
 	devel:libQt6Core$secondaryArchSuffix

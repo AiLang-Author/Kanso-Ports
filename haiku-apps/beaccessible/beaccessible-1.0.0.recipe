@@ -19,7 +19,6 @@ PROVIDES="
 	app:BeAccessible = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
 	lib:libsqlite3$secondaryArchSuffix
 	"
@@ -29,7 +28,6 @@ if [ "$targetArchitecture" = x86_gcc2 ]; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libexpat$secondaryArchSuffix
 	devel:libsqlite3$secondaryArchSuffix
 	"

@@ -38,7 +38,6 @@ PROVIDES="
 	app:lite_xl = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libedit
 	lib:libfreetype
 	lib:libpcre2_8
@@ -47,7 +46,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libedit
 	devel:libfreetype
 	devel:libpcre2_8

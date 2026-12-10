@@ -22,12 +22,10 @@ PROVIDES="
 	app:w6 = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libpng16
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libpng
 	"
 BUILD_PREREQUIRES="

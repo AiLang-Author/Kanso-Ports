@@ -24,7 +24,6 @@ PROVIDES="
 	app:PCManFM = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libexif$secondaryArchSuffix
 	lib:libfm$secondaryArchSuffix
 	lib:libfm_qt$secondaryArchSuffix
@@ -41,7 +40,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	lxqt_build_tools$secondaryArchSuffix
 	devel:libexif$secondaryArchSuffix
 	devel:libfm$secondaryArchSuffix

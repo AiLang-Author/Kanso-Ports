@@ -17,12 +17,10 @@ PROVIDES="
 	app:Scooby = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libsanta
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libsanta
 	"
 BUILD_PREREQUIRES="

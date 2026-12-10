@@ -21,7 +21,6 @@ PROVIDES="
 	app:SuperTux
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libboost_filesystem$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libepoxy$secondaryArchSuffix
@@ -46,7 +45,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libboost_filesystem$secondaryArchSuffix >= $boostMinimumVersion
 	devel:libcurl$secondaryArchSuffix
 	devel:libepoxy$secondaryArchSuffix

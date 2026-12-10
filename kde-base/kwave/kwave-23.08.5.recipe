@@ -27,7 +27,6 @@ PROVIDES="
 	app:Kwave$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libaudiofile$secondaryArchSuffix
 	lib:libfftw3$secondaryArchSuffix
 	lib:libFLAC$secondaryArchSuffix
@@ -84,7 +83,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libaudiofile$secondaryArchSuffix
 	devel:libfftw3$secondaryArchSuffix

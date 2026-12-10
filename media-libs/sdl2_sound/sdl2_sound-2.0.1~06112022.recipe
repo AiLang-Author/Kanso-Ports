@@ -38,7 +38,6 @@ PROVIDES="
 	lib:libSDL2_sound$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	"
 
@@ -56,7 +55,6 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	sdl2_sound$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	"
 CONFLICTS_tools="
@@ -64,7 +62,6 @@ CONFLICTS_tools="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL2_2.0$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

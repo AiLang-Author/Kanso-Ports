@@ -25,7 +25,6 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libluajit_5.1$secondaryArchSuffix
 	lib:libsdl2_2.0$secondaryArchSuffix
@@ -36,7 +35,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libluajit_5.1$secondaryArchSuffix
 	devel:libsdl2_2.0$secondaryArchSuffix

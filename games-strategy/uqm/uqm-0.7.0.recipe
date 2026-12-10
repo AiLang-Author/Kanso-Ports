@@ -29,7 +29,6 @@ PROVIDES="
 	uqm$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libmikmod$secondaryArchSuffix
 	lib:libogg$secondaryArchSuffix
 	lib:libpng16$secondaryArchSuffix
@@ -40,7 +39,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libmikmod$secondaryArchSuffix
 	devel:libogg$secondaryArchSuffix
 	devel:libpng16$secondaryArchSuffix

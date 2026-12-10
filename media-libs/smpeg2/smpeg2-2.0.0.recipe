@@ -21,7 +21,6 @@ PROVIDES="
 	lib:libsmpeg2_2.0$secondaryArchSuffix = 2.0.0 compat >= 2
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libsdl2_2.0$secondaryArchSuffix
 	"
 
@@ -36,7 +35,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libsdl2_2.0$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

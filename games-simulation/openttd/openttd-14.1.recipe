@@ -18,7 +18,6 @@ PROVIDES="
 	openttd$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	openttd_gfx
 	openttd_msx
 	openttd_sfx
@@ -37,7 +36,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfreetype$secondaryArchSuffix
 	devel:libharfbuzz$secondaryArchSuffix
 	devel:libicui18n$secondaryArchSuffix >= 74

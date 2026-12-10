@@ -18,11 +18,9 @@ PROVIDES="
 	devel:util_macros = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:autoconf

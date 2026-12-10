@@ -39,7 +39,6 @@ PROVIDES="
 	app:Arduino$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	avr_binutils$secondaryArchSuffix
 	avr_gcc$secondaryArchSuffix
 	avr_libc
@@ -48,7 +47,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	openjdk8$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

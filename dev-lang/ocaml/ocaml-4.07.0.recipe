@@ -85,11 +85,9 @@ PROVIDES="
 	cmd:ocamlyacc = $portVersion compat >= 4
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

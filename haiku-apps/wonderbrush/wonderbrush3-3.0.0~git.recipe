@@ -44,17 +44,14 @@ PROVIDES="
 	app:WonderBrush3 = $portVersion compat >= 3
 	"
 REQUIRES="
-	kanso
 	lib:libfreetype
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libfreetype
 	"
 BUILD_PREREQUIRES="
-	kanso
 	cmd:gcc
 	cmd:jam
 	"

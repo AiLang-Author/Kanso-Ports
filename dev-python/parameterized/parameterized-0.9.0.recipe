@@ -14,10 +14,8 @@ PROVIDES="
 	parameterized = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 PYTHON_VERSIONS=(3.10)
@@ -29,7 +27,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		parameterized_$pythonPackage = $portVersion
 		\""
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		cmd:python$pythonVersion
 		\""
 	BUILD_REQUIRES+="

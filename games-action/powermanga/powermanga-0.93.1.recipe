@@ -36,7 +36,6 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libpng16$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_mixer_1.2$secondaryArchSuffix
@@ -44,7 +43,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libpng16$secondaryArchSuffix
 	devel:libSDL_1.2$secondaryArchSuffix
 	devel:libSDL_mixer_1.2$secondaryArchSuffix

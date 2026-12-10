@@ -48,7 +48,6 @@ PROVIDES="
 	cmd:mplayer$commandSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cdrtools$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
@@ -105,7 +104,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	ffmpeg6${secondaryArchSuffix}_devel
 	samba4${secondaryArchSuffix}_devel
 	devel:liba52$secondaryArchSuffix

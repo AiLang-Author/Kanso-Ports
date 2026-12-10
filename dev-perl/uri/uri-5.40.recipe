@@ -24,13 +24,11 @@ PROVIDES="
 	uri = $portVersion
 	"
 REQUIRES="
-	kanso
 	mime_base32
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	cmd:perl
 	"
 BUILD_PREREQUIRES="

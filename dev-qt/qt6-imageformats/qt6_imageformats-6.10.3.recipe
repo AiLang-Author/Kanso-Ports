@@ -20,7 +20,6 @@ PROVIDES="
 	qt6_imageformats$secondaryArchSuffix = $portVersion compat >= 6
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libjasper$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
 	lib:libmng$secondaryArchSuffix
@@ -44,7 +43,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libjasper$secondaryArchSuffix
 	devel:libjpeg$secondaryArchSuffix
 	devel:libmng$secondaryArchSuffix

@@ -12,7 +12,6 @@ ARCHITECTURES="all !x86_gcc2"
 SECONDARY_ARCHITECTURES="x86"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcairo$secondaryArchSuffix
 	"
 
@@ -51,7 +50,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage+=\"
-		kanso$secondaryArchSuffix
 		cmd:python$pythonVersion
 		lib:libcairo$secondaryArchSuffix
 		\""

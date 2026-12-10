@@ -25,7 +25,6 @@ PROVIDES="
 	app:slimevolley
 	"
 REQUIRES="
-	kanso
 	lib:libintl
 	lib:libSDL_1.2
 	lib:libSDL_image_1.2
@@ -34,7 +33,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libintl
 	devel:libSDL
 	devel:libSDL_image

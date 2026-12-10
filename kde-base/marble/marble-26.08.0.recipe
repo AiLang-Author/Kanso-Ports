@@ -39,7 +39,6 @@ PROVIDES="
 	lib:libmarblewidget_qt6$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	abseil_cpp.2025$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libphonon4Qt6$secondaryArchSuffix
@@ -84,7 +83,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	abseil_cpp.2025${secondaryArchSuffix}_devel
 	devel:libphonon4qt6$secondaryArchSuffix
 	devel:libprotobuf$secondaryArchSuffix

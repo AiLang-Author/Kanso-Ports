@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libimagequant$secondaryArchSuffix = 0
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgomp$secondaryArchSuffix
 	"
 
@@ -33,7 +32,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix

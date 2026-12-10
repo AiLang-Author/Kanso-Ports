@@ -419,7 +419,6 @@ PROVIDES="
 	cmd:gst_video_thumbnailer
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libglycin_2$secondaryArchSuffix
 	lib:libgio_2.0$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
@@ -430,7 +429,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libglycin_2$secondaryArchSuffix
 	devel:libgstreamer_1.0$secondaryArchSuffix
 	devel:libgstvideo_1.0$secondaryArchSuffix

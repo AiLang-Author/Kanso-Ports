@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libSDL3_image$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso${secondaryArchSuffix}
 	lib:libgif$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
@@ -40,7 +39,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgif$secondaryArchSuffix >= 7
 	devel:libjpeg$secondaryArchSuffix
 	devel:libpng16$secondaryArchSuffix

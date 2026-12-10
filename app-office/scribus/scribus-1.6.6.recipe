@@ -28,7 +28,6 @@ PROVIDES="
 	app:Scribus = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcairo$secondaryArchSuffix
 	lib:libcdr_0.1$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
@@ -68,7 +67,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libboost_filesystem$secondaryArchSuffix >= 1.90.0
 	devel:libcairo$secondaryArchSuffix
 	devel:libcdr_0.1$secondaryArchSuffix

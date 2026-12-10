@@ -34,7 +34,6 @@ PROVIDES="
 	cmd:lulit = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	luv_luajit${secondaryArchSuffix}
 	lib:libcrypto$secondaryArchSuffix >= 3
 	lib:libluajit_5.1$secondaryArchSuffix

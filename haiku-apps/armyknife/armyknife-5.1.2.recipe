@@ -22,13 +22,11 @@ PROVIDES="
 	app:ArmyKnife = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libmusicbrainz5$secondaryArchSuffix
 	lib:libtag$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libmusicbrainz5$secondaryArchSuffix
 	devel:libtag$secondaryArchSuffix
 	"

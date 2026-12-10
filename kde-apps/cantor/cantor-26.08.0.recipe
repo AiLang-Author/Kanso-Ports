@@ -45,7 +45,6 @@ PROVIDES="
 	lib:libcantorlibs$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:r
 	lib:libGL$secondaryArchSuffix
 	lib:libAnalitza$secondaryArchSuffix
@@ -101,7 +100,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	shared_mime_info$secondaryArchSuffix
 	devel:libAnalitza$secondaryArchSuffix >= 9.0.0
 	devel:libluajit_5.1$secondaryArchSuffix

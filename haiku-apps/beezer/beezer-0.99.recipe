@@ -20,7 +20,6 @@ PROVIDES="
 	app:Beezer = $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:7za
 	cmd:arj
 	cmd:bzip2
@@ -35,7 +34,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

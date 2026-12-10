@@ -38,7 +38,6 @@ PROVIDES="
 "
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgl$secondaryArchSuffix
 	devel:libglu$secondaryArchSuffix
 	devel:libpng$secondaryArchSuffix

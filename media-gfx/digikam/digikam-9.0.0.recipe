@@ -31,7 +31,6 @@ PROVIDES="
 	lib:libdigikamgui$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:exiftool
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavdevice$secondaryArchSuffix
@@ -125,12 +124,10 @@ PROVIDES_devel="
 	devel:libdigikamgui$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES_devel="
-	kanso$secondaryArchSuffix
 	digikam$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	ffmpeg8${secondaryArchSuffix}_devel
 	devel:eigen$secondaryArchSuffix

@@ -28,7 +28,6 @@ PROVIDES="
 	lib:libqca_qt5$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	ca_root_certificates
 	lib:libcrypto$secondaryArchSuffix
 	lib:libnspr4$secondaryArchSuffix
@@ -63,12 +62,10 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	qca_qt5$secondaryArchSuffix == $portVersion
-	kanso$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libgsasl$secondaryArchSuffix
 	devel:libnss3$secondaryArchSuffix

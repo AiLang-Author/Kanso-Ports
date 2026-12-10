@@ -22,7 +22,6 @@ PROVIDES="
 	app:srb2 = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libopenmpt$secondaryArchSuffix
@@ -34,7 +33,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libexecinfo$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix
 	devel:libopenmpt$secondaryArchSuffix

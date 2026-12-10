@@ -25,14 +25,12 @@ PROVIDES="
 	julia$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libuv$secondaryArchSuffix
 	lib:libpcre$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libuv$secondaryArchSuffix
 	devel:libpcre$secondaryArchSuffix
 	devel:libgmp$secondaryArchSuffix

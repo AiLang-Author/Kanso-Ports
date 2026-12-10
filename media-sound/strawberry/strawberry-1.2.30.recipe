@@ -36,7 +36,6 @@ PROVIDES="
 	app:Strawberry = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	icu74$secondaryArchSuffix
 	rapidjson$secondaryArchSuffix
 	sparsehash$secondaryArchSuffix
@@ -76,7 +75,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	icu74${secondaryArchSuffix}_devel
 	sparsehash$secondaryArchSuffix
 	devel:libboost_thread$secondaryArchSuffix >= 1.90.0

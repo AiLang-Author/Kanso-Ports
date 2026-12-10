@@ -19,13 +19,11 @@ PROVIDES="
 	app:ThemeManager = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 #XXX: suggests?
 #thememanager_themes
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

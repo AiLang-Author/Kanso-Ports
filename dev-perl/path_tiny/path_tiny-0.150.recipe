@@ -31,13 +31,11 @@ PROVIDES="
 	path_tiny = $portVersion
 	"
 REQUIRES="
-	kanso
 	unicode_utf8
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

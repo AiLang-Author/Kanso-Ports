@@ -25,11 +25,9 @@ PROVIDES="
 	hakidecors = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	haiku_source
 	devel:libfreetype
 	"

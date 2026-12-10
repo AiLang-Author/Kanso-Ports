@@ -23,12 +23,10 @@ PROVIDES="
 	app:BeGet = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:wget$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

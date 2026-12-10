@@ -17,7 +17,6 @@ PROVIDES="
 	app:GLtron
 	"
 REQUIRES="
-	kanso
 	lib:libgl
 	lib:libmikmod
 	lib:libogg
@@ -32,7 +31,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libgl
 	devel:libglu # needed by SDL
 	devel:libmikmod

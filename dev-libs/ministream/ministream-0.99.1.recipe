@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libministream$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libgobject_2.0$secondaryArchSuffix
 	# runtime requirements
@@ -37,7 +36,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libappstream$secondaryArchSuffix
 	devel:libglib_2.0$secondaryArchSuffix
 	devel:libgirepository_1.0$secondaryArchSuffix

@@ -32,12 +32,10 @@ PROVIDES="
 	cmd:heart_of_darkness
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL2_2.0$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

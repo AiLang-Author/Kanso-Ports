@@ -19,7 +19,6 @@ PROVIDES="
 	app:Renga
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libcss$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -28,7 +27,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libcss$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix

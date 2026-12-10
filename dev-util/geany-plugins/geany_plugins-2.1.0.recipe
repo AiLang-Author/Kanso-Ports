@@ -17,7 +17,6 @@ PROVIDES="
 	lib:libgeanypluginutils$secondaryArchSuffix = 0.0.0 compat >= 0
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libatk_1.0$secondaryArchSuffix
 	lib:libcairo$secondaryArchSuffix
 	lib:libcairo_gobject$secondaryArchSuffix
@@ -39,7 +38,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libatk_1.0$secondaryArchSuffix
 	devel:libcairo$secondaryArchSuffix
 	devel:libcairo_gobject$secondaryArchSuffix

@@ -83,7 +83,6 @@ PROVIDES="
 	lib:libpython$pyShortVer$secondaryArchSuffix = 1.0
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:file
 	lib:libbz2$secondaryArchSuffix
 	lib:libedit$secondaryArchSuffix
@@ -100,7 +99,6 @@ REQUIRES="
 	lib:libzstd$secondaryArchSuffix
 	"
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libedit$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix

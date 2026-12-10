@@ -38,7 +38,6 @@ BUILD_REQUIRES="
 	devel:libglib_2.0$secondaryArchSuffix >= 0.38
 	"
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	userland_fs
 	cmd:aclocal
 	cmd:autoconf

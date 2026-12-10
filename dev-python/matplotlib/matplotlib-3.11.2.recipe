@@ -35,14 +35,12 @@ ARCHITECTURES="all !x86_gcc2"
 SECONDARY_ARCHITECTURES="x86"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libqhull_r$secondaryArchSuffix
 	lib:libraqm$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfreetype$secondaryArchSuffix
 	devel:libqhull_r$secondaryArchSuffix
 	devel:libraqm$secondaryArchSuffix >= 0.10.4

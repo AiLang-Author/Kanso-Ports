@@ -23,14 +23,12 @@ PROVIDES="
 	quake3$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
 	"
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:gcc$secondaryArchSuffix
 	cmd:ld$secondaryArchSuffix
 	cmd:make

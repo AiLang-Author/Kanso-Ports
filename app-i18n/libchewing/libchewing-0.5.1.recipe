@@ -19,7 +19,6 @@ PROVIDES="
 	lib:libchewing$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libsqlite3$secondaryArchSuffix
 	"
 
@@ -32,7 +31,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libsqlite3$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

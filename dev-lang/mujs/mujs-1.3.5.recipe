@@ -24,7 +24,6 @@ PROVIDES="
 	lib:libmujs$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libreadline$secondaryArchSuffix
 	"
 
@@ -37,7 +36,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libreadline$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

@@ -18,11 +18,9 @@ PROVIDES="
 	app:CoveredCalc = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc

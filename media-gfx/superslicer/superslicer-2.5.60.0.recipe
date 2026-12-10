@@ -65,7 +65,6 @@ PROVIDES="
 	app:GCodeViewer = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libatk_1.0$secondaryArchSuffix
 	lib:libboost_atomic$secondaryArchSuffix
 	lib:libboost_chrono$secondaryArchSuffix
@@ -125,7 +124,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	boost1.83${secondaryArchSuffix}_devel
 	opencascade${secondaryArchSuffix}_devel
 	wxgtk${secondaryArchSuffix}_devel

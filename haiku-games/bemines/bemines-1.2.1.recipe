@@ -29,11 +29,9 @@ PROVIDES="
 	app:BeMines = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 BUILD_PREREQUIRES="

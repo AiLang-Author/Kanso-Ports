@@ -22,7 +22,6 @@ PROVIDES="
 	"
 REQUIRES="
 	openarena_data
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libogg$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
@@ -31,7 +30,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libglu$secondaryArchSuffix

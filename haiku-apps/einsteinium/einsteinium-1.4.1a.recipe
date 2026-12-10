@@ -23,13 +23,11 @@ PROVIDES="
 	cmd:einsteinium_engine = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libsqlite3
 	lib:libxml2
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libsqlite3
 	devel:libxml2
 	"

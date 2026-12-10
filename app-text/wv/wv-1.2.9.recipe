@@ -27,7 +27,6 @@ PROVIDES="
 	lib:libwv_1.2$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libgobject_2.0$secondaryArchSuffix
 	lib:libgsf_1$secondaryArchSuffix
@@ -71,7 +70,6 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	wv$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libgobject_2.0$secondaryArchSuffix
 	lib:libgsf_1$secondaryArchSuffix
@@ -81,7 +79,6 @@ REQUIRES_tools="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libglib_2.0$secondaryArchSuffix
 	devel:libgsf_1$secondaryArchSuffix
 	devel:libxml2$secondaryArchSuffix

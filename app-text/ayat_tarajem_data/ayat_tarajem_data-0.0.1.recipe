@@ -16,7 +16,6 @@ PROVIDES="
 	ayat_tarajem_data
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_PREREQUIRES="

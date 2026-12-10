@@ -73,7 +73,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso$secondaryArchSuffix
 		cmd:python$pythonVersion
 		lib:libclang$secondaryArchSuffix
 		lib:libGL$secondaryArchSuffix
@@ -152,7 +151,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 done
 
 BUILD_REQUIRES+="
-	kanso${secondaryArchSuffix}_devel
 	gcc${secondaryArchSuffix}_syslibs_devel
 	devel:libclang$secondaryArchSuffix >= $clangVer
 	devel:libclang_cpp$secondaryArchSuffix >= $clangVer

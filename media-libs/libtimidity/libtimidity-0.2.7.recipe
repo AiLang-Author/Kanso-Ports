@@ -27,7 +27,6 @@ PROVIDES="
 	lib:libtimidity$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libao$secondaryArchSuffix
 	"
 
@@ -40,7 +39,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libao$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

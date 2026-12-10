@@ -21,7 +21,6 @@ PROVIDES="
 	test_most = $portVersion
 	"
 REQUIRES="
-	kanso
 	exception_class
 	test_deep
 	test_differences
@@ -31,7 +30,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

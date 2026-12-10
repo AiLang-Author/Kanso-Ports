@@ -34,7 +34,6 @@ PROVIDES="
 	app:Hippo$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGl$secondaryArchSuffix
 	lib:libhunspell_1.7$secondaryArchSuffix
 	lib:libpoppler$secondaryArchSuffix
@@ -50,7 +49,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGl$secondaryArchSuffix
 	devel:libhunspell_1.7$secondaryArchSuffix
 	devel:libpoppler$secondaryArchSuffix >= 144

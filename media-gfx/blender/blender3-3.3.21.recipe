@@ -32,7 +32,6 @@ PROVIDES="
 	cmd:blender_thumbnailer.py${secondaryArchSuffix} = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	numpy${secondaryArchSuffix}_python310
 	requests_python310
 	lib:libalembic$secondaryArchSuffix
@@ -86,7 +85,6 @@ REQUIRES="
 
 # Use Boost 1.83 because openimageio2.3 doesn't build with newer versions
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	ffmpeg6${secondaryArchSuffix}_devel
 	numpy${secondaryArchSuffix}_python310
 	devel:eigen$secondaryArchSuffix

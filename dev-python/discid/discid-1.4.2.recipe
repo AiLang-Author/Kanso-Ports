@@ -18,7 +18,6 @@ if [ $effectiveTargetArchitecture = x86_gcc2 ]; then
 		"
 else
 	REQUIRES="
-		kanso
 		lib:libdiscid
 		"
 fi

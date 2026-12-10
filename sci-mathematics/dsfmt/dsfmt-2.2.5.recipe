@@ -23,7 +23,6 @@ PROVIDES="
 	lib:libdsfmt = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 PROVIDES_devel="
@@ -31,11 +30,9 @@ PROVIDES_devel="
 	devel:libdSFMT = $portVersion
 	"
 REQUIRES_devel="
-	kanso_devel
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc

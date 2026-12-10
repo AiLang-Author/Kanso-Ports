@@ -20,7 +20,6 @@ PROVIDES="
 	app:QuteBrowser = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	importlib_metadata_python310
 	jinja2_python310
 	pyqt5_python310
@@ -31,7 +30,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	importlib_metadata_python310
 	jinja2_python310
 	pyqt5_python310

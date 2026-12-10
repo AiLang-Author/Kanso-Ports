@@ -43,7 +43,6 @@ PROVIDES="
 	lib:libkbibtexprocessing$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libicui18n$secondaryArchSuffix
 	lib:libicuuc$secondaryArchSuffix
 	lib:libKF5Auth$secondaryArchSuffix
@@ -99,7 +98,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	shared_mime_info$secondaryArchSuffix
 	devel:libicuuc$secondaryArchSuffix >= 74

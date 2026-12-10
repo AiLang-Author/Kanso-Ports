@@ -24,7 +24,6 @@ PROVIDES="
 	lwp_protocol_https = $portVersion
 	"
 REQUIRES="
-	kanso
 	io_socket_ssl
 	libwww_perl
 	net_http
@@ -32,7 +31,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

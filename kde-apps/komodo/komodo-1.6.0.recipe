@@ -28,7 +28,6 @@ PROVIDES="
 	lib:libkomodo_ui$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKirigamiAddonsStatefulApp$secondaryArchSuffix
 	# KF6
@@ -52,7 +51,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libKirigamiAddonsStatefulApp$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

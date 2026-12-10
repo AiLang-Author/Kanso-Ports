@@ -17,13 +17,11 @@ PROVIDES="
 	app:aceofwands = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libjsoncpp$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libjsoncpp$secondaryArchSuffix
 	"

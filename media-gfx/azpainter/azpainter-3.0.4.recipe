@@ -35,7 +35,6 @@ PROVIDES="
 	app:AzPainter = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -48,7 +47,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfontconfig$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix

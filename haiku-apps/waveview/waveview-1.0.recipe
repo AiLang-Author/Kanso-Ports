@@ -16,13 +16,11 @@ PROVIDES="
 	app:WaveView = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libpcre
 	lib:libpcreposix
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libpcre
 	devel:libpcreposix
 	"

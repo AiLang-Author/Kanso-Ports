@@ -25,7 +25,6 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	zlib$secondaryArchSuffix
 	lib:libavif$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -60,7 +59,6 @@ BUILD_REQUIRES="
 	"
 
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:gcc$secondaryArchSuffix
 	cmd:cmake
 	cmd:git

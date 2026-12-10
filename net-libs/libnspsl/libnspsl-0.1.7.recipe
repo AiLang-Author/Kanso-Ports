@@ -30,7 +30,6 @@ PROVIDES="
 	lib:libnspsl$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -42,7 +41,6 @@ REQUIRES_devel="
 	"
 
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	netsurf_buildsystem >= 1.10
 	cmd:gcc$secondaryArchSuffix
 	cmd:make

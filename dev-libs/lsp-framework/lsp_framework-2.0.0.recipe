@@ -18,11 +18,9 @@ PROVIDES="
 	devel:liblsp$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

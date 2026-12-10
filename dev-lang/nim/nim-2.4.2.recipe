@@ -53,7 +53,6 @@ PROVIDES="
 	lib:libnimrtl$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_doc="
@@ -62,7 +61,6 @@ PROVIDES_doc="
 
 # git and NodeJS are for js docs
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libpcre$secondaryArchSuffix >= 1
 	cmd:git
 	cmd:node >= 20

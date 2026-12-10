@@ -18,7 +18,6 @@ PROVIDES="
 	luafilesystem = $portVersion
 	"
 REQUIRES="
-	kanso
 	lua >= 5.2
 	"
 
@@ -26,7 +25,6 @@ BUILD_REQUIRES="
 	lua_devel
 	"
 BUILD_PREREQUIRES="
-	kanso_devel
 	cmd:gcc
 	cmd:make
 	"

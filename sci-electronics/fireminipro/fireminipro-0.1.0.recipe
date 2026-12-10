@@ -19,14 +19,12 @@ PROVIDES="
 	app:fireminipro = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt6Core$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

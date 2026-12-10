@@ -21,7 +21,6 @@ PROVIDES="
 	"
 
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	app:DOSBox
 	cmd:awk
 	cmd:cc$secondaryArchSuffix

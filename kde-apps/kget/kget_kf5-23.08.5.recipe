@@ -34,7 +34,6 @@ PROVIDES="
 	lib:libkgetcore$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libassuan$secondaryArchSuffix
 	lib:libgpgmepp$secondaryArchSuffix
 	lib:libKF5Archive$secondaryArchSuffix
@@ -82,7 +81,6 @@ CONFLICTS="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libassuan$secondaryArchSuffix
 	devel:libboost_iostreams$secondaryArchSuffix >= 1.88.0

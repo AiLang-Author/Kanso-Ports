@@ -23,12 +23,10 @@ PROVIDES="
 	devel:libQt6LanguageServer$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix == $portVersion
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt6Core$secondaryArchSuffix == $portVersion
 	"
 BUILD_PREREQUIRES="

@@ -20,12 +20,10 @@ PROVIDES="
 	app:GuitarMaster = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libGL
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libGL
 	"
 BUILD_PREREQUIRES="

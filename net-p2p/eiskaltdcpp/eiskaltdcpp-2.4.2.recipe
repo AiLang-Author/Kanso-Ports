@@ -20,7 +20,6 @@ PROVIDES="
 	app:EiskaltDC++ = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -41,7 +40,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libgl$secondaryArchSuffix

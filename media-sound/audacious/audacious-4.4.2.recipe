@@ -33,7 +33,6 @@ PROVIDES="
 	lib:libaudtag$secondaryArchSuffix = 3.0.0 compat >= 3
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libarchive$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libgio_2.0$secondaryArchSuffix
@@ -59,7 +58,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libarchive$secondaryArchSuffix
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libglib_2.0$secondaryArchSuffix

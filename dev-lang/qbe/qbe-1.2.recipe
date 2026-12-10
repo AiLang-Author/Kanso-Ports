@@ -18,11 +18,9 @@ PROVIDES="
 	cmd:qbe
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_PREREQUIRES="
-	kanso_devel
 	cmd:gcc
 	cmd:make
 	"

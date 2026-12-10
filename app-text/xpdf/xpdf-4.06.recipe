@@ -30,7 +30,6 @@ PROVIDES="
 	cmd:xpdf$commandSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	urw_base35_fonts
 	lib:libfontconfig$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
@@ -45,7 +44,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfontconfig$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix
 	devel:libjpeg$secondaryArchSuffix

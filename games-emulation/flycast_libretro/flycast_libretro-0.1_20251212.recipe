@@ -21,7 +21,6 @@ PROVIDES="
 	addon:flycast_libretro$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	retroarch$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -29,7 +28,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix

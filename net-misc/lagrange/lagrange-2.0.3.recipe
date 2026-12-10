@@ -20,7 +20,6 @@ PROVIDES="
 	app:lagrange = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libfribidi$secondaryArchSuffix
@@ -37,7 +36,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfontconfig$secondaryArchSuffix
 	devel:libfribidi$secondaryArchSuffix
 	devel:libharfbuzz$secondaryArchSuffix

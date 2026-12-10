@@ -32,7 +32,6 @@ PROVIDES="
 	app:BetterSpades = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libenet$secondaryArchSuffix
 	lib:libdeflate$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -44,7 +43,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libenet$secondaryArchSuffix
 	devel:libdeflate$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

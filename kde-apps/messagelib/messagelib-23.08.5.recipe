@@ -26,7 +26,6 @@ PROVIDES="
 	lib:libKPim5WebEngineViewer$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libassuan$secondaryArchSuffix
 	lib:libgpgmepp$secondaryArchSuffix
 	lib:libqca_qt5$secondaryArchSuffix
@@ -104,7 +103,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgpgmepp$secondaryArchSuffix
 	devel:libqca_qt5$secondaryArchSuffix >= 2
 	# KF5

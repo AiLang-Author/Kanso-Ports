@@ -30,7 +30,6 @@ BUILD_REQUIRES="
 	devel:libvorbisfile$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:cmake >= 3.0.0
 	cmd:gcc$secondaryArchSuffix
 	cmd:make

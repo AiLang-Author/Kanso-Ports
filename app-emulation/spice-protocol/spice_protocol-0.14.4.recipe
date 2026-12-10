@@ -15,11 +15,9 @@ PROVIDES="
 	devel:spice_protocol = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:meson

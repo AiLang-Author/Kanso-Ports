@@ -104,7 +104,6 @@ else
 		"
 fi
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libncurses$secondaryArchSuffix  >= 6.0
 	lib:libiconv$secondaryArchSuffix
 	"
@@ -116,7 +115,6 @@ REQUIRES_examples="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

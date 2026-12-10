@@ -50,7 +50,6 @@ if [ -z "$secondaryArchSuffix" ]; then
 		"
 fi
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcdio$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libpopt$secondaryArchSuffix
@@ -66,7 +65,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcdio$secondaryArchSuffix >= 19
 	devel:libiconv$secondaryArchSuffix
 	devel:libpopt$secondaryArchSuffix

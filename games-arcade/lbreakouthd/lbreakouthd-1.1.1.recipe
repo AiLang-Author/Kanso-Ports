@@ -18,7 +18,6 @@ PROVIDES="
 	app:lbreakouthd
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
@@ -29,7 +28,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libintl$secondaryArchSuffix
 	devel:libSDL2_2.0$secondaryArchSuffix

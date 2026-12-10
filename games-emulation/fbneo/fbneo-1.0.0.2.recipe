@@ -26,14 +26,12 @@ PROVIDES="
 	app:fbneo = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	lib:libSDL2_image_2.0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL2$secondaryArchSuffix
 	devel:libSDL2_image_2.0$secondaryArchSuffix
 	"

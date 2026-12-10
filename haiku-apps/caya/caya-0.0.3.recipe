@@ -18,14 +18,12 @@ PROVIDES="
 	app:Caya
 	"
 REQUIRES="
-	kanso
 	lib:libexpat
 	lib:libssl
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libexpat
 	devel:libssl
 	devel:libz

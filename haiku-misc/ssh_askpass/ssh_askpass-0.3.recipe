@@ -15,12 +15,10 @@ PROVIDES="
 	cmd:ssh_askpass
 	"
 REQUIRES="
-	kanso
 	cmd:ssh
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

@@ -15,7 +15,6 @@ PROVIDES="
 	datetime_locale = $portVersion
 	"
 REQUIRES="
-	kanso
 	dist_checkconflicts
 	file_sharedir
 	namespace_autoclean
@@ -25,7 +24,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	file_sharedir_install
 	"
 BUILD_PREREQUIRES="

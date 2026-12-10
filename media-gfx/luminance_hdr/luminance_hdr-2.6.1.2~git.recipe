@@ -48,7 +48,6 @@ PROVIDES="
 	cmd:luminance_hdr_cli = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libboost_chrono$secondaryArchSuffix
 	lib:libboost_date_time$secondaryArchSuffix
 	lib:libboost_program_options$secondaryArchSuffix
@@ -90,7 +89,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:eigen$secondaryArchSuffix
 	devel:libboost_chrono$secondaryArchSuffix >= $boostMinimumVersion
 	devel:libboost_date_time$secondaryArchSuffix >= $boostMinimumVersion

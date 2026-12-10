@@ -27,7 +27,6 @@ PROVIDES="
 	lib:libkdecorations3private$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKF6CoreAddons$secondaryArchSuffix
 	lib:libKF6I18n$secondaryArchSuffix
@@ -45,7 +44,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libKF6CoreAddons$secondaryArchSuffix
 	devel:libKF6I18n$secondaryArchSuffix

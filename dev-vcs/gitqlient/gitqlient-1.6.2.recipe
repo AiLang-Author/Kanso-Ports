@@ -35,7 +35,6 @@ PROVIDES="
 	app:GitQlient = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:file
 	cmd:git
 	lib:libGL$secondaryArchSuffix
@@ -46,7 +45,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt5Core$secondaryArchSuffix
 	devel:libQt5Gui$secondaryArchSuffix
 	devel:libQt5Network$secondaryArchSuffix

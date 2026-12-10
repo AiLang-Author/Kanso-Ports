@@ -48,7 +48,6 @@ PROVIDES="
 	lib:libswscale$secondaryArchSuffix = $libswscaleVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libmp3lame$secondaryArchSuffix
@@ -89,7 +88,6 @@ PROVIDES_avdevice="
 	lib:libavdevice$secondaryArchSuffix = $libavdeviceVersionCompat
 	"
 REQUIRES_avdevice="
-	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix == $libavcodecVersion
 	lib:libavfilter$secondaryArchSuffix == $libavfilterVersion
 	lib:libavformat$secondaryArchSuffix == $libavformatVersion
@@ -103,7 +101,6 @@ PROVIDES_tools="
 	cmd:ffprobe$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES_tools="
-	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix == $libavcodecVersion
 	lib:libavdevice$secondaryArchSuffix == $libavdeviceVersion
 	lib:libavfilter$secondaryArchSuffix == $libavfilterVersion
@@ -168,7 +165,6 @@ else
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix
 	devel:libmp3lame$secondaryArchSuffix

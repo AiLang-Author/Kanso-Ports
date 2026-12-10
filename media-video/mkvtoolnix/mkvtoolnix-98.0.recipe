@@ -27,7 +27,6 @@ PROVIDES="
 	cmd:mkvpropedit = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	docbook_xsl_stylesheets
 	lib:libboost_filesystem$secondaryArchSuffix
 	lib:libcmark$secondaryArchSuffix
@@ -56,7 +55,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	docbook_xsl_stylesheets
 	devel:libboost_filesystem$secondaryArchSuffix >= $boostMinimumVersion
 	devel:libboost_regex$secondaryArchSuffix >= $boostMinimumVersion

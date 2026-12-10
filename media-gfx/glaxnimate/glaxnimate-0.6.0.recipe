@@ -40,7 +40,6 @@ PROVIDES="
 	app:Glaxnimate = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libarchive$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
@@ -74,7 +73,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	ffmpeg8${secondaryArchSuffix}_devel
 	devel:libarchive$secondaryArchSuffix
 #	devel:libavcodec$secondaryArchSuffix >= 59

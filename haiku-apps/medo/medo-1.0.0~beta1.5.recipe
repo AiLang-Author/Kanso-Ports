@@ -46,7 +46,6 @@ PROVIDES="
 	app:Medo
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
 	lib:libavutil$secondaryArchSuffix
@@ -57,7 +56,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	ffmpeg${secondaryArchSuffix}_devel
 #	devel:libavformat$secondaryArchSuffix >= 58.29.100
 	devel:libfreetype$secondaryArchSuffix

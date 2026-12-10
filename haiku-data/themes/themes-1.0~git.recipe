@@ -20,10 +20,8 @@ PROVIDES="
 	themes = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 BUILD_REQUIRES="
-	kanso_devel >= $kansoVersion
 	"
 BUILD_PREREQUIRES="
 	"
@@ -38,7 +36,6 @@ PROVIDES_tunetracker="
 	themes_tunetracker = $portVersion
 	"
 REQUIRES_tunetracker="
-	kanso_devel >= $kansoVersion
 	"
 SUPPLEMENTS_tunetracker="
 	thememanager
@@ -49,7 +46,6 @@ PROVIDES_stargate="
 	themes_stargate = $portVersion
 	"
 REQUIRES_stargate="
-	kanso_devel >= $kansoVersion
 	"
 SUPPLEMENTS_stargate="
 	thememanager

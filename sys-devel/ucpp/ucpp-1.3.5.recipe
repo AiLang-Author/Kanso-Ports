@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libucpp$secondaryArchSuffix = 13.0.5 compat >= 13
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -32,7 +31,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:aclocal

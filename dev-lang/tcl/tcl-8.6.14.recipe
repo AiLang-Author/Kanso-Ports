@@ -35,7 +35,6 @@ if [ "$targetArchitecture" != "x86_gcc2" -o -n "$secondaryArchSuffix" ]; then
 		"
 fi
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libsqlite3$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -49,7 +48,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libsqlite3$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"

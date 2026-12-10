@@ -18,12 +18,10 @@ PROVIDES="
 	cmd:searchapp
 	"
 REQUIRES="
-	kanso
 	lib:libclucene_core
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libclucene_core
 	"
 BUILD_PREREQUIRES="

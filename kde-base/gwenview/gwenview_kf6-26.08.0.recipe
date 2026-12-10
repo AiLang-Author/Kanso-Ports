@@ -32,7 +32,6 @@ PROVIDES="
 	"
 REQUIRES="
 #	dbus$secondaryArchSuffix
-	kanso$secondaryArchSuffix
 	lib:libcfitsio$secondaryArchSuffix
 	lib:libexiv2$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -88,7 +87,6 @@ CONFLICTS="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcfitsio$secondaryArchSuffix
 	devel:libexiv2$secondaryArchSuffix
 	devel:libjpeg$secondaryArchSuffix

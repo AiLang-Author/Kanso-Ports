@@ -25,7 +25,6 @@ PROVIDES="
 	"
 REQUIRES="
 	haiku_svg_icon_theme
-	kanso$secondaryArchSuffix
 	lib:libavutil$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
@@ -46,7 +45,6 @@ SUPPLEMENTS="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libavutil$secondaryArchSuffix >= 58
 	devel:libfontconfig$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix

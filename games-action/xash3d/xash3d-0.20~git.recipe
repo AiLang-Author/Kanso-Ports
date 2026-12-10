@@ -64,14 +64,12 @@ PROVIDES="
 	app:Xash3D
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfontconfig$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libSDL2_2.0$secondaryArchSuffix

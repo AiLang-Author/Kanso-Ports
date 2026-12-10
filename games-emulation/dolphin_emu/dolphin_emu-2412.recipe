@@ -37,7 +37,6 @@ PROVIDES="
 	app:Dolphin = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libavcodec
 	lib:libavformat
 	lib:libavutil
@@ -67,7 +66,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libavcodec
 	devel:libavformat
 	devel:libavutil

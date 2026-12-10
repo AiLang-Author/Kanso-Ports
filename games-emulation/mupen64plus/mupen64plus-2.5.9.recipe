@@ -36,7 +36,6 @@ PROVIDES="
 	app:mupen64plus = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libboost_filesystem$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -55,7 +54,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libboost_filesystem$secondaryArchSuffix >= $boostMinimumVersion
 	devel:libGL$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix

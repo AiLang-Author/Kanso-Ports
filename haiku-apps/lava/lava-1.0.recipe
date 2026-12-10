@@ -16,12 +16,10 @@ PROVIDES="
 	add_on:Lava = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libburndevice
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libburndevice
 	"
 BUILD_PREREQUIRES="

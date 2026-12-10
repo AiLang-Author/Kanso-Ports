@@ -16,10 +16,8 @@ PROVIDES="
 	pythonzeroconf = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 PYTHON_VERSIONS=(3.10)
@@ -31,7 +29,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		pythonzeroconf_$pythonPackage = $portVersion
 		\""
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		ifaddr_$pythonPackage
 		cmd:python$pythonVersion
 		\""

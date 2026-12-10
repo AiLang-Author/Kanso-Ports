@@ -20,7 +20,6 @@ ARCHITECTURES="all !x86_gcc2"
 SECONDARY_ARCHITECTURES="x86"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libopenblas$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
@@ -62,7 +61,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso${secondaryArchSuffix}
 		cmd:python$pythonVersion
 		lib:libopenblas$secondaryArchSuffix
 		\""

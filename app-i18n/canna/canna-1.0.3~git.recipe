@@ -26,13 +26,11 @@ PROVIDES="
 	addon:canna = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
 	"
 BUILD_PREREQUIRES="
-	kanso_devel
 	cmd:gcc
 	cmd:jam
 	"

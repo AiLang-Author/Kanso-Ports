@@ -58,7 +58,6 @@ PROVIDES="
 	devel:xwaylandproto = 1.0
 	"
 REQUIRES="
-	kanso
 	"
 REPLACES="
 	applewmproto
@@ -95,7 +94,6 @@ REPLACES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	docbook_xml_dtd
 	docbook_xsl_stylesheets
 	devel:util_macros

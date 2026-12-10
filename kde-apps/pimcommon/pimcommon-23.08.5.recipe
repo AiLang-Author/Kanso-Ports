@@ -23,7 +23,6 @@ PROVIDES="
 	lib:libKPim5PimCommonAkonadi$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGrantlee_Templates$secondaryArchSuffix
 	lib:libKF5Archive$secondaryArchSuffix
 	lib:libKF5Attica$secondaryArchSuffix
@@ -83,7 +82,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libGrantlee_Templates$secondaryArchSuffix
 	devel:libKF5Archive$secondaryArchSuffix

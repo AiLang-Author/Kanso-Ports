@@ -18,14 +18,12 @@ PROVIDES="
 	list_moreutils = $portVersion
 	"
 REQUIRES="
-	kanso
 	exporter_tiny
 	list_moreutils_xs
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

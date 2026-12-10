@@ -22,7 +22,6 @@ PROVIDES="
 	cmd:mix = $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:erl >= 20.0
 	"
 

@@ -16,7 +16,6 @@ PROVIDES="
 	lib:libpbf$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libprotobuf_lite$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -25,7 +24,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libprotobuf_lite$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

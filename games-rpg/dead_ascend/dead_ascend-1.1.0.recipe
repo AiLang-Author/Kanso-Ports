@@ -21,7 +21,6 @@ PROVIDES="
 	dead_ascend$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libqt5core$secondaryArchSuffix
 	lib:libqt5gui$secondaryArchSuffix
@@ -33,7 +32,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libqt5core$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

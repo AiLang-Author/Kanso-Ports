@@ -28,7 +28,6 @@ PROVIDES="
 	lib:libscience$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libopenbabel$secondaryArchSuffix
 	# KF6
@@ -71,7 +70,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	eigen$secondaryArchSuffix
 	devel:libopenbabel$secondaryArchSuffix
 	# KF6

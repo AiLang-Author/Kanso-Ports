@@ -19,13 +19,11 @@ PROVIDES="
 	app:laserkombat = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	lib:libSDL2_ttf_2.0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL2_2.0$secondaryArchSuffix
 	devel:libSDL2_ttf_2.0$secondaryArchSuffix
 	"

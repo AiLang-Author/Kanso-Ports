@@ -21,11 +21,9 @@ PROVIDES="
 	app:batchrename= $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libicuuc
 	"
 BUILD_PREREQUIRES="

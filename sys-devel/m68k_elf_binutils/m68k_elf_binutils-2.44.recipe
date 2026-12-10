@@ -64,10 +64,8 @@ PROVIDES="
 
 REQUIRES="
 	binutils$secondaryArchSuffix
-	kanso$secondaryArchSuffix
 	"
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:find
 	cmd:xargs
 	"

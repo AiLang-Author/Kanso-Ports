@@ -48,7 +48,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		beniget_$pythonPackage		# ~=0.5.0, ie: 0.5.x
 		gast_$pythonPackage			# ~= 0.7.0, ie: 0.7.x
 		numpy_$pythonPackage

@@ -23,7 +23,6 @@ PROVIDES="
 	app:OtterBrowser$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libhunspell_1.7$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -41,7 +40,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libhunspell_1.7$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

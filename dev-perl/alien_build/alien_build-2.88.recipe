@@ -23,7 +23,6 @@ PROVIDES="
 	alien_build_plugin = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	capture_tiny
 	ffi_checklib
 	file_chdir
@@ -34,7 +33,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	file_which
 	"
 BUILD_PREREQUIRES="

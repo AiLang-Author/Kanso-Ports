@@ -33,7 +33,6 @@ PROVIDES="
 	lib:libtk8.6$secondaryArchSuffix = $portVersion compat >= 8.6
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	tcl$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
@@ -53,7 +52,6 @@ CONFLICTS_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	tcl${secondaryArchSuffix}_devel
 	devel:libfreetype$secondaryArchSuffix
 	devel:libSDL2$secondaryArchSuffix

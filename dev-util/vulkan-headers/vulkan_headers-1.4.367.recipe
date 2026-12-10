@@ -18,11 +18,9 @@ PROVIDES="
 	vulkan_headers = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

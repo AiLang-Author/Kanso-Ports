@@ -28,7 +28,6 @@ PROVIDES="
 	lib:libKF6CalendarCore$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libical$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -54,7 +53,6 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libical$secondaryArchSuffix >= 2

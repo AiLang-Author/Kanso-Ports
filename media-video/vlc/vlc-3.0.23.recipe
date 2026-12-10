@@ -34,7 +34,6 @@ PROVIDES="
 	lib:libvlccore$secondaryArchSuffix = 9.0.1 compat >= 9
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:liba52$secondaryArchSuffix
 	lib:libarchive$secondaryArchSuffix
 	lib:libass$secondaryArchSuffix
@@ -103,7 +102,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	live555${secondaryArchSuffix}_devel
 	devel:liba52$secondaryArchSuffix
 	devel:libarchive$secondaryArchSuffix

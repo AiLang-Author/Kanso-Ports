@@ -34,14 +34,12 @@ PROVIDES="
 	cmd:clippy_driver$secondaryArchSuffix = $clippyVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix >= 3
 	lib:libssl$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libssl$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"

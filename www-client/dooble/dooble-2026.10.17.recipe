@@ -23,7 +23,6 @@ PROVIDES="
 	app:Dooble = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgpgme$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt5Charts$secondaryArchSuffix
@@ -40,7 +39,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgpgme$secondaryArchSuffix >= 45
 	devel:libGL$secondaryArchSuffix
 	devel:libQt5Charts$secondaryArchSuffix

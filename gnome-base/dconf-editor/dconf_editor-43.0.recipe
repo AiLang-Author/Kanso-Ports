@@ -29,7 +29,6 @@ PROVIDES="
 	app:DconfEditor = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libdconf$secondaryArchSuffix
 	lib:libgtk_3$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
@@ -42,7 +41,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libdconf$secondaryArchSuffix
 	devel:libgtk_3$secondaryArchSuffix
 	devel:libglib_2.0$secondaryArchSuffix

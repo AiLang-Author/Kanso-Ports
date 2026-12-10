@@ -25,7 +25,6 @@ PROVIDES="
 	app:SeriousSam$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	lib:libvorbis$secondaryArchSuffix
@@ -33,7 +32,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libSDL2_2.0$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix

@@ -33,7 +33,6 @@ PROVIDES="
 	lib:libmupdf$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
@@ -60,7 +59,6 @@ PROVIDES_tools="
 	cmd:mutool$commandSuffix
 	"
 REQUIRES_tools="
-	kanso$secondaryArchSuffix
 	mupdf$secondaryArchSuffix == $portVersion base
 	lib:libcrypto$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
@@ -72,7 +70,6 @@ REQUIRES_tools="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libcurl$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix

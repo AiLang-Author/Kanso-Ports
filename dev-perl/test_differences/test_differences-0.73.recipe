@@ -15,13 +15,11 @@ PROVIDES="
 	test_differences = $portVersion
 	"
 REQUIRES="
-	kanso
 	text_diff
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

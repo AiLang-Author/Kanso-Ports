@@ -21,7 +21,6 @@ PROVIDES="
 	cmd:kdenlive_render$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	kio_extras$secondaryArchSuffix
 	frei0r$secondaryArchSuffix
 	lib:libmlt++_7$secondaryArchSuffix
@@ -74,7 +73,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	ladspa_sdk${secondaryArchSuffix}_devel
 	devel:frei0r$secondaryArchSuffix
 	devel:libavformat$secondaryArchSuffix >= 59

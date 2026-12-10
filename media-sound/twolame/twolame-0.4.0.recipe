@@ -17,7 +17,6 @@ PROVIDES="
 	lib:libtwolame$secondaryArchSuffix = 0.0.0 compat >= 0
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libsndfile$secondaryArchSuffix
 	"
 
@@ -35,12 +34,10 @@ PROVIDES_bin="
 	"
 REQUIRES_bin="
 	twolame$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	lib:libsndfile$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libsndfile$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

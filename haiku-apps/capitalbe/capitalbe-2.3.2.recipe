@@ -23,7 +23,6 @@ PROVIDES="
 	app:CapitalBe = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libsqlite3$secondaryArchSuffix
 	"
 
@@ -32,7 +31,6 @@ if [ "$targetArchitecture" = x86_gcc2 ]; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libsqlite3$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

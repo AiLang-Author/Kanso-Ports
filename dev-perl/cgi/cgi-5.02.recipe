@@ -23,14 +23,12 @@ PROVIDES="
 	cgi = $portVersion
 	"
 REQUIRES="
-	kanso
 	html_parser
 	vendor_perl
 	uri
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

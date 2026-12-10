@@ -25,7 +25,6 @@ PROVIDES="
 	cmd:comet = $portVersion #leveleditor
 	"
 REQUIRES="
-	kanso
 	lib:libSDL_1.2
 	lib:libSDL_mixer_1.2
 	lib:libSDL_net_1.2
@@ -35,7 +34,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libSDL_1.2
 	devel:libSDL_mixer_1.2
 	devel:libSDL_net_1.2

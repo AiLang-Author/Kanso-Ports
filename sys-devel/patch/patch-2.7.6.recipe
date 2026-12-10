@@ -21,7 +21,6 @@ PROVIDES="
 	cmd:patch = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 if [ -n "$secondaryArchSuffix" ]; then
 CONFLICTS="
@@ -33,7 +32,6 @@ REPLACES="
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:awk

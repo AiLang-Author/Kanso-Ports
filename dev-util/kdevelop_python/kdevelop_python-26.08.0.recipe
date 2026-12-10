@@ -18,7 +18,6 @@ PROVIDES="
 	lib:libkdevpythonparser$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKDevPlatformInterfaces$secondaryArchSuffix
 	lib:libKDevPlatformLanguage$secondaryArchSuffix
@@ -46,7 +45,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libKDevPlatformShell$secondaryArchSuffix
 	devel:libKDevPlatformTests$secondaryArchSuffix
 	# KF6

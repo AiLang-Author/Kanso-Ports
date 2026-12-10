@@ -21,7 +21,6 @@ PROVIDES="
 	lib:libkaccounts6$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libaccounts_qt6$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libsignon_qt6$secondaryArchSuffix
@@ -64,7 +63,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libaccounts_qt6$secondaryArchSuffix
 	devel:libQCoro6Core$secondaryArchSuffix
 	devel:libsignon_qt6$secondaryArchSuffix

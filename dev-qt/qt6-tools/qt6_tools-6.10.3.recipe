@@ -45,7 +45,6 @@ PROVIDES="
 	lib:libQt6UiTools$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix == $libVersion
@@ -68,7 +67,6 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	qt6_tools$secondaryArchSuffix == $portVersion base
-	kanso${secondaryArchSuffix}_devel
 	"
 
 PROVIDES_qdoc="
@@ -77,7 +75,6 @@ PROVIDES_qdoc="
 	"
 REQUIRES_qdoc="
 	qt6_tools$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	lib:libclang$secondaryArchSuffix
 	lib:libLLVM$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -86,7 +83,6 @@ REQUIRES_qdoc="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libclang$secondaryArchSuffix >= $clangVer
 	devel:libclang_cpp$secondaryArchSuffix >= $clangVer
 	devel:libcrypto$secondaryArchSuffix

@@ -38,7 +38,6 @@ PROVIDES="
 	app:Phototonic = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libexiv2$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -51,7 +50,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libexiv2$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

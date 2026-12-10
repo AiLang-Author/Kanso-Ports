@@ -36,7 +36,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		pyproject_metadata_$pythonPackage
 		cmd:meson
 		cmd:python$pythonVersion

@@ -22,13 +22,11 @@ PROVIDES="
 	app:LMarbles = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libSDL_1.2
 	lib:libSDL_mixer_1.2
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libSDL
 	devel:libSDL_mixer
 	"

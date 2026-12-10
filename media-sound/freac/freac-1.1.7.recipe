@@ -38,7 +38,6 @@ PROVIDES="
 	cmd:freaccmd = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	boca$secondaryArchSuffix >= 1.0.7
 	smooth$secondaryArchSuffix >= 0.9.10
 	cmd:ffmpeg
@@ -68,7 +67,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	boca${secondaryArchSuffix}_devel >= 1.0.7
 	smooth${secondaryArchSuffix}_devel >= 0.9.10
 	devel:libboca_1.0$secondaryArchSuffix >= 3

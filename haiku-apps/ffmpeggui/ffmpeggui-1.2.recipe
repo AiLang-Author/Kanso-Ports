@@ -35,13 +35,11 @@ PROVIDES="
 	app:ffmpegGUI = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:ffmpeg$secondaryArchSuffix
 	cmd:ffprobe$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

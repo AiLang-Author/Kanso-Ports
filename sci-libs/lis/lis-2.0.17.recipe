@@ -42,7 +42,6 @@ PROVIDES="
 	lib:liblis$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgomp$secondaryArchSuffix
 	"
 
@@ -55,7 +54,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:autoreconf

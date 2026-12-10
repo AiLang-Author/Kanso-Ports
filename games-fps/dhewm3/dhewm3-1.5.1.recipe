@@ -68,7 +68,6 @@ PROVIDES="
 	app:dhewm3
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
 	lib:libogg$secondaryArchSuffix
@@ -80,7 +79,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libjpeg$secondaryArchSuffix
 	devel:libogg$secondaryArchSuffix

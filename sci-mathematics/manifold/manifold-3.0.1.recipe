@@ -27,7 +27,6 @@ PROVIDES="
 	lib:libmanifoldc$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libClipper2$secondaryArchSuffix
 	"
 
@@ -41,7 +40,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libClipper2$secondaryArchSuffix
 #	devel:libgtest$secondaryArchSuffix
 	"

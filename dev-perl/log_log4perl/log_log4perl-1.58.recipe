@@ -40,12 +40,10 @@ PROVIDES="
 	cmd:l4p_tmpl
 	"
 REQUIRES="
-	kanso
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

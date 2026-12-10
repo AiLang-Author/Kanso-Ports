@@ -18,7 +18,6 @@ PROVIDES="
 	app:Frescobaldi = $portVersion
 	"
 REQUIRES="
-	kanso
 	myspell
 	pyqt5_python310
 	python_ly_python310
@@ -28,7 +27,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	pyqt5_python310
 	python_ly_python310
 	python_poppler_qt5_python310

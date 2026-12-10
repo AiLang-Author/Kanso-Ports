@@ -46,7 +46,6 @@ PROVIDES="
 	cmd:keepassxc_cli = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libargon2$secondaryArchSuffix
 	lib:libbotan_3$secondaryArchSuffix
 	lib:libgcrypt$secondaryArchSuffix
@@ -68,7 +67,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libargon2$secondaryArchSuffix
 	devel:libbotan_3$secondaryArchSuffix
 	devel:libgcrypt$secondaryArchSuffix

@@ -19,7 +19,6 @@ PROVIDES="
 	datetime_format_builder = $portVersion
 	"
 REQUIRES="
-	kanso
 	datetime
 	datetime_format_strptime
 	params_validate
@@ -27,7 +26,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -331,7 +331,6 @@ PROVIDES="
 	devel:libRemarks$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libLLVM$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -475,7 +474,6 @@ PROVIDES_clang="
 	lib:libclang_cpp$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES_clang="
-	kanso$secondaryArchSuffix
 	cmd:ld.lld
 	lib:libLLVM$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
@@ -525,7 +523,6 @@ PROVIDES_lld="
 	devel:liblldWasm$secondaryArchSuffix = $portVersion
 	"
 REQUIRES_lld="
-	kanso$secondaryArchSuffix
 	lib:libLLVM$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -537,7 +534,6 @@ PROVIDES_libs="
 	lib:libRemarks$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES_libs="
-	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
@@ -568,7 +564,6 @@ PROVIDES_libunwind="
 	lib:libunwind$secondaryArchSuffix = $libunwindLibVersion compat >= $libunwindSoVersion
 	"
 REQUIRES_libunwind="
-	kanso$secondaryArchSuffix
 	"
 CONFLICTS_libunwind="
 	llvm12${secondaryArchSuffix}_libunwind
@@ -595,7 +590,6 @@ PROVIDES_libunwind_devel="
 	"
 REQUIRES_libunwind_devel="
 	llvm20${secondaryArchSuffix}_libunwind == $portVersion base
-	kanso${secondaryArchSuffix}_devel
 	"
 
 SUMMARY_openmp="LLVM Openmp implementation"
@@ -609,11 +603,9 @@ PROVIDES_openmp="
 	lib:libomp$secondaryArchSuffix = 1
 	"
 REQUIRES_openmp="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libz$secondaryArchSuffix
 	setuptools_python310
 	"

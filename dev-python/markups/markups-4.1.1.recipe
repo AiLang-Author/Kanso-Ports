@@ -27,7 +27,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		# Extra "asciidoc":
 		# asciidoc (might need to change it to _python3.14 first)
 		# lxml_$pythonPackage

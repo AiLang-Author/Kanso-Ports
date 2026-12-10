@@ -18,12 +18,10 @@ PROVIDES="
 	lib:libtoluapp$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:liblua$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:liblua$secondaryArchSuffix >= 5.1
 	"
 BUILD_PREREQUIRES="

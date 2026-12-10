@@ -27,7 +27,6 @@ PROVIDES="
 	cmd:smtube$commandSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	lib:libQt5Gui$secondaryArchSuffix
@@ -50,7 +49,6 @@ BUILD_REQUIRES="
 	devel:libz$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:gcc$secondaryArchSuffix
 	cmd:lrelease$secondaryArchSuffix
 	cmd:make

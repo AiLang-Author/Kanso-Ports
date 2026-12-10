@@ -25,12 +25,10 @@ PROVIDES="
 	addon:DjVuTranslator$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libdjvulibre$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libdjvulibre$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

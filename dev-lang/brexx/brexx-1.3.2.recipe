@@ -30,7 +30,6 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 if [ -z "$secondaryArchSuffix" ]; then
@@ -45,7 +44,6 @@ REQUIRES="$REQUIRES
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

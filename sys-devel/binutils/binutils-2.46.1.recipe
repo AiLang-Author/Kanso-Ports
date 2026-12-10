@@ -54,11 +54,9 @@ PROVIDES="
 	lib:libopcodes_$binutilsVersion$secondaryArchSuffix = $portVersion compat >= $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:find
 	cmd:xargs
 	"

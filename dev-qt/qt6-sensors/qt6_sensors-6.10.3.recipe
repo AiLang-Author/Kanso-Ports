@@ -26,7 +26,6 @@ PROVIDES="
 	lib:libQt6SensorsQuick$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix == $libVersion
@@ -51,7 +50,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libGL$secondaryArchSuffix
 	devel:libQt6Core$secondaryArchSuffix == $libVersion

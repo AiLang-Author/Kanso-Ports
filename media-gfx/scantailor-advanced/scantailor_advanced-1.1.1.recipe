@@ -27,7 +27,6 @@ PROVIDES="
 	app:ScanTailor = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGl$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
 	lib:libpng16$secondaryArchSuffix
@@ -44,7 +43,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libboost_unit_test_framework$secondaryArchSuffix >= 1.91.0
 	devel:libpng16$secondaryArchSuffix

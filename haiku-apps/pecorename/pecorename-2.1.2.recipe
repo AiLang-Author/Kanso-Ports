@@ -35,11 +35,9 @@ PROVIDES="
 	app:PecoRename = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel >= r1~alpha4_pm_hrev52220
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

@@ -58,7 +58,6 @@ PROVIDES="
 	cmd:ocamlyacc = $portVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libzstd$secondaryArchSuffix
 	"
 CONFLICTS="
@@ -76,7 +75,6 @@ PATCH()
 }
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libzstd$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

@@ -21,7 +21,6 @@ PROVIDES="
 	lib:libmediahelpers$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -33,7 +32,6 @@ REQUIRES_devel="
 	"
 
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	makefile_engine
 	cmd:gcc$secondaryArchSuffix
 	cmd:make

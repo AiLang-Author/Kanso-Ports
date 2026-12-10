@@ -24,7 +24,6 @@ PROVIDES="
 	lib:libKWeatherCore$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	# KF6
 	lib:libKF6Holidays$secondaryArchSuffix
 	lib:libKF6I18n$secondaryArchSuffix
@@ -43,7 +42,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix >= 6.0.0
 	devel:libKF6Holidays$secondaryArchSuffix

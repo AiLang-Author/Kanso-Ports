@@ -32,7 +32,6 @@ PROVIDES="
 	lib:libpdflib$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libftgl$secondaryArchSuffix
@@ -62,7 +61,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfontconfig$secondaryArchSuffix
 	devel:libftgl$secondaryArchSuffix
 	devel:libgl$secondaryArchSuffix

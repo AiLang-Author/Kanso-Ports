@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libKMahjongg6$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
 	lib:libKF6ColorScheme$secondaryArchSuffix
@@ -45,7 +44,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	# KF6
 	devel:libKF6ConfigCore$secondaryArchSuffix

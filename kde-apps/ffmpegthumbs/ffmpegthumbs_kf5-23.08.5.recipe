@@ -16,7 +16,6 @@ PROVIDES="
 	ffmpegthumbs_kf5$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libavutil$secondaryArchSuffix
 	lib:libavfilter$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
@@ -42,7 +41,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	ffmpeg6${secondaryArchSuffix}_devel
 	# KF5
 	extra_cmake_modules$secondaryArchSuffix

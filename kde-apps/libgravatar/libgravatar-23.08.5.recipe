@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libKPim5Gravatar$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	# KF5
 	lib:libKF5Auth$secondaryArchSuffix
 	lib:libKF5Codecs$secondaryArchSuffix
@@ -53,7 +52,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	# KF5
 	extra_cmake_modules$secondaryArchSuffix >= 5.115
 	devel:libKF5Auth$secondaryArchSuffix

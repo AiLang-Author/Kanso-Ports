@@ -21,7 +21,6 @@ PROVIDES="
 	cmd:feedgator.py
 	"
 REQUIRES="
-	kanso
 	haiku_pyapi_python310
 	feedparser_python310
 	"

@@ -14,7 +14,6 @@ PROVIDES="
 	http_message = $portVersion
 	"
 REQUIRES="
-	kanso
 	clone
 	encode_locale
 	http_date
@@ -25,7 +24,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

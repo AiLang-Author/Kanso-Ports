@@ -20,7 +20,6 @@ PROVIDES="
 	app:Antigravitaattori
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libalut$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
@@ -31,7 +30,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libalut$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix
 	devel:libopenal$secondaryArchSuffix

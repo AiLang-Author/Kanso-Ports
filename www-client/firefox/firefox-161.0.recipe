@@ -43,7 +43,6 @@ PROVIDES="
 	cmd:firefox = $portVersion
 	"
 REQUIRES="
-	kanso
 	noto_emoji
 	noto_emoji_color
 	lib:libcairo
@@ -79,7 +78,6 @@ if [ "$UI_BACKEND" = "GTK" ]; then
 fi
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libevent
 	devel:libffi
 	devel:libfontconfig

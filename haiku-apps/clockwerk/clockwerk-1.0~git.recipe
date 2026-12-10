@@ -27,12 +27,10 @@ PROVIDES="
 	app:Clockwerk = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libfreetype
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libfreetype
 	"
 BUILD_PREREQUIRES="

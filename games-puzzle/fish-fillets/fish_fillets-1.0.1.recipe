@@ -24,7 +24,6 @@ PROVIDES="
 	app:"FishFilletsNG"$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libfribidi$secondaryArchSuffix
 	lib:liblua$secondaryArchSuffix >= 5.1
 	lib:libSDL_1.2$secondaryArchSuffix
@@ -35,7 +34,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libfribidi$secondaryArchSuffix
 	devel:liblua$secondaryArchSuffix >= 5.1
 	devel:libSDL$secondaryArchSuffix

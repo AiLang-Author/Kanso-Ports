@@ -22,13 +22,11 @@ PROVIDES="
 	app:BlogPositive = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libcurl
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libcurl
 	devel:libz
 	"

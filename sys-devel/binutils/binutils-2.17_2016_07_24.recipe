@@ -34,12 +34,10 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 BUILD_REQUIRES="
 	"
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:autoconf
 	cmd:find
 	cmd:flex

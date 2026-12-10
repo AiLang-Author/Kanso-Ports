@@ -20,7 +20,6 @@ if [ "$targetArchitecture" = x86_gcc2 ]; then
 	secondaryArchSuffix="_x86"
 fi
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:aclocal

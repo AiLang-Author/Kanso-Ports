@@ -41,7 +41,6 @@ PROVIDES="
 	cmd:etags$commandSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
 	lib:libgccjit$secondaryArchSuffix
 	lib:libgio_2.0$secondaryArchSuffix
@@ -58,7 +57,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libexecinfo$secondaryArchSuffix
 	devel:libgccjit$secondaryArchSuffix
 	devel:libgio_2.0$secondaryArchSuffix

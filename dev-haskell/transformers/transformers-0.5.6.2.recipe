@@ -19,7 +19,6 @@ PROVIDES="
 	transformers$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcharset$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -29,7 +28,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcharset$secondaryArchSuffix
 	devel:libgmp$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix

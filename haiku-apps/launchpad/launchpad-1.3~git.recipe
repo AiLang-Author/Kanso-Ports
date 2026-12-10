@@ -20,18 +20,15 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libprefs${secondaryArchSuffix}
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	makefile_engine
 	devel:libprefs${secondaryArchSuffix}
 	"
 
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:gcc$secondaryArchSuffix
 	cmd:ld$secondaryArchSuffix
 	cmd:make

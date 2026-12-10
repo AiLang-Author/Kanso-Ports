@@ -23,7 +23,6 @@ PROVIDES="
 	app:ScriptureGuideManager = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:awk
 	cmd:unzip
 	cmd:wget
@@ -32,7 +31,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libsword_1.8.1$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"

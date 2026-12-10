@@ -16,12 +16,10 @@ PROVIDES="
 	addon:HEICTranslator = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libheif$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libheif$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

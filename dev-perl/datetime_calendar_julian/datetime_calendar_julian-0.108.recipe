@@ -16,13 +16,11 @@ PROVIDES="
 	datetime_calendar_julian = $portVersion
 	"
 REQUIRES="
-	kanso
 	datetime
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

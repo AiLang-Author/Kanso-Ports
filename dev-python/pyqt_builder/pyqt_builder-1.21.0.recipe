@@ -44,7 +44,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		packaging_$pythonPackage
 		sip_$pythonPackage
 		cmd:python$pythonVersion

@@ -33,12 +33,10 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso
 	lib:libtinyxml
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libtinyxml
 	"
 BUILD_PREREQUIRES="

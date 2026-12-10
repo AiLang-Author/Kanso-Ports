@@ -23,7 +23,6 @@ PROVIDES="
 	app:Torrentor = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libevent_2.1$secondaryArchSuffix
 	lib:libssl$secondaryArchSuffix
@@ -31,7 +30,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libevent_2.1$secondaryArchSuffix
 	devel:libssl$secondaryArchSuffix >= 3

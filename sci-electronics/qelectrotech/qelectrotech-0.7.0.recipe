@@ -37,7 +37,6 @@ PROVIDES="
 	app:QElectrotech$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKF5CoreAddons$secondaryArchSuffix
 	lib:libKF5WidgetsAddons$secondaryArchSuffix
@@ -53,7 +52,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= 5.55
 	devel:libGL$secondaryArchSuffix
 	devel:libKF5CoreAddons$secondaryArchSuffix

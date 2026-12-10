@@ -31,7 +31,6 @@ PROVIDES="
 	lib:libldap_r_$portVers$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libssl$secondaryArchSuffix
 	"
@@ -50,7 +49,6 @@ CONFLICTS_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libssl$secondaryArchSuffix >= 3
 	"

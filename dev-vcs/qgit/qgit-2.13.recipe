@@ -21,7 +21,6 @@ PROVIDES="
 	cmd:qgit = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:git
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -31,7 +30,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt6Core$secondaryArchSuffix
 	devel:libQt6Core5Compat$secondaryArchSuffix
 	devel:libQt6Gui$secondaryArchSuffix

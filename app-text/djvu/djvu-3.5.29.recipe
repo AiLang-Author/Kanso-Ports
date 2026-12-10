@@ -23,7 +23,6 @@ PROVIDES="
 	lib:libdjvulibre$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
 	lib:libtiff$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
@@ -77,7 +76,6 @@ else
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libjpeg$secondaryArchSuffix
 	devel:libtiff$secondaryArchSuffix >= $tiffVersion
 	devel:libz$secondaryArchSuffix

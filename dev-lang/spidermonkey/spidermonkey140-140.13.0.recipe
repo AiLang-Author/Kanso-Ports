@@ -22,7 +22,6 @@ PROVIDES="
 	lib:libmozjs_140$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
@@ -38,7 +37,6 @@ CONFLICTS_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	mozfile_$pythonPackage
 	cmd:gcc$secondaryArchSuffix
 	devel:libgcc$secondaryArchSuffix

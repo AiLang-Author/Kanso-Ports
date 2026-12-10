@@ -32,14 +32,12 @@ PROVIDES="
 	r2dec_js$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libr_config$secondaryArchSuffix
 	lib:libr_cons$secondaryArchSuffix
 	lib:libr_core$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libr_config$secondaryArchSuffix
 	devel:libr_cons$secondaryArchSuffix
 	devel:libr_core$secondaryArchSuffix

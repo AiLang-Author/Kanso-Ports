@@ -12,12 +12,10 @@ ARCHITECTURES="all !x86_gcc2"
 SECONDARY_ARCHITECTURES="x86"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgit2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgit2$secondaryArchSuffix >= 1.9
 	"
 BUILD_PREREQUIRES="

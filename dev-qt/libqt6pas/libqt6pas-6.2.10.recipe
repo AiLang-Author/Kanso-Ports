@@ -22,7 +22,6 @@ PROVIDES="
 	lib:libQt6Pas$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libqt6Core$secondaryArchSuffix
 	lib:libqt6Gui$secondaryArchSuffix
@@ -32,7 +31,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libqt6Core$secondaryArchSuffix
 	devel:libqt6Gui$secondaryArchSuffix
 	devel:libqt6Network$secondaryArchSuffix

@@ -32,7 +32,6 @@ PROVIDES="
 	cmd:qemacs_pe2qe$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 #	lib:libavcodec$secondaryArchSuffix
 #	lib:libavformat$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
@@ -40,7 +39,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 #	devel:libavcodec$secondaryArchSuffix
 #	devel:libavformat$secondaryArchSuffix
 	devel:libpng$secondaryArchSuffix

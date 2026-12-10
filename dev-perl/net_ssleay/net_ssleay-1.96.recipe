@@ -27,7 +27,6 @@ if [ -n "$secondaryArchSuffix" ]; then
 		"
 fi
 REQUIRES="
-	kanso$secondaryArchSuffix
 	vendor_perl
 	lib:libcrypto$secondaryArchSuffix
 	lib:libssl$secondaryArchSuffix
@@ -35,7 +34,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix

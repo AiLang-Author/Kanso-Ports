@@ -41,7 +41,6 @@ PROVIDES="
 	lib:libquassel_uisupport$secondaryArchSuffix = $libVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libdbus_1$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -63,7 +62,6 @@ PROVIDES_core="
 	"
 REQUIRES_core="
 	quassel$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	"
 
@@ -76,14 +74,12 @@ PROVIDES_client="
 	"
 REQUIRES_client="
 	quassel${secondaryArchSuffix}_core == $portVersion base
-	kanso$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	lib:libquassel_common$secondaryArchSuffix
 	lib:libquassel_qtui$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libboost_system$secondaryArchSuffix >= $boostVersion
 	devel:libdbus_1$secondaryArchSuffix
 	devel:libGl$secondaryArchSuffix

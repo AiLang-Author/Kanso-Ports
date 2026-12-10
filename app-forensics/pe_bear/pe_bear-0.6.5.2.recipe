@@ -25,12 +25,10 @@ PROVIDES="
 	app:PE_bear = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt5Core$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

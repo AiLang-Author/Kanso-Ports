@@ -309,7 +309,6 @@ PROVIDES="
 #	lib:testplugin$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libclang_cpp$secondaryArchSuffix
 	lib:libLLVM_12$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
@@ -433,7 +432,6 @@ PROVIDES_clang="
 	devel:libclangtransformer$secondaryArchSuffix = $portVersion
 	"
 REQUIRES_clang="
-	kanso$secondaryArchSuffix
 	lib:libclang$secondaryArchSuffix
 	lib:libclang_cpp$secondaryArchSuffix
 	lib:libLLVM_12$secondaryArchSuffix
@@ -486,7 +484,6 @@ PROVIDES_lld="
 	devel:liblldYAML$secondaryArchSuffix = $portVersion
 	"
 REQUIRES_lld="
-	kanso$secondaryArchSuffix
 	lib:libLLVM_12$secondaryArchSuffix
 	"
 
@@ -499,7 +496,6 @@ PROVIDES_libs="
 	lib:libRemarks$secondaryArchSuffix = 12.0.1 compat >= 12
 	"
 REQUIRES_libs="
-	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
@@ -532,7 +528,6 @@ PROVIDES_libunwind="
 	lib:libunwind$secondaryArchSuffix = $libunwindLibVersion compat >= $libunwindSoVersion
 	"
 REQUIRES_libunwind="
-	kanso$secondaryArchSuffix
 	"
 
 SUMMARY_libunwind_devel="Headers and static libraries for LLVM Unwinder - libunwind"
@@ -552,11 +547,9 @@ PROVIDES_libunwind_devel="
 	"
 REQUIRES_libunwind_devel="
 	llvm12${secondaryArchSuffix}_libunwind == $portVersion base
-	kanso${secondaryArchSuffix}_devel
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libz$secondaryArchSuffix
 	setuptools_$PYTHON_PACKAGES
 	"

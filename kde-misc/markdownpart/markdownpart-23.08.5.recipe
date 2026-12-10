@@ -16,7 +16,6 @@ PROVIDES="
 	markdownpart$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	# KF5
 	lib:libKF5I18n$secondaryArchSuffix
 	lib:libKF5Parts$secondaryArchSuffix
@@ -27,7 +26,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	# KF5
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libKF5Auth$secondaryArchSuffix

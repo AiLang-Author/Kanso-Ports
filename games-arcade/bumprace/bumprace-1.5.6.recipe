@@ -20,7 +20,6 @@ PROVIDES="
 	app:BumpRace$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_image_1.2$secondaryArchSuffix
@@ -29,7 +28,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libjpeg$secondaryArchSuffix
 	devel:libSDL$secondaryArchSuffix
 	devel:libSDL_image$secondaryArchSuffix

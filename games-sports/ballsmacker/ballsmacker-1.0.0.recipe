@@ -28,7 +28,6 @@ PROVIDES="
 	app:BallSmacker = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
@@ -37,7 +36,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libglib_2.0$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix

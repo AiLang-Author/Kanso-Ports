@@ -32,7 +32,6 @@ PROVIDES="
 	app:NifSkope = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libGL
 	lib:libGLU
 	lib:libQt5Core
@@ -45,7 +44,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	glm${secondaryArchSuffix}_devel
 	devel:libGLU
 	devel:libqhull_r

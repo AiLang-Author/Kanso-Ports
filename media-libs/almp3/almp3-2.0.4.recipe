@@ -19,7 +19,6 @@ PROVIDES="
 	lib:libalmp3$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso${secondaryArchSuffix}
 	lib:liballeg${secondaryArchSuffix} >= 4.4
 	"
 
@@ -29,7 +28,6 @@ PROVIDES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:liballeg${secondaryArchSuffix} >= 4.4
 	"
 BUILD_PREREQUIRES="

@@ -16,7 +16,6 @@ PROVIDES="
 	lib:libkf5holidays$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:liblzma$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -32,7 +31,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libbz2$secondaryArchSuffix
 	devel:liblzma$secondaryArchSuffix

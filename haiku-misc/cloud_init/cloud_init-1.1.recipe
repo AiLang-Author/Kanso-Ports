@@ -19,11 +19,9 @@ PROVIDES="
 	cmd:cloud_init = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:curl
 	"
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	makefile_engine
 	"
 BUILD_PREREQUIRES="

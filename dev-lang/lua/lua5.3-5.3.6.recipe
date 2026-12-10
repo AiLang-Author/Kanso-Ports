@@ -29,7 +29,6 @@ PROVIDES="
 	lib:liblua$secondaryArchSuffix = $portVersion compat >= 5.3
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -46,7 +45,6 @@ CONFLICTS_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

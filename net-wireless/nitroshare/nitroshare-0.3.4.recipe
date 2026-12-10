@@ -27,7 +27,6 @@ PROVIDES="
 	app:nitroshare = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libqhttpengine$secondaryArchSuffix
 	lib:libqmdnsengine$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -38,7 +37,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libqhttpengine$secondaryArchSuffix
 	devel:libqmdnsengine$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

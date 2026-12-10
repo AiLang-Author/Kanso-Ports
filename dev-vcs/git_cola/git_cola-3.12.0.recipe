@@ -22,14 +22,12 @@ PROVIDES="
 	cmd:git_cola_sequence_editor
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:git
 	cmd:python$PYTHON_VERSION
 	pyqt5_python${PYTHON_VERSION/./}
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	pyqt5_python${PYTHON_VERSION/./}
 	"
 BUILD_PREREQUIRES="

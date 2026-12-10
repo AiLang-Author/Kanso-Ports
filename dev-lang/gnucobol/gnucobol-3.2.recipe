@@ -38,7 +38,6 @@ PROVIDES="
 	lib:libcob$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libdb_18.1$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -63,7 +62,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libdb_18.1$secondaryArchSuffix
 	devel:libgmp$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix

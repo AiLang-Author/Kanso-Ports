@@ -21,12 +21,10 @@ PROVIDES="
 	devel:libfl = 2.0.0 compat >= 2
 	"
 REQUIRES="
-	kanso
 	cmd:m4
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:aclocal

@@ -33,7 +33,6 @@ PROVIDES="
 	lib:liboil_0.3$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	"
 
@@ -46,7 +45,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libglib_2.0$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

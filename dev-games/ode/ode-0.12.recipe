@@ -21,7 +21,6 @@ PROVIDES="
 	lib:libode$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -30,12 +29,10 @@ PROVIDES_devel="
 	devel:libode$secondaryArchSuffix = $portVersion
 	"
 REQUIRES_devel="
-	kanso$secondaryArchSuffix
 	ode$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:awk

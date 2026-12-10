@@ -42,7 +42,6 @@ PROVIDES="
 	lib:libmudlet$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libboost_graph$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
@@ -66,7 +65,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libboost_graph$secondaryArchSuffix >= $boostMinumumVersion
 	devel:libGL$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix

@@ -29,11 +29,9 @@ PROVIDES="
 	cmd:jam = $portVersion compat >= 2.5
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:bison

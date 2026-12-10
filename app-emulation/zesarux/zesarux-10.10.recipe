@@ -49,7 +49,6 @@ PROVIDES="
 	app:ZEsarUX
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:gunzip
 	cmd:sox$secondaryArchSuffix
 	cmd:tar
@@ -63,7 +62,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libpng16$secondaryArchSuffix
 	devel:libSDL2_2.0$secondaryArchSuffix

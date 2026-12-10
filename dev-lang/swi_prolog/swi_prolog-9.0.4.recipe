@@ -29,7 +29,6 @@ PROVIDES="
 	lib:libswipl$secondaryArchSuffix = libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libatomic$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
 	lib:libncurses$secondaryArchSuffix
@@ -38,7 +37,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	gcc_syslibs${secondaryArchSuffix}_devel
 #	devel:libarchive$secondaryArchSuffix
 	devel:libexecinfo$secondaryArchSuffix

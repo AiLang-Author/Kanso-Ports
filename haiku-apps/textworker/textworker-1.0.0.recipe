@@ -19,13 +19,11 @@ PROVIDES="
 	app:TextWorker = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libicui18n$secondaryArchSuffix
 	lib:libicuuc$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libicui18n$secondaryArchSuffix >= 74
 	devel:libicuuc$secondaryArchSuffix >= 74
 	"

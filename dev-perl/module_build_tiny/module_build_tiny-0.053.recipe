@@ -19,7 +19,6 @@ PROVIDES="
 	module_build_tiny = $portVersion
 	"
 REQUIRES="
-	kanso
 	extutils_config
 	extutils_helpers
 	extutils_installpaths
@@ -27,7 +26,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	extutils_config
 	extutils_helpers
 	extutils_installpaths

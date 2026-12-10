@@ -46,7 +46,6 @@ PROVIDES="
 	lib:libalembic$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libhdf5$secondaryArchSuffix
 	lib:libiex_3_2$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
@@ -61,7 +60,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libhdf5$secondaryArchSuffix
 	devel:libiex_3_2$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix

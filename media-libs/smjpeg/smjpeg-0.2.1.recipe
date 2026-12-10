@@ -28,7 +28,6 @@ if [ -z "$secondaryArchSuffix" ]; then
 		"
 fi
 REQUIRES="
-	kanso$secondaryArchSuffix
 	libsdl$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	"
@@ -43,7 +42,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libsdl$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

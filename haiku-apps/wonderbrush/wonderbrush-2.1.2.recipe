@@ -45,7 +45,6 @@ PROVIDES="
 	app:WonderBrush = $portVersion compat >= 2
 	"
 REQUIRES="
-	kanso
 	lib:libexpat
 	lib:libfreetype
 	lib:liblayout
@@ -53,13 +52,11 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libexpat
 	devel:libfreetype
 	devel:liblayout
 	"
 BUILD_PREREQUIRES="
-	kanso
 	cmd:gcc
 	cmd:jam
 	"

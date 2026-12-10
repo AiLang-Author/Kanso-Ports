@@ -22,7 +22,6 @@ PROVIDES="
 	godot$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libenet$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
@@ -44,7 +43,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libenet$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix

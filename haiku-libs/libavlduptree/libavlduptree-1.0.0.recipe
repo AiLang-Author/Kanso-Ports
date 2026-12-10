@@ -21,7 +21,6 @@ PROVIDES="
 	lib:libavlduptree$secondaryArchSuffix = 1.0.0 compat >= 1
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:gcc$secondaryArchSuffix
 	cmd:ld$secondaryArchSuffix
 	cmd:make
@@ -36,7 +35,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix

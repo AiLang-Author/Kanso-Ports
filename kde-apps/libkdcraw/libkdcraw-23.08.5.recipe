@@ -18,7 +18,6 @@ PROVIDES="
 	lib:libKF5KDcraw$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:liblcms2$secondaryArchSuffix
 	lib:libraw$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -37,7 +36,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:liblcms2$secondaryArchSuffix
 	devel:libraw$secondaryArchSuffix >= 24

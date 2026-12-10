@@ -26,7 +26,6 @@ PROVIDES="
 	lib:libKMediaSession$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	gst_plugins_good$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
@@ -68,7 +67,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgstreamer_1.0$secondaryArchSuffix
 	devel:libQt6Keychain$secondaryArchSuffix
 	devel:libtag$secondaryArchSuffix

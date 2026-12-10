@@ -33,7 +33,6 @@ PROVIDES="
 	lib:libkmm_widgets$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libalkimia5$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
 	lib:libgpgmepp$secondaryArchSuffix
@@ -92,7 +91,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= 5.93.0
 	devel:libalkimia5$secondaryArchSuffix
 	devel:libgmp$secondaryArchSuffix

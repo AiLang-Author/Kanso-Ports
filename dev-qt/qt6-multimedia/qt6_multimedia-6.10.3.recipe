@@ -28,7 +28,6 @@ PROVIDES="
 	lib:libQt6SpatialAudio$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
@@ -62,7 +61,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libavcodec$secondaryArchSuffix >= 60
 	devel:libgl$secondaryArchSuffix

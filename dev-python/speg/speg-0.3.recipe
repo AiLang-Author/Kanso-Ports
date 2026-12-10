@@ -12,7 +12,6 @@ ARCHITECTURES="any"
 defaultPython="python3.14"
 
 BUILD_REQUIRES="
-	kanso_devel
 	build_$defaultPython
 	setuptools_$defaultPython
 	wheel_$defaultPython
@@ -39,7 +38,6 @@ for pythonVersion in "${PYTHON_VERSIONS[@]}"; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		cmd:python$pythonVersion
 		#six_$pythonPackage # not yet needed in this version
 		\""

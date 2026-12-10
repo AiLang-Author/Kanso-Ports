@@ -49,7 +49,6 @@ PROVIDES="
 	lib:libruby$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libedit$secondaryArchSuffix
 	lib:libffi$secondaryArchSuffix
@@ -78,7 +77,6 @@ REQUIRES_docs="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libedit$secondaryArchSuffix
 	devel:libffi$secondaryArchSuffix

@@ -32,7 +32,6 @@ PROVIDES="
 	app:OptiImage$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	qqc2_desktop_style6$secondaryArchSuffix
 	cmd:cwebp
 	cmd:jpegoptim
@@ -68,7 +67,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libKirigamiAddonsStatefulApp$secondaryArchSuffix
 	devel:libQCoro6Core$secondaryArchSuffix
 	# KF6

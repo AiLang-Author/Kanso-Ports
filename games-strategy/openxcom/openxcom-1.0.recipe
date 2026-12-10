@@ -27,7 +27,6 @@ PROVIDES="
 	app:OpenXcom
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libglu$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
@@ -38,7 +37,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgl$secondaryArchSuffix
 	devel:libglu$secondaryArchSuffix
 	devel:libSDL_1.2$secondaryArchSuffix

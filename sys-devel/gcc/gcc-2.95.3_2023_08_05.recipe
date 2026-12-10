@@ -33,7 +33,6 @@ PROVIDES="
 	cmd:unprotoize$secondaryArchSuffix = $portVersion compat >= 2.95.3
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	binutils$secondaryArchSuffix
 	"
 
@@ -46,7 +45,6 @@ REQUIRES_syslibs_devel=""
 BUILD_REQUIRES="
 	"
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:autoconf
 	gcc$secondaryArchSuffix
 	cmd:find

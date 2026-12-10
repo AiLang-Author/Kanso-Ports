@@ -17,13 +17,11 @@ PROVIDES="
 	cmd:spur64
 	"
 REQUIRES="
-	kanso
 	lib:libX11
 	lib:libssl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	xlibe_devel
 	devel:libssl
 	"

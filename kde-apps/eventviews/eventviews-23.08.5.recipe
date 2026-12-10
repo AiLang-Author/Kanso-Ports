@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libKPim5EventViews$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	# KF5
 	lib:libKF5Auth$secondaryArchSuffix
 	lib:libKF5CalendarCore$secondaryArchSuffix
@@ -63,7 +62,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	# KF5
 	extra_cmake_modules$secondaryArchSuffix >= 5.93.0
 	devel:libKF5Auth$secondaryArchSuffix

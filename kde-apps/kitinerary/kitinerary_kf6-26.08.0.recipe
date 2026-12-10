@@ -23,7 +23,6 @@ PROVIDES="
 	lib:libKPim6Itinerary$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	abseil_cpp.2025$secondaryArchSuffix
 	cmd:osmconvert
 	lib:libboost_date_time$secondaryArchSuffix
@@ -72,7 +71,6 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	shared_mime_info$secondaryArchSuffix
 	devel:libphonenumber$secondaryArchSuffix
 	devel:libpoppler$secondaryArchSuffix >= 155

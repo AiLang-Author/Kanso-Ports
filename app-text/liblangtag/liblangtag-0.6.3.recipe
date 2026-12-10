@@ -18,7 +18,6 @@ PROVIDES="
 	lib:liblangtag$secondaryArchSuffix = 1.4.1 compat >= 1
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libxml2$secondaryArchSuffix
 	"
 
@@ -31,7 +30,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libxml2$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

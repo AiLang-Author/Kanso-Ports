@@ -24,7 +24,6 @@ PROVIDES="
 	lib:libPlasmaActivitiesStats$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libboost_filesystem$secondaryArchSuffix
 	# KF6
 	lib:libKF6ConfigCore$secondaryArchSuffix
@@ -48,7 +47,6 @@ PROVIDES_doc="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libboost_filesystem$secondaryArchSuffix >= 1.90.0
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

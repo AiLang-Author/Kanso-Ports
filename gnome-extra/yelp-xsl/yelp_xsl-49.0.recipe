@@ -18,11 +18,9 @@ PROVIDES="
 	yelp_xsl$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libintl$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

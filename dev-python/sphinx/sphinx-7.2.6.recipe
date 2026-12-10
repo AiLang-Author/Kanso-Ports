@@ -32,11 +32,9 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 
@@ -66,7 +64,6 @@ for i in "${!PYTHON_VERSIONS[@]}"; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		alabaster_$pythonPackage
 		babel_$pythonPackage
 		docutils_$pythonPackage

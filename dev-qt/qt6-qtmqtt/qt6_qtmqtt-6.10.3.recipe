@@ -25,7 +25,6 @@ PROVIDES="
 	lib:libQt6Mqtt$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix == $libVersion
 	lib:libQt6Network$secondaryArchSuffix == $libVersion
 	lib:libQt6WebSockets$secondaryArchSuffix == $libVersion
@@ -40,7 +39,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt6Core$secondaryArchSuffix == $libVersion
 	devel:libQt6Quick$secondaryArchSuffix == $libVersion
 	devel:libQt6WebSockets$secondaryArchSuffix == $libVersion

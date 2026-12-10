@@ -21,7 +21,6 @@ PROVIDES="
 	app:KTechLab$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:kbuildsycoca5$secondaryArchSuffix
 	lib:libkdeinit5_kded5$secondaryArchSuffix
 	lib:libkdeinit5_klauncher$secondaryArchSuffix
@@ -73,7 +72,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= 5.65
 	devel:libkdeinit5_kded5$secondaryArchSuffix
 	devel:libkdeinit5_klauncher$secondaryArchSuffix

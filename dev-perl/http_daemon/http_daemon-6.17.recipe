@@ -25,7 +25,6 @@ PROVIDES="
 	http_daemon = $portVersion
 	"
 REQUIRES="
-	kanso
 	http_date
 	http_message
 	lwp_mediatypes
@@ -33,7 +32,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	module_build_tiny
 	"
 BUILD_PREREQUIRES="

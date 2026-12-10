@@ -36,7 +36,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		smartypants_$pythonPackage
 		cmd:python$pythonVersion
 		\""

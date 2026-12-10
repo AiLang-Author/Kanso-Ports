@@ -20,7 +20,6 @@ PROVIDES="
 	app:Luanti$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libatomic$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
@@ -48,7 +47,6 @@ REPLACES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libatomic$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix

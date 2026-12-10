@@ -34,13 +34,11 @@ PROVIDES="
 	cmd:Filer = $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:zip
 	lib:libsqlite3
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libsqlite3
 	"
 BUILD_PREREQUIRES="

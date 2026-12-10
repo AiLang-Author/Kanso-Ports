@@ -22,12 +22,10 @@ PROVIDES="
 	lib:lpeg$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:liblua$secondaryArchSuffix >= 5.3
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:liblua$secondaryArchSuffix >= 5.3
 	"
 BUILD_PREREQUIRES="

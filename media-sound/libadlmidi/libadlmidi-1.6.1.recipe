@@ -22,7 +22,6 @@ PROVIDES="
 	lib:libADLMIDI$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -30,12 +29,10 @@ PROVIDES_devel="
 	devel:libADLMIDI$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES_devel="
-	kanso${secondaryArchSuffix}_devel
 	libadlmidi$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

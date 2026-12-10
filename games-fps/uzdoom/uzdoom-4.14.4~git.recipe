@@ -38,7 +38,6 @@ PROVIDES="
 	engine:zdoom # Can handle ZDoom-specific game data
 	"
 REQUIRES="
-	kanso
 	lib:libbz2
 	lib:libexecinfo
 	#lib:libglib_2.0 # For internal ZMusic
@@ -51,7 +50,6 @@ REQUIRES="
 REPLACES="gzdoom"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libbz2
 	devel:libexecinfo
 	devel:libGL # For OpenGL renderer

@@ -18,7 +18,6 @@ PROVIDES="
 	app:Terrarium = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libBox2D$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	lib:libsdl2_gfx_1.0$secondaryArchSuffix
@@ -28,7 +27,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libBox2D$secondaryArchSuffix
 	devel:libSDL2_2.0$secondaryArchSuffix
 	devel:libsdl2_gfx$secondaryArchSuffix

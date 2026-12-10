@@ -22,11 +22,9 @@ PROVIDES="
 	devel:xorg_sgml_doctools = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:awk

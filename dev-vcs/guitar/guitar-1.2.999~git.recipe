@@ -28,7 +28,6 @@ PROVIDES="
 	app:Guitar
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:git
 	lib:libcrypto$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -42,7 +41,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libGL$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

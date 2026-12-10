@@ -30,11 +30,9 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 
 pythonVersion=3.10
@@ -45,7 +43,6 @@ PROVIDES="
 	cmd:gertty = $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:python$pythonVersion
 	alembic_py_$pythonPackage
 	dateutil_$pythonPackage

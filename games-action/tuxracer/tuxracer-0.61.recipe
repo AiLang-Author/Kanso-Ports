@@ -19,7 +19,6 @@ PROVIDES="
 	app:TuxRacer = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	tuxracer_data
 	lib:libGL$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
@@ -29,7 +28,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix
 	devel:libSDL_1.2$secondaryArchSuffix

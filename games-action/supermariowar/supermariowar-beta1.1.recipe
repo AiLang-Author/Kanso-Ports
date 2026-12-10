@@ -28,7 +28,6 @@ PROVIDES="
 	cmd:smw_server
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libenet$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_image_1.2$secondaryArchSuffix
@@ -38,7 +37,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libenet$secondaryArchSuffix
 	devel:libSDL_1.2$secondaryArchSuffix
 	devel:libSDL_image_1.2$secondaryArchSuffix

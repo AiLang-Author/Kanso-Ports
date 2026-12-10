@@ -23,12 +23,10 @@ PROVIDES="
 	addon:sameboy_libretro$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	retroarch$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL2${secondaryArchSuffix}
 	"
 BUILD_PREREQUIRES="

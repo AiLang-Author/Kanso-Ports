@@ -21,7 +21,6 @@ PROVIDES="
 	lib:libcoeurl$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libevent_2.1$secondaryArchSuffix
 	lib:libevent_core_2.1$secondaryArchSuffix
@@ -40,7 +39,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libevent_2.1$secondaryArchSuffix
 	devel:libevent_core_2.1$secondaryArchSuffix

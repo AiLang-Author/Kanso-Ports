@@ -20,7 +20,6 @@ PROVIDES="
 	qmmp_plugin_pack$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
 	lib:libavutil$secondaryArchSuffix
@@ -36,7 +35,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libavcodec$secondaryArchSuffix >= 60
 	devel:libavformat$secondaryArchSuffix >= 60

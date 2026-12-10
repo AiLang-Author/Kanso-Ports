@@ -24,14 +24,12 @@ PROVIDES="
 	app:vvvvvv = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	lib:libSDL2_mixer_2.0$secondaryArchSuffix
 	vvvvvv_data
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL2_2.0$secondaryArchSuffix
 	devel:libSDL2_mixer_2.0$secondaryArchSuffix
 	"

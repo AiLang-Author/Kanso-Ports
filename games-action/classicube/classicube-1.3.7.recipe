@@ -35,7 +35,6 @@ PROVIDES="
 	app:ClassiCube
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -45,7 +44,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libexecinfo$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

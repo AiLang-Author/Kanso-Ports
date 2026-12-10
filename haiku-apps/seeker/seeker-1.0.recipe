@@ -18,7 +18,6 @@ PROVIDES="
 	app:Seeker = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libsanta
 	"
 
@@ -26,7 +25,6 @@ BUILD_REQUIRES="
 	devel:libsanta
 	"
 BUILD_PREREQUIRES="
-	kanso_devel
 	makefile_engine
 	cmd:gcc
 	cmd:ld

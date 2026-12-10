@@ -35,7 +35,6 @@ PROVIDES="
 	app:OpenClaw = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libsdl2_2.0$secondaryArchSuffix
 	lib:libsdl2_mixer_2.0$secondaryArchSuffix
 	lib:libsdl2_ttf_2.0$secondaryArchSuffix
@@ -45,7 +44,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libsdl2_2.0$secondaryArchSuffix
 	devel:libsdl2_mixer_2.0$secondaryArchSuffix
 	devel:libsdl2_ttf$secondaryArchSuffix

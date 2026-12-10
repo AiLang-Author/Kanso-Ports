@@ -14,12 +14,10 @@ PROVIDES="
 	role_tiny = $portVersion
 	"
 REQUIRES="
-	kanso
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

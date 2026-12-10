@@ -20,12 +20,10 @@ PROVIDES="
 	app:cCATch = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libSDL_1.2$secondaryArchSuffix
 	"
 

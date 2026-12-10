@@ -20,7 +20,6 @@ PROVIDES="
 	lib:libgraphite2$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -30,11 +29,9 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	graphite2$secondaryArchSuffix == $portVersion base
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

@@ -23,7 +23,6 @@ PROVIDES="
 	app:TuxPaint
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcairo$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
@@ -51,7 +50,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcairo$secondaryArchSuffix
 	devel:libdav1d$secondaryArchSuffix
 	devel:libfribidi$secondaryArchSuffix

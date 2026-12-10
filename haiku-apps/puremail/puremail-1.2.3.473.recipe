@@ -23,7 +23,6 @@ PROVIDES="
 	app:PureMailNotifier = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libhpdf$secondaryArchSuffix
@@ -43,7 +42,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libfreetype$secondaryArchSuffix
 	devel:libhpdf$secondaryArchSuffix

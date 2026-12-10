@@ -30,7 +30,6 @@ PROVIDES="
 	lib:libsolarus_gui$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libluajit_5.1$secondaryArchSuffix
 	lib:libmodplug$secondaryArchSuffix >= 1.0
@@ -56,7 +55,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	glm${secondaryArchSuffix}_devel
 	devel:libluajit_5.1$secondaryArchSuffix
 	devel:libmodplug$secondaryArchSuffix >= 1.0

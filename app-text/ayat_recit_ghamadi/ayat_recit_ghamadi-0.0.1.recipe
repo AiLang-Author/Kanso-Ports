@@ -14,7 +14,6 @@ PROVIDES="
 	ayat_recitation_ghamadi
 	"
 REQUIRES="
-	kanso
 	"
 
 BUILD_PREREQUIRES="

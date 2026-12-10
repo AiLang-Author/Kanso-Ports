@@ -19,12 +19,10 @@ PROVIDES="
 	app:Sanity = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libsane$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libsane$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

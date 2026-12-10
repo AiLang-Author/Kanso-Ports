@@ -33,7 +33,6 @@ PROVIDES="
 	app:Trojita$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso${secondaryArchSuffix}
 #	cmd:gpgconf
 	lib:libcrypto$secondaryArchSuffix
 #	lib:libgpg_error$secondaryArchSuffix
@@ -54,7 +53,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 #	devel:libgpg_error$secondaryArchSuffix
 #	devel:libgpgmepp$secondaryArchSuffix

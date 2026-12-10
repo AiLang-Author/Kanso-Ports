@@ -24,7 +24,6 @@ PROVIDES="
 	lib:libKF6StatusNotifierItem$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKF6WindowSystem$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -49,7 +48,6 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libKF6WindowSystem$secondaryArchSuffix >= $libVersion

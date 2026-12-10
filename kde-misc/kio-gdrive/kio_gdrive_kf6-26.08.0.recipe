@@ -16,7 +16,6 @@ PROVIDES="
 	kio_gdrive_kf6$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	kaccounts_providers_kf6$secondaryArchSuffix
 	lib:libaccounts_qt6$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -47,7 +46,6 @@ REPLACES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	kaccounts_providers_kf6$secondaryArchSuffix
 	devel:libaccounts_qt6$secondaryArchSuffix
 	devel:libkaccounts6$secondaryArchSuffix

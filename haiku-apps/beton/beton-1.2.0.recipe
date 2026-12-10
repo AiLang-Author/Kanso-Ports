@@ -24,7 +24,6 @@ PROVIDES="
 	app:BeTon = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libmusicbrainz5$secondaryArchSuffix
 	lib:libtag$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
@@ -34,7 +33,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libmusicbrainz5$secondaryArchSuffix
 	devel:libtag$secondaryArchSuffix
 	ffmpeg8${secondaryArchSuffix}_devel

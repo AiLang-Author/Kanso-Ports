@@ -22,7 +22,6 @@ PROVIDES="
 	lib:libluv$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:liblua$secondaryArchSuffix
 	lib:libuv$secondaryArchSuffix
 	"
@@ -36,7 +35,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:liblua$secondaryArchSuffix >= 5.4
 	devel:libuv$secondaryArchSuffix
 	"

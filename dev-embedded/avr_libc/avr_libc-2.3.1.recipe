@@ -38,12 +38,10 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso
 	"
 BUILD_REQUIRES="
 	"
 BUILD_PREREQUIRES="
-	kanso_devel
 	cmd:autoconf
 	cmd:automake
 	cmd:autoreconf

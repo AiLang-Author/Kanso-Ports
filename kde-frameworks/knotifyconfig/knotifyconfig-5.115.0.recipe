@@ -16,7 +16,6 @@ PROVIDES="
 	lib:libKF5NotifyConfig$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libKF5Completion$secondaryArchSuffix
 	lib:libKF5ConfigCore$secondaryArchSuffix
 	lib:libKF5CoreAddons$secondaryArchSuffix
@@ -45,7 +44,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libKF5Auth$secondaryArchSuffix == $portVersion
 	devel:libKF5Bookmarks$secondaryArchSuffix == $portVersion

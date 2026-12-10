@@ -18,11 +18,9 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 
 PYTHON_VERSIONS=(3.10)
@@ -39,7 +37,6 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 			\""
 	fi
 	eval "REQUIRES_$pythonPackage=\"
-		kanso
 		cmd:python$pythonVersion\
 		\""
 	BUILD_REQUIRES+="

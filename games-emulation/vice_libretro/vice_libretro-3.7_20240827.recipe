@@ -31,12 +31,10 @@ PROVIDES="
 	addon:vice_libretro$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	retroarch$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libz${secondaryArchSuffix}
 	"
 BUILD_PREREQUIRES="

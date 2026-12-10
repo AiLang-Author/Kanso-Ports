@@ -31,7 +31,6 @@ PROVIDES="
 	app:Genio = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	gcc${secondaryArchSuffix}_syslibs_devel
 	noto_emoji
 	cmd:clangd >= 17
@@ -42,7 +41,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libeditorconfig$secondaryArchSuffix
 	devel:libgit2$secondaryArchSuffix >= 1.9
 	devel:liblexilla$secondaryArchSuffix >= 5.2.4

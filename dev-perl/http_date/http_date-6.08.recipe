@@ -16,13 +16,11 @@ PROVIDES="
 	http_date = $portVersion
 	"
 REQUIRES="
-	kanso
 	timedate
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

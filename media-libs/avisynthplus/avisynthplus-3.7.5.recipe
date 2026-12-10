@@ -23,7 +23,6 @@ PROVIDES="
 	lib:libavisynth$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libIL$secondaryArchSuffix
 	lib:libSoundTouch$secondaryArchSuffix
 	"
@@ -37,7 +36,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libIL${secondaryArchSuffix}
 	devel:libSoundTouch${secondaryArchSuffix}
 	"

@@ -17,7 +17,6 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	kanso
 	"
 
 PYTHON_VERSIONS=(3.10)

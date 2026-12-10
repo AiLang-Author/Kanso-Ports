@@ -33,7 +33,6 @@ PROVIDES="
 	lib:libcares$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -60,7 +59,6 @@ if [ "$targetArchitecture" = x86_gcc2 ]; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgtest$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

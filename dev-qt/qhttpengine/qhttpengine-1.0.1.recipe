@@ -27,7 +27,6 @@ PROVIDES="
 	lib:libqhttpengine$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	lib:libQt5Network$secondaryArchSuffix
 	"
@@ -41,7 +40,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libQt5Core$secondaryArchSuffix
 	devel:libQt5Network$secondaryArchSuffix
 	devel:libQt5Test$secondaryArchSuffix

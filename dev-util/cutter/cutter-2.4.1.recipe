@@ -25,7 +25,6 @@ PROVIDES="
 	app:Cutter$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcapstone$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libgvc$secondaryArchSuffix
@@ -68,7 +67,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcapstone$secondaryArchSuffix
 	devel:libgvc$secondaryArchSuffix
 	devel:libpython3.10$secondaryArchSuffix

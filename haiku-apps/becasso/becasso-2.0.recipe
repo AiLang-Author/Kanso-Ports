@@ -24,13 +24,11 @@ PROVIDES="
 	app:Becasso = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libstdc++
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libz
 	"
 BUILD_PREREQUIRES="

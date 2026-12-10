@@ -18,13 +18,11 @@ PROVIDES="
 	kraptor$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:liballeg$secondaryArchSuffix
 	lib:libdumb$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:liballeg$secondaryArchSuffix
 	devel:libdumb$secondaryArchSuffix
 	"

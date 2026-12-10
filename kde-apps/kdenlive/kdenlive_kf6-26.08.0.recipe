@@ -22,7 +22,6 @@ PROVIDES="
 	devel:libkdenliveLibplugin$secondaryArchSuffix
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	frei0r$secondaryArchSuffix
 	cmd:mediainfo
 	lib:libavcodec$secondaryArchSuffix
@@ -86,7 +85,6 @@ CONFLICTS="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	ffmpeg8${secondaryArchSuffix}_devel
 	devel:frei0r$secondaryArchSuffix
 	devel:libgdk_pixbuf_2.0$secondaryArchSuffix

@@ -41,15 +41,12 @@ PROVIDES="
 	app:SymbolFinder
 	"
 REQUIRES="
-	kanso
 	# required by templates
-	kanso_devel
 	lib:libpcre
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libpcre
 	unittest++_devel
 	devel:libz

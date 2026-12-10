@@ -64,7 +64,6 @@ PROVIDES="
 	devel:libvaladoc_$portVers$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcdt$secondaryArchSuffix
 	lib:libcgraph$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
@@ -78,7 +77,6 @@ REPLACES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcdt$secondaryArchSuffix
 	devel:libcgraph$secondaryArchSuffix
 	devel:libgirepository_1.0$secondaryArchSuffix

@@ -24,12 +24,10 @@ PROVIDES="
 	app:BeScreenCaptureInputFilter = $portVersion
 	"
 REQUIRES="
-	kanso
 	cmd:ffmpeg
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

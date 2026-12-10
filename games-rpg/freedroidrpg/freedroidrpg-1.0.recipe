@@ -35,7 +35,6 @@ PROVIDES="
 	"
 REQUIRES="
 	freedroidrpg_data == $portVersion
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libglew$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
@@ -58,11 +57,9 @@ PROVIDES_data="
 	freedroidrpg_data = $portVersion
 	"
 REQUIRES_data="
-	kanso
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libglew$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix

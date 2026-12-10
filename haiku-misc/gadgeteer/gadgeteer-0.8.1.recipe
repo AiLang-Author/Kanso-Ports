@@ -21,12 +21,10 @@ PROVIDES="
 	cmd:gadgeteer = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libyaml_0
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libyaml_0
 	"
 BUILD_PREREQUIRES="

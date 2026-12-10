@@ -36,11 +36,9 @@ PROVIDES="
 	cmd:lemon = 1.0 compat >= 1
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	gcc$secondaryArchSuffix

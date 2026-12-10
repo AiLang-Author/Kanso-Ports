@@ -32,7 +32,6 @@ PROVIDES="
 	"
 
 REQUIRES="
-	kanso$secondaryArchSuffix
 	cmd:${targetU}_as
 	lib:libgmp$secondaryArchSuffix
 	lib:libmpfr$secondaryArchSuffix
@@ -45,7 +44,6 @@ BUILD_REQUIRES="
 	devel:libmpc$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	cmd:autoconf
 	cmd:awk
 	cmd:bison

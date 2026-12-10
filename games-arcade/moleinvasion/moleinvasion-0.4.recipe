@@ -20,7 +20,6 @@ PROVIDES="
 	cmd:moleinvasion_editworld = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libGL
 	lib:libSDL_1.2
 	lib:libSDL_image_1.2
@@ -30,7 +29,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	devel:libSDL
 	devel:libSDL_image
 	devel:libSDL_mixer

@@ -31,7 +31,6 @@ PROVIDES="
 	lib:libexiv2$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libbrotlicommon$secondaryArchSuffix
 	lib:libbrotlidec$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
@@ -74,7 +73,6 @@ REPLACES_doc="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libbrotlidec$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix

@@ -16,11 +16,9 @@ PROVIDES="
 	cmd:nsgenbind = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	netsurf_buildsystem >= 1.10
 	"
 BUILD_PREREQUIRES="

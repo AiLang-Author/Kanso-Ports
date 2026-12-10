@@ -15,13 +15,11 @@ PROVIDES="
 	xml_libxml_simple = $portVersion
 	"
 REQUIRES="
-	kanso
 	vendor_perl
 	xml_libxml
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

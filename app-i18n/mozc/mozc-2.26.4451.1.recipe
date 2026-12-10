@@ -25,12 +25,10 @@ PROVIDES="
 	addon:mozc
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libprotobuf$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libprotobuf$secondaryArchSuffix
 	six_$pythonPackage
 	"

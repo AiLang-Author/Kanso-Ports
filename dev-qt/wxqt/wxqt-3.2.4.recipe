@@ -41,7 +41,6 @@ PROVIDES="
 	lib:libwx_qtu_xrc_3.2$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libcairo$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
@@ -82,7 +81,6 @@ PROVIDES_devel="
 	devel:libwx_qtu_xrc_3.2$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES_devel="
-	kanso$secondaryArchSuffix
 	wxqt$secondaryArchSuffix == $portVersion base
 	devel:libcairo$secondaryArchSuffix
 	devel:libjpeg$secondaryArchSuffix
@@ -99,7 +97,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcairo$secondaryArchSuffix
 	devel:libexecinfo$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix

@@ -25,7 +25,6 @@ PROVIDES="
 	lib:libKF6FileMetadata$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
 	lib:libavutil$secondaryArchSuffix
@@ -59,7 +58,6 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	ffmpeg8${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel

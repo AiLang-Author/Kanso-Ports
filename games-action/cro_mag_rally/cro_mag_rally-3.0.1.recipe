@@ -30,13 +30,11 @@ PROVIDES="
 	app:CroMagRally = $portVersion
 	"
 REQUIRES="
-	kanso
 	lib:libGL$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libSDL2$secondaryArchSuffix
 	"

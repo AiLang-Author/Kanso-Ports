@@ -25,7 +25,6 @@ PROVIDES="
 	app:Mtafsir = $portVersion
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	ayat_tafasir_data
 	lib:libGL$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -36,7 +35,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libintl$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

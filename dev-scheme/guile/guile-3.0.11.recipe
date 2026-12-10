@@ -33,7 +33,6 @@ PROVIDES="
 	lib:libguile_3.0$secondaryArchSuffix = $libguileVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libffi$secondaryArchSuffix
 	lib:libgc$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
@@ -54,7 +53,6 @@ PROVIDES_tools="
 	cmd:guile_tools$commandSuffix = $portVersion
 	"
 REQUIRES_tools="
-	kanso$secondaryArchSuffix
 	guile$secondaryArchSuffix == $portVersion base
 	lib:libffi$secondaryArchSuffix
 	lib:libgc$secondaryArchSuffix
@@ -77,7 +75,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libffi$secondaryArchSuffix
 	devel:libgc$secondaryArchSuffix
 	devel:libgmp$secondaryArchSuffix

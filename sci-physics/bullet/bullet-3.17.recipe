@@ -33,7 +33,6 @@ PROVIDES="
 	lib:libLinearMath$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 #	cmd:python3
 	lib:libgl$secondaryArchSuffix
 	lib:libglew$secondaryArchSuffix
@@ -59,7 +58,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libgl$secondaryArchSuffix
 	devel:libglew$secondaryArchSuffix
 	devel:libglu$secondaryArchSuffix

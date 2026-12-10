@@ -27,7 +27,6 @@ PROVIDES="
 	lib:libwavpack$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_bin="
@@ -38,7 +37,6 @@ PROVIDES_bin="
 	cmd:wvunpack$commandSuffix = $portVersion
 	"
 REQUIRES_bin="
-	kanso$secondaryArchSuffix
 	wavpack$secondaryArchSuffix == $portVersion base
 	lib:libiconv$secondaryArchSuffix
 	"
@@ -52,7 +50,6 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

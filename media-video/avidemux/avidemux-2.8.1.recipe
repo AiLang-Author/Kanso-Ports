@@ -24,7 +24,6 @@ PROVIDES="
 	app:Avidemux$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	kanso${secondaryArchSuffix}
 	lib:liba52$secondaryArchSuffix
 	lib:libass$secondaryArchSuffix
 	lib:libcddb$secondaryArchSuffix
@@ -53,7 +52,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:liba52$secondaryArchSuffix
 	devel:libass$secondaryArchSuffix
 	devel:libcddb$secondaryArchSuffix

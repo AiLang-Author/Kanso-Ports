@@ -40,7 +40,6 @@ PROVIDES="
 	app:QuakeSpasm
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libogg$secondaryArchSuffix
 	lib:libmad$secondaryArchSuffix
@@ -49,7 +48,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libogg$secondaryArchSuffix
 	devel:libmad$secondaryArchSuffix

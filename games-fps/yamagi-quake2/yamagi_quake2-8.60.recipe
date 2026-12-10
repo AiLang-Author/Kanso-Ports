@@ -52,7 +52,6 @@ PROVIDES="
 	app:Quake2
 	"
 REQUIRES="
-	kanso$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libglu$secondaryArchSuffix
@@ -63,7 +62,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libexecinfo$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

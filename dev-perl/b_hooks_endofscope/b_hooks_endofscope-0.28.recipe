@@ -15,7 +15,6 @@ PROVIDES="
 	b_hooks_endofscope = $portVersion
 	"
 REQUIRES="
-	kanso
 	module_implementation
 	sub_exporter_progressive
 	variable_magic
@@ -23,7 +22,6 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make
