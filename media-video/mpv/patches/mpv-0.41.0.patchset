@@ -1,62 +1,40 @@
-From 1df1f414bf00e5b18e2ca607ca72ab4fd82d4ce9 Mon Sep 17 00:00:00 2001
-From: Gerasim Troeglazov <3dEyes@gmail.com>
-Date: Wed, 6 Mar 2024 21:40:44 +1000
-Subject: disable setlocale for haiku
+From cca2482691fad13b07c02aaf909441314d83a1a5 Mon Sep 17 00:00:00 2001
+From: Ailang-author <bob@pop-os.lan>
+Date: Thu, 10 Dec 2026 17:36:40 -0500
+Subject: [PATCH] Keep the mpv Haiku window and drop the kernel gate
 
+---
+ audio/out/ao_audiotrack.c |   2 +-
+ meson.build               |  17 +-
+ meson.options             |   1 +
+ options/m_option.c        |   2 +-
+ options/m_option.h        |   5 +-
+ osdep/threads-posix.h     |   4 +-
+ player/main.c             |   4 +
+ stream/stream_dvdnav.c    |   2 +-
+ sub/osd.c                 |   2 +-
+ video/out/vo.c            |   6 +
+ video/out/vo_gpu_next.c   |   4 +-
+ video/out/vo_haiku.cpp    | 512 ++++++++++++++++++++++++++++++++++++++
+ video/zimg.c              |   2 +-
+ 13 files changed, 552 insertions(+), 11 deletions(-)
+ create mode 100644 video/out/vo_haiku.cpp
 
-diff --git a/player/main.c b/player/main.c
-index 37eb6b1..69fc08d 100644
---- a/player/main.c
-+++ b/player/main.c
-@@ -249,8 +249,12 @@ static int cfg_include(void *ctx, char *filename, int flags)
- // Other locale stuff might break too, but probably isn't too bad.
- static bool check_locale(void)
- {
-+#ifdef __HAIKU__
-+	return true;
-+#else
-     char *name = setlocale(LC_NUMERIC, NULL);
-     return !name || strcmp(name, "C") == 0 || strcmp(name, "C.UTF-8") == 0;
-+#endif
- }
- 
- struct MPContext *mp_create(void)
--- 
-2.52.0
-
-
-From 545b49f2c569320dde10d785ec5347ccf6346051 Mon Sep 17 00:00:00 2001
-From: Oscar Lesta <oscar.lesta@gmail.com>
-Date: Thu, 11 May 2023 21:00:50 -0300
-Subject: Fix build on Haiku
-
-Just adapting previous patch from Sergei Reznikov.
-
-diff --git a/osdep/threads-posix.h b/osdep/threads-posix.h
-index cce64b1..5bea622 100644
---- a/osdep/threads-posix.h
-+++ b/osdep/threads-posix.h
-@@ -232,7 +232,7 @@ static inline void mp_thread_set_name(const char *name)
- 
- static inline int64_t mp_thread_cpu_time_ns(mp_thread_id thread)
- {
--#if defined(_POSIX_TIMERS) && _POSIX_TIMERS > 0 && defined(_POSIX_THREAD_CPUTIME)
-+#if defined(_POSIX_TIMERS) && _POSIX_TIMERS > 0 && defined(_POSIX_THREAD_CPUTIME) && !defined(__HAIKU__)
-     clockid_t id;
-     struct timespec ts;
-     if (pthread_getcpuclockid(thread, &id) == 0 && clock_gettime(id, &ts) == 0)
--- 
-2.52.0
-
-
-From f60c9b8cf333fe0a323941da2d19540d6f801a3a Mon Sep 17 00:00:00 2001
-From: Gerasim Troeglazov <3dEyes@gmail.com>
-Date: Sun, 31 Mar 2024 00:52:47 +1000
-Subject: Add Haiku video output module
-
-
+diff --git a/audio/out/ao_audiotrack.c b/audio/out/ao_audiotrack.c
+index f483ccc..b3d6224 100644
+--- a/audio/out/ao_audiotrack.c
++++ b/audio/out/ao_audiotrack.c
+@@ -709,7 +709,7 @@ static int init(struct ao *ao)
+         AudioFormat.CHANNEL_OUT_5POINT1 | AudioFormat.CHANNEL_OUT_BACK_CENTER,
+         AudioFormat.CHANNEL_OUT_7POINT1_SURROUND,
+     };
+-    static_assert(MP_ARRAY_SIZE(layout_map) == MP_ARRAY_SIZE(layouts), "");
++    _Static_assert(MP_ARRAY_SIZE(layout_map) == MP_ARRAY_SIZE(layouts), "");
+     if (p->format == AudioFormat.ENCODING_IEC61937) {
+         p->channel_config = AudioFormat.CHANNEL_OUT_STEREO;
+     } else {
 diff --git a/meson.build b/meson.build
-index fb10be5..4db8333 100644
+index fb10be5..f9eca29 100644
 --- a/meson.build
 +++ b/meson.build
 @@ -1,5 +1,5 @@
@@ -66,31 +44,53 @@ index fb10be5..4db8333 100644
          license: ['GPL2+', 'LGPL2.1+'],
          version: files('./MPV_VERSION'),
          meson_version: '>=1.3.0',
-@@ -995,6 +995,12 @@ if features['sdl2-video']
+@@ -995,6 +995,21 @@ if features['sdl2-video']
      dependencies += sdl2
  endif
  
-+features += {'haiku': get_option('haiku').allowed()}
++# The window kit is present when Application.h builds. This does not test __HAIKU__.
++cxx = meson.get_compiler('cpp')
++haiku_opt = get_option('haiku')
++has_app_kit = cxx.has_header('Application.h')
++features += {'haiku': haiku_opt.allowed() and has_app_kit}
 +if features['haiku']
-+       dependencies += meson.get_compiler('cpp').find_library('be', required: true)
++    be_lib = cxx.find_library('be', required: false)
++    if be_lib.found()
++        dependencies += be_lib
++    endif
 +    sources += files('video/out/vo_haiku.cpp')
++elif haiku_opt.enabled()
++    error('Haiku video output was requested, but Application.h was not found')
 +endif
 +
  shaderc = dependency('shaderc', required:
      get_option('shaderc').require(features['win32-desktop']))
  features += {'shaderc': shaderc.found()}
 diff --git a/meson.options b/meson.options
-index 52782f7..b8ee958 100644
+index 52782f7..96e40df 100644
 --- a/meson.options
 +++ b/meson.options
 @@ -77,6 +77,7 @@ option('gl-dxinterop', type: 'feature', value: 'auto', description: 'OpenGL/Dire
  option('gl-win32', type: 'feature', value: 'auto', description: 'OpenGL Win32 backend')
  option('gl-x11', type: 'feature', value: 'disabled', description: 'OpenGL X11/GLX (deprecated/legacy)')
  option('sdl2-video', type: 'feature', value: 'disabled', description: 'SDL2 video output')
-+option('haiku', type: 'feature', value: 'enabled', description: 'Haiku video output')
++option('haiku', type: 'feature', value: 'auto', description: 'Haiku video output')
  option('shaderc', type: 'feature', value: 'auto', description: 'libshaderc SPIR-V compiler')
  option('sixel', type: 'feature', value:'auto', description: 'Sixel video output')
  option('spirv-cross', type: 'feature', value: 'auto', description: 'SPIRV-Cross SPIR-V shader converter')
+diff --git a/options/m_option.c b/options/m_option.c
+index 3d2f597..4f34dea 100644
+--- a/options/m_option.c
++++ b/options/m_option.c
+@@ -3896,7 +3896,7 @@ static void dup_node(void *ta_parent, struct mpv_node *node)
+ 
+ static void copy_node(const m_option_t *opt, void *dst, const void *src)
+ {
+-    static_assert(sizeof(struct mpv_node) <= sizeof(union m_option_value), "");
++    _Static_assert(sizeof(struct mpv_node) <= sizeof(union m_option_value), "");
+ 
+     if (!(dst && src))
+         return;
 diff --git a/options/m_option.h b/options/m_option.h
 index c6ebdb7..d3fdecd 100644
 --- a/options/m_option.h
@@ -108,34 +108,122 @@ index c6ebdb7..d3fdecd 100644
  ////////////////////////////////////////////////////////////////////////////
  
  struct m_option_action {
+diff --git a/osdep/threads-posix.h b/osdep/threads-posix.h
+index cce64b1..6c591ed 100644
+--- a/osdep/threads-posix.h
++++ b/osdep/threads-posix.h
+@@ -217,7 +217,7 @@ static inline int mp_cond_timedwait_until(mp_cond *cond, mp_mutex *mutex, int64_
+ 
+ static inline void mp_thread_set_name(const char *name)
+ {
+-#if HAVE_GLIBC_THREAD_NAME
++#if HAVE_GLIBC_THREAD_NAME && !defined(__HAIKU__)
+     if (pthread_setname_np(pthread_self(), name) == ERANGE) {
+         char tname[16] = {0}; // glibc-checked kernel limit
+         strncpy(tname, name, sizeof(tname) - 1);
+@@ -232,7 +232,7 @@ static inline void mp_thread_set_name(const char *name)
+ 
+ static inline int64_t mp_thread_cpu_time_ns(mp_thread_id thread)
+ {
+-#if defined(_POSIX_TIMERS) && _POSIX_TIMERS > 0 && defined(_POSIX_THREAD_CPUTIME)
++#if defined(_POSIX_TIMERS) && _POSIX_TIMERS > 0 && defined(_POSIX_THREAD_CPUTIME) && !defined(__HAIKU__)
+     clockid_t id;
+     struct timespec ts;
+     if (pthread_getcpuclockid(thread, &id) == 0 && clock_gettime(id, &ts) == 0)
+diff --git a/player/main.c b/player/main.c
+index 37eb6b1..69fc08d 100644
+--- a/player/main.c
++++ b/player/main.c
+@@ -249,8 +249,12 @@ static int cfg_include(void *ctx, char *filename, int flags)
+ // Other locale stuff might break too, but probably isn't too bad.
+ static bool check_locale(void)
+ {
++#ifdef __HAIKU__
++	return true;
++#else
+     char *name = setlocale(LC_NUMERIC, NULL);
+     return !name || strcmp(name, "C") == 0 || strcmp(name, "C.UTF-8") == 0;
++#endif
+ }
+ 
+ struct MPContext *mp_create(void)
+diff --git a/stream/stream_dvdnav.c b/stream/stream_dvdnav.c
+index 38af9fd..004a4d2 100644
+--- a/stream/stream_dvdnav.c
++++ b/stream/stream_dvdnav.c
+@@ -516,7 +516,7 @@ static int control(stream_t *stream, int cmd, void *arg)
+         struct stream_dvd_info_req *req = arg;
+         memset(req, 0, sizeof(*req));
+         req->num_subs = mp_dvdnav_number_of_subs(stream);
+-        static_assert(sizeof(uint32_t) == sizeof(unsigned int), "");
++        _Static_assert(sizeof(uint32_t) == sizeof(unsigned int), "");
+         memcpy(req->palette, priv->spu_clut, sizeof(req->palette));
+         return STREAM_OK;
+     }
+diff --git a/sub/osd.c b/sub/osd.c
+index 2788897..e94f675 100644
+--- a/sub/osd.c
++++ b/sub/osd.c
+@@ -156,7 +156,7 @@ bool osd_res_equals(struct mp_osd_res a, struct mp_osd_res b)
+ 
+ struct osd_state *osd_create(struct mpv_global *global)
+ {
+-    static_assert(MAX_OSD_PARTS >= OSDTYPE_COUNT, "");
++    _Static_assert(MAX_OSD_PARTS >= OSDTYPE_COUNT, "");
+ 
+     struct osd_state *osd = talloc_zero(NULL, struct osd_state);
+     *osd = (struct osd_state) {
 diff --git a/video/out/vo.c b/video/out/vo.c
-index c9cde30..d3dc520 100644
+index c9cde30..b8e44ab 100644
 --- a/video/out/vo.c
 +++ b/video/out/vo.c
-@@ -54,6 +54,7 @@ extern const struct vo_driver video_out_gpu;
+@@ -54,6 +54,9 @@ extern const struct vo_driver video_out_gpu;
  extern const struct vo_driver video_out_gpu_next;
  extern const struct vo_driver video_out_libmpv;
  extern const struct vo_driver video_out_null;
++#if HAVE_HAIKU
 +extern const struct vo_driver video_out_haiku;
++#endif
  extern const struct vo_driver video_out_image;
  extern const struct vo_driver video_out_lavc;
  extern const struct vo_driver video_out_caca;
-@@ -97,6 +98,9 @@ static const struct vo_driver *const video_out_drivers[] =
+@@ -97,6 +100,9 @@ static const struct vo_driver *const video_out_drivers[] =
  #if HAVE_VAAPI_X11 && HAVE_GPL
      &video_out_vaapi,
  #endif
-+#ifdef __HAIKU__
-+       &video_out_haiku,
++#if HAVE_HAIKU
++    &video_out_haiku,
 +#endif
  #if HAVE_X11
      &video_out_x11,
  #endif
+diff --git a/video/out/vo_gpu_next.c b/video/out/vo_gpu_next.c
+index 2d95eb8..ca49265 100644
+--- a/video/out/vo_gpu_next.c
++++ b/video/out/vo_gpu_next.c
+@@ -1759,14 +1759,14 @@ done:
+ 
+ static inline void copy_frame_info_to_mp(struct frame_info *pl,
+                                          struct mp_frame_perf *mp) {
+-    static_assert(MP_ARRAY_SIZE(pl->info) == MP_ARRAY_SIZE(mp->perf), "");
++    _Static_assert(MP_ARRAY_SIZE(pl->info) == MP_ARRAY_SIZE(mp->perf), "");
+     mp_assert(pl->count <= VO_PASS_PERF_MAX);
+     mp->count = MPMIN(pl->count, VO_PASS_PERF_MAX);
+ 
+     for (int i = 0; i < mp->count; ++i) {
+         const struct pl_dispatch_info *pass = &pl->info[i];
+ 
+-        static_assert(VO_PERF_SAMPLE_COUNT >= MP_ARRAY_SIZE(pass->samples), "");
++        _Static_assert(VO_PERF_SAMPLE_COUNT >= MP_ARRAY_SIZE(pass->samples), "");
+         mp_assert(pass->num_samples <= MP_ARRAY_SIZE(pass->samples));
+ 
+         struct mp_pass_perf *perf = &mp->perf[i];
 diff --git a/video/out/vo_haiku.cpp b/video/out/vo_haiku.cpp
 new file mode 100644
-index 0000000..cc3c4a9
+index 0000000..07ecd54
 --- /dev/null
 +++ b/video/out/vo_haiku.cpp
-@@ -0,0 +1,501 @@
+@@ -0,0 +1,512 @@
 +/*
 + * Copyright (C) Gerasim Troeglazov
 + *
@@ -162,7 +250,6 @@ index 0000000..cc3c4a9
 +#include <Cursor.h>
 +#include <Rect.h>
 +#include <Region.h>
-+#include <OS.h>
 +#include <Screen.h>
 +#include <SupportDefs.h>
 +#include <View.h>
@@ -317,7 +404,7 @@ index 0000000..cc3c4a9
 +	switch (transit)
 +	{
 +		case B_INSIDE_VIEW:
-+			mp_input_set_mouse_pos(v_out->input_ctx, point.x, point.y);
++			mp_input_set_mouse_pos(v_out->input_ctx, point.x, point.y, false);
 +			break;
 +		case B_ENTERED_VIEW:
 +			mp_input_put_key(v_out->input_ctx, MP_KEY_MOUSE_ENTER);
@@ -381,7 +468,14 @@ index 0000000..cc3c4a9
 +		buffer_bitmap = new BBitmap(BRect(0, 0, frame->current->w - 1, frame->current->h - 1), B_RGB32);
 +	}
 +
-+	memcpy(buffer_bitmap->Bits(), frame->current->planes[0], buffer_bitmap->BitsLength());
++	int frame_stride = frame->current->stride[0];
++	int bitmap_stride = buffer_bitmap->BytesPerRow();
++	if (frame_stride == bitmap_stride) {
++		memcpy(buffer_bitmap->Bits(), frame->current->planes[0], buffer_bitmap->BitsLength());
++	} else {
++		buffer_bitmap->ImportBits(frame->current->planes[0], frame_stride * frame->current->h,
++			frame_stride, 0, B_RGB32);
++	}
 +}
 +
 +VideoWindow::VideoWindow(int width, int height, const char* title, struct vo* vout)
@@ -544,10 +638,13 @@ index 0000000..cc3c4a9
 +	vc->window->SetFullscreen(fs);
 +}
 +
-+static void draw_frame(struct vo *vo, struct vo_frame *frame)
++static bool draw_frame(struct vo *vo, struct vo_frame *frame)
 +{
++	// TODO: we might be allowed to do nothing and return false when the window
++	// is hidden or minimized.
 +	struct priv *vc = (priv*)vo->priv;
 +	vc->window->View()->SetBits(frame);
++	return true;
 +}
 +
 +static void flip_page(struct vo *vo)
@@ -587,7 +684,9 @@ index 0000000..cc3c4a9
 +	if (be_app == NULL)
 +		be_app = new BApplication("application/x-vnd.mpv.io-mpv");
 +
-+	vc->window = new VideoWindow(640, 480, "MPV Video Output", vo);
++	// Use a stupid size so that we do get a FrameResized on first (and posibly
++	// only) reconfig. We are doing stuff there that we shouldn't.
++	vc->window = new VideoWindow(0, 0, "MPV Video Output", vo);
 +	vc->window->Show();
 +
 +    return 0;
@@ -637,50 +736,6 @@ index 0000000..cc3c4a9
 +	    .priv_size = sizeof(struct priv),
 +	};
 +}
--- 
-2.52.0
-
-
-From bec7666d84b62f96d7116fc865133e0c4bb19baf Mon Sep 17 00:00:00 2001
-From: Gerasim Troeglazov <3dEyes@gmail.com>
-Date: Sun, 31 Mar 2024 04:03:26 +0000
-Subject: Use _Static_assert
-
-
-diff --git a/audio/out/ao_audiotrack.c b/audio/out/ao_audiotrack.c
-index f483ccc..b3d6224 100644
---- a/audio/out/ao_audiotrack.c
-+++ b/audio/out/ao_audiotrack.c
-@@ -709,7 +709,7 @@ static int init(struct ao *ao)
-         AudioFormat.CHANNEL_OUT_5POINT1 | AudioFormat.CHANNEL_OUT_BACK_CENTER,
-         AudioFormat.CHANNEL_OUT_7POINT1_SURROUND,
-     };
--    static_assert(MP_ARRAY_SIZE(layout_map) == MP_ARRAY_SIZE(layouts), "");
-+    _Static_assert(MP_ARRAY_SIZE(layout_map) == MP_ARRAY_SIZE(layouts), "");
-     if (p->format == AudioFormat.ENCODING_IEC61937) {
-         p->channel_config = AudioFormat.CHANNEL_OUT_STEREO;
-     } else {
-diff --git a/video/out/vo_gpu_next.c b/video/out/vo_gpu_next.c
-index 2d95eb8..ca49265 100644
---- a/video/out/vo_gpu_next.c
-+++ b/video/out/vo_gpu_next.c
-@@ -1759,14 +1759,14 @@ done:
- 
- static inline void copy_frame_info_to_mp(struct frame_info *pl,
-                                          struct mp_frame_perf *mp) {
--    static_assert(MP_ARRAY_SIZE(pl->info) == MP_ARRAY_SIZE(mp->perf), "");
-+    _Static_assert(MP_ARRAY_SIZE(pl->info) == MP_ARRAY_SIZE(mp->perf), "");
-     mp_assert(pl->count <= VO_PASS_PERF_MAX);
-     mp->count = MPMIN(pl->count, VO_PASS_PERF_MAX);
- 
-     for (int i = 0; i < mp->count; ++i) {
-         const struct pl_dispatch_info *pass = &pl->info[i];
- 
--        static_assert(VO_PERF_SAMPLE_COUNT >= MP_ARRAY_SIZE(pass->samples), "");
-+        _Static_assert(VO_PERF_SAMPLE_COUNT >= MP_ARRAY_SIZE(pass->samples), "");
-         mp_assert(pass->num_samples <= MP_ARRAY_SIZE(pass->samples));
- 
-         struct mp_pass_perf *perf = &mp->perf[i];
 diff --git a/video/zimg.c b/video/zimg.c
 index 2e176e5..c4cf971 100644
 --- a/video/zimg.c
@@ -695,176 +750,5 @@ index 2e176e5..c4cf971 100644
  #define HAVE_ZIMG_ALPHA (ZIMG_API_VERSION >= ZIMG_MAKE_API_VERSION(2, 4))
  
 -- 
-2.52.0
-
-
-From 34dcfb9031bab2f451efbc0b29f2c060a54f5de8 Mon Sep 17 00:00:00 2001
-From: Schrijvers Luc <begasus@gmail.com>
-Date: Tue, 21 May 2024 13:57:25 +0200
-Subject: More build fixes
-
-
-diff --git a/options/m_option.c b/options/m_option.c
-index 3d2f597..4f34dea 100644
---- a/options/m_option.c
-+++ b/options/m_option.c
-@@ -3896,7 +3896,7 @@ static void dup_node(void *ta_parent, struct mpv_node *node)
- 
- static void copy_node(const m_option_t *opt, void *dst, const void *src)
- {
--    static_assert(sizeof(struct mpv_node) <= sizeof(union m_option_value), "");
-+    _Static_assert(sizeof(struct mpv_node) <= sizeof(union m_option_value), "");
- 
-     if (!(dst && src))
-         return;
-diff --git a/osdep/threads-posix.h b/osdep/threads-posix.h
-index 5bea622..6c591ed 100644
---- a/osdep/threads-posix.h
-+++ b/osdep/threads-posix.h
-@@ -217,7 +217,7 @@ static inline int mp_cond_timedwait_until(mp_cond *cond, mp_mutex *mutex, int64_
- 
- static inline void mp_thread_set_name(const char *name)
- {
--#if HAVE_GLIBC_THREAD_NAME
-+#if HAVE_GLIBC_THREAD_NAME && !defined(__HAIKU__)
-     if (pthread_setname_np(pthread_self(), name) == ERANGE) {
-         char tname[16] = {0}; // glibc-checked kernel limit
-         strncpy(tname, name, sizeof(tname) - 1);
-diff --git a/sub/osd.c b/sub/osd.c
-index 2788897..e94f675 100644
---- a/sub/osd.c
-+++ b/sub/osd.c
-@@ -156,7 +156,7 @@ bool osd_res_equals(struct mp_osd_res a, struct mp_osd_res b)
- 
- struct osd_state *osd_create(struct mpv_global *global)
- {
--    static_assert(MAX_OSD_PARTS >= OSDTYPE_COUNT, "");
-+    _Static_assert(MAX_OSD_PARTS >= OSDTYPE_COUNT, "");
- 
-     struct osd_state *osd = talloc_zero(NULL, struct osd_state);
-     *osd = (struct osd_state) {
--- 
-2.52.0
-
-
-From 3e987e3d10819853abf064663e17680b4a069f27 Mon Sep 17 00:00:00 2001
-From: Schrijvers Luc <begasus@gmail.com>
-Date: Fri, 16 Aug 2024 11:42:47 +0200
-Subject: Fix building support for dvdnav
-
-
-diff --git a/stream/stream_dvdnav.c b/stream/stream_dvdnav.c
-index 38af9fd..004a4d2 100644
---- a/stream/stream_dvdnav.c
-+++ b/stream/stream_dvdnav.c
-@@ -516,7 +516,7 @@ static int control(stream_t *stream, int cmd, void *arg)
-         struct stream_dvd_info_req *req = arg;
-         memset(req, 0, sizeof(*req));
-         req->num_subs = mp_dvdnav_number_of_subs(stream);
--        static_assert(sizeof(uint32_t) == sizeof(unsigned int), "");
-+        _Static_assert(sizeof(uint32_t) == sizeof(unsigned int), "");
-         memcpy(req->palette, priv->spu_clut, sizeof(req->palette));
-         return STREAM_OK;
-     }
--- 
-2.52.0
-
-
-From dec1951f174aba1789724eec0f9f29622058a321 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?M=C3=A1ximo=20Casta=C3=B1eda?= <antiswen@yahoo.es>
-Date: Wed, 18 Mar 2026 18:13:00 +0100
-Subject: Fix build
-
-See ee07dcf4c704e64d3d9d95191129bccd98c2c37d
-and 91c1b65de09fb8b449fb6ffef32c120ba6325e7e
-
-diff --git a/video/out/vo_haiku.cpp b/video/out/vo_haiku.cpp
-index cc3c4a9..fea0d23 100644
---- a/video/out/vo_haiku.cpp
-+++ b/video/out/vo_haiku.cpp
-@@ -179,7 +179,7 @@ VideoView::MouseMoved(BPoint point, uint32 transit,const BMessage *message)
- 	switch (transit)
- 	{
- 		case B_INSIDE_VIEW:
--			mp_input_set_mouse_pos(v_out->input_ctx, point.x, point.y);
-+			mp_input_set_mouse_pos(v_out->input_ctx, point.x, point.y, false);
- 			break;
- 		case B_ENTERED_VIEW:
- 			mp_input_put_key(v_out->input_ctx, MP_KEY_MOUSE_ENTER);
-@@ -406,10 +406,13 @@ static void set_fullscreen(struct vo *vo)
- 	vc->window->SetFullscreen(fs);
- }
- 
--static void draw_frame(struct vo *vo, struct vo_frame *frame)
-+static bool draw_frame(struct vo *vo, struct vo_frame *frame)
- {
-+	// TODO: we might be allowed to do nothing and return false when the window
-+	// is hidden or minimized.
- 	struct priv *vc = (priv*)vo->priv;
- 	vc->window->View()->SetBits(frame);
-+	return true;
- }
- 
- static void flip_page(struct vo *vo)
--- 
-2.52.0
-
-
-From b498e92fec46f412a73dada7fc834a8d077159e9 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?M=C3=A1ximo=20Casta=C3=B1eda?= <antiswen@yahoo.es>
-Date: Wed, 18 Mar 2026 18:28:37 +0100
-Subject: Fix some videos being "scrambled"
-
-For performance reasons, mpv may use padding in its image data.
-
-diff --git a/video/out/vo_haiku.cpp b/video/out/vo_haiku.cpp
-index fea0d23..37f6f68 100644
---- a/video/out/vo_haiku.cpp
-+++ b/video/out/vo_haiku.cpp
-@@ -243,7 +243,14 @@ VideoView::SetBits(struct vo_frame *frame)
- 		buffer_bitmap = new BBitmap(BRect(0, 0, frame->current->w - 1, frame->current->h - 1), B_RGB32);
- 	}
- 
--	memcpy(buffer_bitmap->Bits(), frame->current->planes[0], buffer_bitmap->BitsLength());
-+	int frame_stride = frame->current->stride[0];
-+	int bitmap_stride = buffer_bitmap->BytesPerRow();
-+	if (frame_stride == bitmap_stride) {
-+		memcpy(buffer_bitmap->Bits(), frame->current->planes[0], buffer_bitmap->BitsLength());
-+	} else {
-+		buffer_bitmap->ImportBits(frame->current->planes[0], frame_stride * frame->current->h,
-+			frame_stride, 0, B_RGB32);
-+	}
- }
- 
- VideoWindow::VideoWindow(int width, int height, const char* title, struct vo* vout)
--- 
-2.52.0
-
-
-From 0a5ff33c1fa84dbed9e2ce5090d6ba6740d99a61 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?M=C3=A1ximo=20Casta=C3=B1eda?= <antiswen@yahoo.es>
-Date: Wed, 18 Mar 2026 19:50:13 +0100
-Subject: Fix some videos not being displayed without resizing the window
-
-We are calculating the source and destination rectangles when the window
-is resized. If we got a 640x480 video, there was no resize event and
-thus we were displaying a 0x0 video in a 0x0 area.
-
-diff --git a/video/out/vo_haiku.cpp b/video/out/vo_haiku.cpp
-index 37f6f68..78a198a 100644
---- a/video/out/vo_haiku.cpp
-+++ b/video/out/vo_haiku.cpp
-@@ -459,7 +459,9 @@ static int preinit(struct vo *vo)
- 	if (be_app == NULL)
- 		be_app = new BApplication("application/x-vnd.mpv.io-mpv");
- 
--	vc->window = new VideoWindow(640, 480, "MPV Video Output", vo);
-+	// Use a stupid size so that we do get a FrameResized on first (and posibly
-+	// only) reconfig. We are doing stuff there that we shouldn't.
-+	vc->window = new VideoWindow(0, 0, "MPV Video Output", vo);
- 	vc->window->Show();
- 
-     return 0;
--- 
-2.52.0
+2.43.0
 
