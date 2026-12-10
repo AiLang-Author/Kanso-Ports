@@ -1,17 +1,26 @@
-SUMMARY="Unofficial Haiku port of Mozilla Firefox ESR"
+SUMMARY="Kanso port of Mozilla Firefox ESR"
 DESCRIPTION="Iceweasel is an open source web browser. \
 It achieves balance between ease of use and customization, catering to the \
 needs of both casual and power users."
 HOMEPAGE="https://github.com/kenz-gelsoft/gecko-dev"
 COPYRIGHT="1995-2026 Mozilla Developers and Contributors"
 LICENSE="MPL v2.0"
-REVISION="1"
+REVISION="2"
 SOURCE_URI="https://ftp.mozilla.org/pub/firefox/releases/${portVersion}esr/source/firefox-${portVersion}esr.source.tar.xz"
 CHECKSUM_SHA256="c6888848f90e7ebeacad38725b9bbbfe7c9bea7078098d47a2cf2c1ff3e18b83"
 SOURCE_DIR="firefox-$portVersion"
+# OS_TARGET is Linux. The widget is the Haiku one (cairo-haiku). The
+# HaikuPorts patchset was the initial pull and is not applied.
+# 0005 logs DRM and media failures. 0006 logs videoplayback. WebGL
+# dlopens libGLESv2. Do not drop those patches or switch this back to libGL.
 PATCHES="
-	iceweasel_esr-$portVersion.patchset
-	iceweasel_launcher-$portVersion.patchset
+	0001-haiku-widget.patch
+	0002-linux-toolkit.patch
+	0003-wheel-fraction.patch
+	0004-wheel-ticks.patch
+	0005-drm-app-debug.patch
+	0006-videoplayback-log.patch
+	0007-haiku-exthandler.patch
 	"
 
 # UI backend: "NATIVE" (cairo-haiku) or "GTK" (cairo-gtk3-wayland-only)
@@ -19,11 +28,10 @@ UI_BACKEND="NATIVE"
 
 ADDITIONAL_FILES="
 	iceweasel.rdef.in
-	iceweasel_launcher.rdef.in
 	gfxtest.rdef.in
 	branding.zip
 	mozconfig_gtk
-	mozconfig_native
+	mozconfig_kanso
 	policies.json
 	"
 
@@ -49,7 +57,9 @@ REQUIRES="
 	lib:libffi
 	lib:libfontconfig
 	lib:libfreetype
-	lib:libgl
+	lib:libEGL
+	lib:libglesv2
+	lib:libglib_2.0
 	lib:libharfbuzz
 	lib:libintl
 	lib:libjpeg
@@ -82,7 +92,9 @@ BUILD_REQUIRES="
 	devel:libffi
 	devel:libfontconfig
 	devel:libfreetype
-	devel:libgl
+	devel:libEGL
+	devel:libglesv2
+	devel:libglib_2.0
 	devel:libjpeg
 	devel:libmediahelpers
 	devel:libnspr4
@@ -148,7 +160,7 @@ BUILD()
 	if [ "$UI_BACKEND" = "GTK" ]; then
 		cp -f $portDir/additional-files/mozconfig_gtk mozconfig
 	else
-		cp -f $portDir/additional-files/mozconfig_native mozconfig
+		cp -f $portDir/additional-files/mozconfig_kanso mozconfig
 	fi
 
 	export MOZBUILD_STATE_PATH="$sourceDir/.mozconfig"
@@ -175,9 +187,6 @@ BUILD()
 	./mach python build/gn_processor.py dom/media/webrtc/third_party_build/gn-configs/webrtc.json
 
 	./mach build -j4
-
-	cd tools/haiku-launcher
-	g++ -O2 -o "Iceweasel Browser" launcher.cpp -lbe
 }
 
 INSTALL()
@@ -196,7 +205,8 @@ INSTALL()
 
 	mv /usr/local/lib/Iceweasel $appsDir/Iceweasel
 
-	cp "tools/haiku-launcher/Iceweasel Browser" $appsDir/Iceweasel
+	# The Deskbar launcher is the Kanso OS application, not a second
+	# binary inside the engine tree.
 	ln -s "$appsDir/Iceweasel/Iceweasel" $binDir/iceweasel
 
 	# disable telemetry
@@ -239,15 +249,7 @@ INSTALL()
 		-e "s|@LONG_INFO@|$LONG_INFO|" \
 		$portDir/additional-files/iceweasel.rdef.in > iceweasel.rdef
 
-	sed \
-		-e "s|@MAJOR@|$MAJOR|" \
-		-e "s|@MIDDLE@|$MIDDLE|" \
-		-e "s|@MINOR@|$MINOR|" \
-		-e "s|@LONG_INFO@|$LONG_INFO|" \
-		$portDir/additional-files/iceweasel_launcher.rdef.in > iceweasel_launcher.rdef
-
 	addResourcesToBinaries iceweasel.rdef "$appsDir/Iceweasel/Iceweasel"
-	addResourcesToBinaries iceweasel_launcher.rdef "$appsDir/Iceweasel/Iceweasel Browser"
 
 	if [ "$UI_BACKEND" = "GTK" ] && [ -f "$appsDir/Iceweasel/gfxtest" ]; then
 		sed \

@@ -1,0 +1,957 @@
+diff --git a/intl/locale/linux/OSPreferences_linux.cpp b/intl/locale/linux/OSPreferences_linux.cpp
+new file mode 100644
+--- /dev/null
++++ b/intl/locale/linux/OSPreferences_linux.cpp
+@@ -0,0 +1,49 @@
++/* This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
++
++#include <locale.h>
++
++#include "mozilla/intl/Locale.h"
++#include "OSPreferences.h"
++
++using namespace mozilla;
++using namespace mozilla::intl;
++
++// Linux locales via setlocale. The GTK backend reads the same POSIX
++// calls and then asks gsettings for the hour cycle. This build has no GTK.
++
++OSPreferences::OSPreferences() = default;
++
++bool OSPreferences::ReadSystemLocales(nsTArray<nsCString>& aLocaleList) {
++  MOZ_ASSERT(aLocaleList.IsEmpty());
++  nsAutoCString defaultLang(Locale::GetDefaultLocale());
++  if (CanonicalizeLanguageTag(defaultLang)) {
++    aLocaleList.AppendElement(defaultLang);
++    return true;
++  }
++  return false;
++}
++
++bool OSPreferences::ReadRegionalPrefsLocales(nsTArray<nsCString>& aLocaleList) {
++  MOZ_ASSERT(aLocaleList.IsEmpty());
++  nsAutoCString localeStr(setlocale(LC_TIME, nullptr));
++  if (CanonicalizeLanguageTag(localeStr)) {
++    aLocaleList.AppendElement(localeStr);
++    return true;
++  }
++  return false;
++}
++
++bool OSPreferences::ReadDateTimePattern(DateTimeFormatStyle aDateStyle,
++                                        DateTimeFormatStyle aTimeStyle,
++                                        const nsACString& aLocale,
++                                        nsACString& aRetVal) {
++  nsAutoCString skeleton;
++  if (!GetDateTimeSkeletonForStyle(aDateStyle, aTimeStyle, aLocale, skeleton)) {
++    return false;
++  }
++  return GetPatternForSkeleton(skeleton, aLocale, aRetVal);
++}
++
++void OSPreferences::RemoveObservers() {}
+diff --git a/intl/locale/linux/moz.build b/intl/locale/linux/moz.build
+new file mode 100644
+--- /dev/null
++++ b/intl/locale/linux/moz.build
+@@ -0,0 +1,9 @@
++# This Source Code Form is subject to the terms of the Mozilla Public
++# License, v. 2.0. If a copy of the MPL was not distributed with this
++# file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++SOURCES += ["OSPreferences_linux.cpp"]
++FINAL_LIBRARY = "xul"
++LOCAL_INCLUDES += [
++    "..",
++]
+diff --git a/intl/locale/moz.build b/intl/locale/moz.build
+--- a/intl/locale/moz.build
++++ b/intl/locale/moz.build
+@@ -16,6 +16,8 @@
+     DIRS += ["mac"]
+ elif toolkit == "gtk":
+     DIRS += ["gtk"]
++elif toolkit == "haiku":
++    DIRS += ["linux"]
+ elif toolkit == "android":
+     DIRS += ["android"]
+ 
+diff --git a/toolkit/moz.configure b/toolkit/moz.configure
+--- a/toolkit/moz.configure
++++ b/toolkit/moz.configure
+@@ -658,7 +658,8 @@
+             "cairo-gtk3-x11-wayland",
+             "cairo-gtk3-wayland-only",
+             "cairo-gtk3-x11-only",
+-        )
++            "cairo-haiku",
++        )
+ 
+ 
+ @depends(toolkit_choices)
+@@ -849,7 +850,7 @@
+ # ==============================================================
+ @depends(toolkit)
+ def pdf_printing(toolkit):
+-    if toolkit in ("windows", "gtk", "android"):
++    if toolkit in ("windows", "gtk", "android", "haiku"):
+         return True
+ 
+ 
+@@ -863,7 +864,7 @@
+ 
+ @depends("USE_FC_FREETYPE", toolkit)
+ def fc_freetype(value, toolkit):
+-    if value or (toolkit == "gtk" and value.origin == "default"):
++    if value or (toolkit in ("gtk", "haiku") and value.origin == "default"):
+         return True
+ 
+ 
+@@ -3544,6 +3545,17 @@
+ 
+ # Gtk+
+ # ==============================================================
++
++# Linux gamepad and webserial include glib.h. Those stay the Linux
++# backends when the widget toolkit is haiku. GTK is not linked.
++@depends(toolkit)
++def toolkit_haiku(toolkit):
++    return toolkit == "haiku"
++
++
++with only_when(toolkit_haiku):
++    pkg_check_modules("GLIB", "glib-2.0 >= 2.42 gobject-2.0")
++
+ with only_when(toolkit_gtk):
+     pkg_check_modules(
+         "MOZ_GTK3",
+diff --git a/ipc/chromium/src/base/message_loop.cc b/ipc/chromium/src/base/message_loop.cc
+--- a/ipc/chromium/src/base/message_loop.cc
++++ b/ipc/chromium/src/base/message_loop.cc
+@@ -280,6 +280,10 @@
+   if (type_ == TYPE_UI) {
+ #  if defined(XP_DARWIN)
+     pump_ = base::MessagePumpMac::Create();
++#  elif defined(MOZ_WIDGET_HAIKU)
++    // Haiku UI events live on a port drained by nsAppShell. This thread
++    // runs the plain Linux pump. MessagePumpForUI is the GTK glib loop.
++    pump_ = new base::MessagePumpDefault();
+ #  elif defined(XP_LINUX) || defined(__DragonFly__) || defined(XP_FREEBSD) || \
+       defined(XP_NETBSD) || defined(XP_OPENBSD)
+     pump_ = new base::MessagePumpForUI();
+diff --git a/ipc/glue/GeckoChildProcessHost.cpp b/ipc/glue/GeckoChildProcessHost.cpp
+--- a/ipc/glue/GeckoChildProcessHost.cpp
++++ b/ipc/glue/GeckoChildProcessHost.cpp
+@@ -336,7 +336,7 @@
+ // orthogonal IPC machinery there. Conversely, there are tier-3 non-Linux
+ // platforms (BSD and Solaris) where we want the "linux" IPC machinery. So
+ // we use MOZ_WIDGET_* to choose the platform backend.
+-#  elif defined(MOZ_WIDGET_GTK)
++#  elif defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+ class LinuxProcessLauncher : public PosixProcessLauncher {
+  public:
+   LinuxProcessLauncher(GeckoChildProcessHost* aHost,
+@@ -1327,7 +1327,7 @@
+   }
+ }
+ 
+-#if defined(MOZ_WIDGET_GTK)
++#if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+ Result<Ok, LaunchError> LinuxProcessLauncher::DoSetup() {
+   Result<Ok, LaunchError> aError = PosixProcessLauncher::DoSetup();
+   if (aError.isErr()) {
+diff --git a/toolkit/components/processtools/moz.build b/toolkit/components/processtools/moz.build
+--- a/toolkit/components/processtools/moz.build
++++ b/toolkit/components/processtools/moz.build
+@@ -36,7 +36,7 @@
+ 
+ # Platform-specific implementations of `ProcInfo`.
+ toolkit = CONFIG["MOZ_WIDGET_TOOLKIT"]
+-if toolkit == "gtk" or toolkit == "android":
++if toolkit == "gtk" or toolkit == "android" or toolkit == "haiku":
+     if CONFIG["OS_TARGET"] in ("FreeBSD", "OpenBSD"):
+         UNIFIED_SOURCES += ["ProcInfo_bsd.cpp"]
+     elif CONFIG["OS_TARGET"] == "SunOS":
+diff --git a/modules/libpref/init/StaticPrefList.yaml b/modules/libpref/init/StaticPrefList.yaml
+--- a/modules/libpref/init/StaticPrefList.yaml
++++ b/modules/libpref/init/StaticPrefList.yaml
+@@ -8065,7 +8065,7 @@
+   value: false
+   mirror: always
+ 
+-#if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_ANDROID)
++#if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_ANDROID) || defined(MOZ_WIDGET_HAIKU)
+   # -1 = disabled (no preblend, original behavior)
+   #  0 = sRGB transfer
+   # >0 = value/100.0 exponent
+@@ -8090,7 +8090,7 @@
+     mirror: always
+ #endif
+ 
+-#ifdef MOZ_WIDGET_GTK
++#if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+ -   name: gfx.font_rendering.fontconfig.max_generic_substitutions
+     type: RelaxedAtomicUint32
+     value: 3
+@@ -20309,7 +20309,7 @@
+ # Does the access key by itself focus the menu bar?
+ - name: ui.key.menuAccessKeyFocuses
+   type: bool
+-#if defined(XP_WIN) || defined(MOZ_WIDGET_GTK)
++#if defined(XP_WIN) || defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+   # On Windows and Linux, we now default to showing the menu bar only when alt
+   # is pressed.
+   value: true
+diff --git a/dom/ipc/PContent.ipdl b/dom/ipc/PContent.ipdl
+--- a/dom/ipc/PContent.ipdl
++++ b/dom/ipc/PContent.ipdl
+@@ -238,7 +238,7 @@
+ };
+ #endif
+ 
+-#ifdef MOZ_WIDGET_GTK
++#if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+ struct SystemFontOptions {
+     int32_t antialias; // cairo_antialias_t
+     int32_t subpixelOrder; // cairo_subpixel_order_t
+@@ -249,7 +249,7 @@
+ 
+ struct SystemFontList {
+     SystemFontListEntry[] entries;
+-#ifdef MOZ_WIDGET_GTK
++#if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+     SystemFontOptions options;
+ #endif
+ };
+diff --git a/toolkit/xre/nsXREDirProvider.cpp b/toolkit/xre/nsXREDirProvider.cpp
+--- a/toolkit/xre/nsXREDirProvider.cpp
++++ b/toolkit/xre/nsXREDirProvider.cpp
+@@ -102,7 +102,7 @@
+ constinit nsCOMPtr<nsIFile> gDataDirProfileLocal{};
+ constinit nsCOMPtr<nsIFile> gDataDirProfile{};
+ 
+-#if defined(MOZ_WIDGET_GTK)
++#if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+ nsXREDirProvider::legacyOrXDGHomeTelemetry gXdgTelemetry =
+     nsXREDirProvider::legacyOrXDGHomeTelemetry::empty;
+ #endif  // defined(MOZ_WIDGET_GTK)
+@@ -252,7 +252,7 @@
+       rv = tmp;
+     }
+ 
+-#if defined(MOZ_WIDGET_GTK)
++#if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+     switch (gXdgTelemetry) {
+       case legacyOrXDGHomeTelemetry::legacyExists:
+         mozilla::glean::profiles::creation_place.Get("legacy_existing"_ns)
+@@ -1322,7 +1322,7 @@
+   return NS_OK;
+ }
+ 
+-#if defined(MOZ_WIDGET_GTK)
++#if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+ /*
+  * Return whether MOZ_LEGACY_HOME == 1, via environment or at build time
+  */
+@@ -1633,6 +1633,6 @@
+   // profile is already under ~/.cache or XDG_CACHE_HOME).
+   if (!aLocal
+-#  if defined(MOZ_WIDGET_GTK)
++#  if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+       && (IsForceLegacyHome() || LegacyHomeExists(nullptr))
+ #  endif
+   ) {
+diff --git a/toolkit/xre/nsXREDirProvider.h b/toolkit/xre/nsXREDirProvider.h
+--- a/toolkit/xre/nsXREDirProvider.h
++++ b/toolkit/xre/nsXREDirProvider.h
+@@ -68,7 +68,7 @@
+ 
+   static nsresult GetUserDataDirectory(nsIFile** aFile, bool aLocal);
+ 
+-#if defined(MOZ_WIDGET_GTK)
++#if defined(MOZ_WIDGET_GTK) || defined(MOZ_WIDGET_HAIKU)
+   static nsresult GetLegacyOrXDGEnvValue(const char* aHomeDir,
+                                          const char* aEnvName,
+                                          nsCString aSubdir, nsIFile** aFile,
+diff --git a/toolkit/library/moz.build b/toolkit/library/moz.build
+--- a/toolkit/library/moz.build
++++ b/toolkit/library/moz.build
+@@ -192,6 +192,10 @@
+         "freetype",
+     ]
+ 
++if CONFIG["MOZ_WIDGET_TOOLKIT"] == "haiku":
++    # Linux gamepad and webserial call glib. GTK is not linked.
++    OS_LIBS += CONFIG["GLIB_LIBS"]
++
+ if CONFIG["MOZ_WEBRTC"]:
+     if CONFIG["OS_TARGET"] == "WINNT":
+         OS_LIBS += [
+diff --git a/dom/webgpu/moz.build b/dom/webgpu/moz.build
+--- a/dom/webgpu/moz.build
++++ b/dom/webgpu/moz.build
+@@ -84,7 +84,7 @@
+         "SharedTextureD3D11.cpp",
+     ]
+ 
+-if CONFIG["OS_TARGET"] == "Linux":
++if CONFIG["MOZ_WIDGET_TOOLKIT"] == "gtk":
+     EXPORTS.mozilla.webgpu += [
+         "SharedTextureDMABuf.h",
+     ]
+diff --git a/dom/webgpu/SharedTexture.cpp b/dom/webgpu/SharedTexture.cpp
+--- a/dom/webgpu/SharedTexture.cpp
++++ b/dom/webgpu/SharedTexture.cpp
+@@ -12,7 +12,7 @@
+ #  include "mozilla/webgpu/SharedTextureD3D11.h"
+ #endif
+ 
+-#if defined(XP_LINUX) && !defined(MOZ_WIDGET_ANDROID)
++#if defined(MOZ_WIDGET_GTK)
+ #  include "mozilla/webgpu/SharedTextureDMABuf.h"
+ #endif
+ 
+@@ -34,7 +34,7 @@
+ #ifdef XP_WIN
+   texture = SharedTextureD3D11::Create(aParent, aDeviceId, aWidth, aHeight,
+                                        aFormat, aUsage);
+-#elif defined(XP_LINUX) && !defined(MOZ_WIDGET_ANDROID)
++#elif defined(MOZ_WIDGET_GTK)
+   texture = SharedTextureDMABuf::Create(aParent, aDeviceId, aWidth, aHeight,
+                                         aFormat, aUsage);
+ #elif defined(XP_MACOSX)
+diff --git a/dom/webgpu/ipc/WebGPUParent.cpp b/dom/webgpu/ipc/WebGPUParent.cpp
+--- a/dom/webgpu/ipc/WebGPUParent.cpp
++++ b/dom/webgpu/ipc/WebGPUParent.cpp
+@@ -25,7 +25,7 @@
+ #  include "mozilla/webgpu/SharedTextureD3D11.h"
+ #endif
+ 
+-#if defined(XP_LINUX) && !defined(MOZ_WIDGET_ANDROID)
++#if defined(MOZ_WIDGET_GTK)
+ #  include "mozilla/webgpu/SharedTextureDMABuf.h"
+ #endif
+ 
+@@ -107,6 +107,7 @@
+ #if defined(XP_LINUX) && !defined(MOZ_WIDGET_ANDROID)
+ extern int32_t wgpu_server_get_dma_buf_fd(WGPUWebGPUParentPtr aParent,
+                                           WGPUTextureId aId) {
++#if defined(MOZ_WIDGET_GTK)
+   auto* parent = static_cast<WebGPUParent*>(aParent);
+ 
+   auto texture = parent->GetSharedTexture(aId);
+@@ -123,6 +124,12 @@
+   auto fd = textureDMABuf->CloneDmaBufFd();
+   // fd should be closed by the caller.
+   return fd.release();
++#else
++  // The DMA-BUF texture lives in widget/gtk. This build has no such texture.
++  (void)aParent;
++  (void)aId;
++  return -1;
++#endif
+ }
+ 
+ extern "C" bool wgpu_server_get_linux_dmabuf_modifiers(
+@@ -150,6 +157,7 @@
+ #if defined(XP_LINUX) && !defined(MOZ_WIDGET_ANDROID)
+ extern ffi::WGPUDMABufInfo wgpu_server_get_dma_buf_info(
+     WGPUWebGPUParentPtr aParent, WGPUTextureId aId) {
++#if defined(MOZ_WIDGET_GTK)
+   ffi::WGPUDMABufInfo info = {};
+ 
+   auto* parent = static_cast<WebGPUParent*>(aParent);
+@@ -165,6 +173,12 @@
+     return info;
+   }
+   return textureDMABuf->GetDMABufInfo();
++#else
++  (void)aParent;
++  (void)aId;
++  ffi::WGPUDMABufInfo info = {};
++  return info;
++#endif
+ }
+ #endif
+ 
+diff --git a/widget/haiku/moz.build b/widget/haiku/moz.build
+--- a/widget/haiku/moz.build
++++ b/widget/haiku/moz.build
+@@ -56,5 +56,9 @@ XPCOM_MANIFESTS += [
+ OS_LIBS += [
+     "-lbe",
++    # Ports, semaphores, and threads are in librenku. libbe does not
++    # re-export them, and the dynamic loader does not search NEEDED
++    # libraries for libxul's own references.
++    "-lrenku",
+     "-ltranslation",
+     "-ltracker",
+ ]
+diff --git a/comm/mail/moz.configure b/comm/mail/moz.configure
+--- a/comm/mail/moz.configure
++++ b/comm/mail/moz.configure
+@@ -5,7 +5,8 @@
+ set_config("MOZ_THUNDERBIRD", True)
+ set_define("MOZ_THUNDERBIRD", True)
+ 
+-imply_option("MOZ_APP_NAME", "thunderbird")
++# --with-app-name is this option. Implying thunderbird rejects a rename.
++# The basename still defaults the binary when the flag is absent.
+ 
+ set_config("MOZ_APPUPDATE_HOST", "aus.thunderbird.net")
+ 
+diff --git a/comm/rust/sys_tray/Cargo.toml b/comm/rust/sys_tray/Cargo.toml
+--- a/comm/rust/sys_tray/Cargo.toml
++++ b/comm/rust/sys_tray/Cargo.toml
+@@ -16,9 +16,5 @@
+ xpcom = { path = "../../../xpcom/rust/xpcom" }
+ fluent-ffi = { path = "../../../intl/l10n/rust/fluent-ffi" }
+ 
+-[target.'cfg(target_os = "linux")'.dependencies]
+-ksni = "0.2.2"
+-png = { version = "0.18.1" }
+-
+ [lints]
+ workspace = true
+diff --git a/comm/rust/sys_tray/src/lib.rs b/comm/rust/sys_tray/src/lib.rs
+--- a/comm/rust/sys_tray/src/lib.rs
++++ b/comm/rust/sys_tray/src/lib.rs
+@@ -3,10 +3,4 @@
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+ 
+ #[cfg(target_os = "linux")]
+-pub mod actions;
+-#[cfg(target_os = "linux")]
+ pub mod linux;
+-#[cfg(target_os = "linux")]
+-pub use actions::*;
+-#[cfg(target_os = "linux")]
+-pub mod locales;
+diff --git a/comm/rust/sys_tray/src/linux/mod.rs b/comm/rust/sys_tray/src/linux/mod.rs
+--- a/comm/rust/sys_tray/src/linux/mod.rs
++++ b/comm/rust/sys_tray/src/linux/mod.rs
+@@ -2,189 +2,18 @@
+  * License, v. 2.0. If a copy of the MPL was not distributed with this
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+ 
+-use fluent_ffi::{FluentBundleRc, adapt_bundle_for_gecko};
+-use nserror::{NS_OK, nsresult};
+-use nsstring::nsCString;
+-use std::ffi::CStr;
+-use std::os::raw::c_void;
+-use std::rc::Rc;
+-use std::thread;
+-use system_tray::{SystemTray, TrayItem, XdgIcon};
+-use xpcom::interfaces::{imgIContainer, nsIPrefBranch};
+-use xpcom::{RefPtr, get_service, nsIID, xpcom_method};
+-
+-use crate::{Action, locales};
+-
+-unsafe extern "C" {
+-    pub fn nsGNOMEShellService_GetGSettingsBoolean(
+-        schema: &nsCString,
+-        key: &nsCString,
+-        default: bool,
+-    ) -> bool;
+-}
+-
+-pub mod system_tray;
++//! The Linux tray talks to a session bus through libdbus. This build has
++//! no dbus. The Deskbar launcher lives outside the process.
++//! MailNotificationManager treats a failed constructor as no OS integration.
+ 
+-/// Retrieves the boolean value associated with the given
+-/// pref.
+-fn get_bool_pref(name: &CStr) -> Option<bool> {
+-    let mut value = false;
+-    let prefs_service = get_service::<nsIPrefBranch>(c"@mozilla.org/preferences-service;1")?;
+-    unsafe {
+-        prefs_service
+-            .GetBoolPref(name.as_ptr(), &mut value)
+-            .to_result()
+-            .ok()?;
+-    }
+-    Some(value)
+-}
++use nserror::{NS_ERROR_NOT_IMPLEMENTED, nsresult};
++use std::os::raw::c_void;
++use xpcom::nsIID;
+ 
+-/// Construct a new xpcom object for tray handling on Linux
+-///
+-/// Note eventually this will move back into the main crate
+-/// when we can handle all tray types.
+-///
+-/// # Safety
+-///
+-/// Reliant on the xpcom system, exports as a C function
+ #[unsafe(no_mangle)]
+ pub unsafe extern "C" fn nsLinuxSysTrayHandlerConstructor(
+-    iid: &nsIID,
+-    result: *mut *mut c_void,
++    _iid: &nsIID,
++    _result: *mut *mut c_void,
+ ) -> nsresult {
+-    let instance = LinuxSysTrayHandler::new();
+-    unsafe { instance.QueryInterface(iid, result) }
+-}
+-
+-/// System tray implementation for Linux
+-#[xpcom::xpcom(implement(nsIMessengerOSIntegration), atomic)]
+-pub struct LinuxSysTrayHandler {
+-    handle: ksni::Handle<SystemTray>,
+-}
+-
+-impl LinuxSysTrayHandler {
+-    /// Construct a new system tray
+-    pub fn new() -> RefPtr<LinuxSysTrayHandler> {
+-        let locs = locales::app_locales().expect("Failed to retrieve application locales");
+-        let resource = locales::fl_resource().expect("Failed to parse fluent templates");
+-        let mut bundle = FluentBundleRc::new(locs);
+-        adapt_bundle_for_gecko(&mut bundle, None);
+-
+-        bundle
+-            .add_resource(Rc::new(resource))
+-            .expect("Failed to add resources to bundle");
+-
+-        let app_name = bundle
+-            .get_message("system-tray-app-name")
+-            .expect("Message doesn't exist.")
+-            .value()
+-            .expect("Message has no value.");
+-        let mut errors = vec![];
+-        let app_name = bundle.format_pattern(app_name, None, &mut errors);
+-        if !errors.is_empty() {
+-            log::error!(target: "system_tray", "translation issues: {errors:?}");
+-        }
+-
+-        // Grab the quit message
+-        let msg = bundle
+-            .get_message("system-tray-menuitem-quit")
+-            .expect("Message doesn't exist.")
+-            .value()
+-            .expect("Message has no value.");
+-        let mut errors = vec![];
+-        let quit_msg = bundle.format_pattern(msg, None, &mut errors);
+-        if !errors.is_empty() {
+-            log::error!(target: "system_tray", "translation issues: {errors:?}");
+-        }
+-
+-        // We need a PNG image until KDE and Gnome issues with
+-        // org.freedesktop.StatusNotifierItem.OverlayIconPixmap have been resolved.
+-        // Uncomment this when it has.
+-        // let icon = if XdgIcon::requires_symbolic() {
+-        //     system_tray::locate_icon_on_system("TB-symbolic.svg").map(XdgIcon::Path)
+-        // } else {
+-        //     system_tray::locate_icon_on_system("default256.png").map(XdgIcon::Path)
+-        // }
+-        //     .ok()
+-        //     .unwrap_or_else(|| XdgIcon::for_desktop("thunderbird"));
+-        let icon = system_tray::locate_icon_on_system("default256.png")
+-            .map(XdgIcon::Path)
+-            .ok()
+-            .unwrap_or_else(|| XdgIcon::for_desktop("thunderbird"));
+-
+-        // Build our menu structure
+-        let menus = [TrayItem::ActionItem {
+-            label: quit_msg.into(),
+-            icon: None,
+-            action: Action::Quit,
+-            enabled: true,
+-            visible: true,
+-        }];
+-
+-        let tray = SystemTray::new("Thunderbird", icon, app_name).with_items(menus);
+-        let service = ksni::TrayService::new(tray);
+-        let handle = service.handle();
+-        if get_bool_pref(c"mail.biff.show_tray_icon_always").unwrap_or(true) {
+-            thread::spawn(|| match service.run_without_dbus_name() {
+-                Ok(_) => (),
+-                Err(e) => log::error!(target: "system_tray", "Spawning system tray FAILED: {e}"),
+-            });
+-        }
+-        LinuxSysTrayHandler::allocate(InitLinuxSysTrayHandler { handle })
+-    }
+-
+-    // Update the unread method count (unimplemented as yet)
+-    xpcom_method!(update_unread_count => UpdateUnreadCount(unreadCount: u32, unreadToolTip: *const nsstring::nsAString, imgContainer: *const imgIContainer));
+-    unsafe fn update_unread_count(
+-        &self,
+-        count: u32,
+-        tooltip: &nsstring::nsAString,
+-        img_container: Option<&imgIContainer>,
+-    ) -> Result<(), nsresult> {
+-        self.handle.update(|tray| {
+-            tray.update_unread_count(count, tooltip.to_string(), img_container);
+-        });
+-        Ok(())
+-    }
+-
+-    // Handle any cleanups
+-    xpcom_method!(on_exit => OnExit());
+-    fn on_exit(&self) -> Result<(), nsresult> {
+-        self.handle.shutdown();
+-        Ok(())
+-    }
+-
+-    // Check whether Do Not Disturb is currently enabled.
+-    //
+-    // This is done by reading GSettings and checking if either
+-    // `org.freedesktop.Notifications.Inhibited` is true, or if
+-    // `org.gnome.desktop.notifications.show-banners` is false.
+-    xpcom_method!(get_is_in_do_not_disturb_mode => GetIsInDoNotDisturbMode() -> bool);
+-    fn get_is_in_do_not_disturb_mode(&self) -> Result<bool, nsresult> {
+-        let value;
+-        unsafe {
+-            value = nsGNOMEShellService_GetGSettingsBoolean(
+-                &nsCString::from("org.freedesktop.Notifications"),
+-                &nsCString::from("Inhibited"),
+-                false,
+-            );
+-        }
+-        if value {
+-            return Ok(true);
+-        }
+-
+-        let value;
+-        unsafe {
+-            value = nsGNOMEShellService_GetGSettingsBoolean(
+-                &nsCString::from("org.gnome.desktop.notifications"),
+-                &nsCString::from("show-banners"),
+-                true,
+-            );
+-        }
+-        if !value {
+-            return Ok(true);
+-        }
+-
+-        Ok(false)
+-    }
++    NS_ERROR_NOT_IMPLEMENTED
+ }
+diff --git a/comm/python/rocbuild/rocbuild/rust.py b/comm/python/rocbuild/rocbuild/rust.py
+--- a/comm/python/rocbuild/rocbuild/rust.py
++++ b/comm/python/rocbuild/rocbuild/rust.py
+@@ -661,9 +661,11 @@
+             data["path"] = mozpath.relpath(data["path"], comm_gkrust_dir)
+         # FIXME - Nasty special-case bustage fix: don't strip default-features
+         # for "adblock". See Bug 2018493.
+-        if "default_features" in data:
++        # audio_thread_priority's default feature links libdbus. This build
++        # has no dbus, so keep default-features = false from the shared crate.
++        if "default_features" in data and key != "audio_thread_priority":
+             del data["default_features"]
+-        elif "default-features" in data and key != "adblock":
++        elif "default-features" in data and key not in ("adblock", "audio_thread_priority"):
+             del data["default-features"]
+ 
+         # Add any feature we need to preserve.
+diff --git a/comm/rust/gkrust/Cargo.toml b/comm/rust/gkrust/Cargo.toml
+--- a/comm/rust/gkrust/Cargo.toml
++++ b/comm/rust/gkrust/Cargo.toml
+@@ -31,7 +31,7 @@
+ aa-stroke = { git = "https://github.com/FirefoxGraphics/aa-stroke", rev = "5776bdfc8ad664a1503db668fab397d818a5f98a" }
+ abridged_certs = { path = "../../../security/manager/ssl/abridged_certs" }
+ app_collator_glue = { path = "../../../intl/app_collator_glue" }
+-audio_thread_priority = { version = "0.38.0" }
++audio_thread_priority = { version = "0.38.0", default-features = false }
+ audioipc2-client = { git = "https://github.com/mozilla/audioipc", rev = "ef46a7bd05032d1577208ff048d444cc7412c7b8", optional = true }
+ audioipc2-server = { git = "https://github.com/mozilla/audioipc", rev = "ef46a7bd05032d1577208ff048d444cc7412c7b8", optional = true }
+ authrs_bridge = { path = "../../../dom/webauthn/authrs_bridge" }
+diff --git a/comm/rust/Cargo.lock b/comm/rust/Cargo.lock
+--- a/comm/rust/Cargo.lock
++++ b/comm/rust/Cargo.lock
+@@ -120,15 +120,6 @@
+ ]
+ 
+ [[package]]
+-name = "ansi_term"
+-version = "0.12.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d52a9bb7ec0cf484c551830a7ce27bd20d67eac647e1befb56b0be4ee39a55d2"
+-dependencies = [
+- "winapi",
+-]
+-
+-[[package]]
+ name = "anyhow"
+ version = "1.0.103"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -315,17 +306,6 @@
+ checksum = "857253367827bd9d0fd973f0ef15506a96e79e41b0ad7aa691203a4e3214f6c8"
+ 
+ [[package]]
+-name = "atty"
+-version = "0.2.14"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d9b39be18770d11421cdb1b9947a45dd3f37e93092cbf377614828a319d5fee8"
+-dependencies = [
+- "hermit-abi 0.1.19",
+- "libc",
+- "winapi",
+-]
+-
+-[[package]]
+ name = "audio-mixer"
+ version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -341,7 +321,6 @@
+ checksum = "e0b30b2f3d2da482d0faeaafd8f88a38fbc62abb58d3b402cfa195793f4c92ab"
+ dependencies = [
+  "cfg-if",
+- "dbus",
+  "libc",
+  "log",
+  "mach2 0.4.999",
+@@ -901,21 +880,6 @@
+ ]
+ 
+ [[package]]
+-name = "clap"
+-version = "2.34.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a0610544180c38b88101fecf2dd634b174a62eef6946f84dfc6a7127512b381c"
+-dependencies = [
+- "ansi_term",
+- "atty",
+- "bitflags 1.999.999",
+- "strsim 0.8.0",
+- "textwrap 0.11.0",
+- "unicode-width 0.1.14",
+- "vec_map",
+-]
+-
+-[[package]]
+ name = "clubcard"
+ version = "0.3.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -956,7 +920,7 @@
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "af491d569909a7e4dee0ad7db7f5341fef5c614d5b8ec8cf765732aba3cff681"
+ dependencies = [
+- "unicode-width 0.2.0",
++ "unicode-width",
+ ]
+ 
+ [[package]]
+@@ -1427,7 +1391,7 @@
+  "ident_case",
+  "proc-macro2",
+  "quote",
+- "strsim 0.11.1",
++ "strsim",
+  "syn",
+ ]
+ 
+@@ -1501,26 +1465,6 @@
+ ]
+ 
+ [[package]]
+-name = "dbus-codegen"
+-version = "0.9.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a49da9fdfbe872d4841d56605dc42efa5e6ca3291299b87f44e1cde91a28617c"
+-dependencies = [
+- "clap",
+- "dbus",
+- "xml-rs",
+-]
+-
+-[[package]]
+-name = "dbus-tree"
+-version = "0.9.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f456e698ae8e54575e19ddb1f9b7bce2298568524f215496b248eb9498b4f508"
+-dependencies = [
+- "dbus",
+-]
+-
+-[[package]]
+ name = "debug_tree"
+ version = "0.4.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -2035,15 +1979,6 @@
+ checksum = "e8c02a5121d4ea3eb16a80748c74f5549a5665e4c21333c6098f283870fbdea6"
+ 
+ [[package]]
+-name = "fdeflate"
+-version = "0.3.7"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c"
+-dependencies = [
+- "simd-adler32",
+-]
+-
+-[[package]]
+ name = "ffi-support"
+ version = "0.4.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -3189,15 +3124,6 @@
+ 
+ [[package]]
+ name = "hermit-abi"
+-version = "0.1.19"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "62b467343b94ba476dcb2500d242dadbb39557df889310ac77c5d99100aaac33"
+-dependencies = [
+- "libc",
+-]
+-
+-[[package]]
+-name = "hermit-abi"
+ version = "0.3.999"
+ 
+ [[package]]
+@@ -3748,18 +3674,6 @@
+ source = "git+https://github.com/jamienicol/gl-rs?rev=71c792dbfe0ec5caeb242fc90937e19098386342#71c792dbfe0ec5caeb242fc90937e19098386342"
+ 
+ [[package]]
+-name = "ksni"
+-version = "0.2.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4934310bdd016e55725482b8d35ac0c16fd058c1b955d8959aa2d953b918c85b"
+-dependencies = [
+- "dbus",
+- "dbus-codegen",
+- "dbus-tree",
+- "thiserror 1.999.999",
+-]
+-
+-[[package]]
+ name = "kvstore"
+ version = "0.1.0"
+ dependencies = [
+@@ -5067,7 +4981,7 @@
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4161fcb6d602d4d2081af7c3a45852d875a03dd337a6bfdd6e06407b61342a43"
+ dependencies = [
+- "hermit-abi 0.3.999",
++ "hermit-abi",
+  "libc",
+ ]
+ 
+@@ -5458,19 +5372,6 @@
+ ]
+ 
+ [[package]]
+-name = "png"
+-version = "0.18.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61"
+-dependencies = [
+- "bitflags 2.10.0",
+- "crc32fast",
+- "fdeflate",
+- "flate2",
+- "miniz_oxide",
+-]
+-
+-[[package]]
+ name = "pollster"
+ version = "0.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -6652,12 +6553,6 @@
+ 
+ [[package]]
+ name = "strsim"
+-version = "0.8.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8ea5119cdb4c55b55d432abb513a0429384878c15dde60cc77b1c99de1a95a6a"
+-
+-[[package]]
+-name = "strsim"
+ version = "0.11.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
+@@ -6874,13 +6769,11 @@
+ dependencies = [
+  "fluent 0.16.1",
+  "fluent-ffi",
+- "ksni",
+  "log",
+  "moz_task",
+  "mozbuild",
+  "nserror",
+  "nsstring",
+- "png",
+  "thin-vec",
+  "unic-langid",
+  "xpcom",
+@@ -6938,15 +6831,6 @@
+ 
+ [[package]]
+ name = "textwrap"
+-version = "0.11.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d326610f408c7a4eb6f51c37c330e496b08506c9457c9d34287ecc38809fb060"
+-dependencies = [
+- "unicode-width 0.1.14",
+-]
+-
+-[[package]]
+-name = "textwrap"
+ version = "0.16.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "23d434d3f8967a09480fb04132ebe0a3e088c173e6d0ee7897abbdf4eab0f8b9"
+@@ -7316,12 +7200,6 @@
+ 
+ [[package]]
+ name = "unicode-width"
+-version = "0.1.14"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7dd6e30e90baa6f72411720665d41d89b9a3d039dc45b8faea1ddd07f617f6af"
+-
+-[[package]]
+-name = "unicode-width"
+ version = "0.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1fc81956842c57dac11422a97c3b8195a1ff727f06e85c84ed2e8aa277c9a0fd"
+@@ -7359,7 +7237,7 @@
+  "once_cell",
+  "serde",
+  "tempfile",
+- "textwrap 0.16.1",
++ "textwrap",
+  "toml 1.1.5+spec-1.1.0",
+  "uniffi_internal_macros",
+  "uniffi_meta",
+@@ -7452,7 +7330,7 @@
+ checksum = "55dfd9c778d6b39cb5acd541d9ff63431974035d2bad83c897b766a6ee3152ac"
+ dependencies = [
+  "anyhow",
+- "textwrap 0.16.1",
++ "textwrap",
+  "uniffi_meta",
+  "weedle2",
+ ]
+@@ -7551,12 +7429,6 @@
+ version = "0.2.999"
+ 
+ [[package]]
+-name = "vec_map"
+-version = "0.8.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1bddf1187be692e79c5ffeab891132dfb0f236ed36a43c7ed39f1165ee20191"
+-
+-[[package]]
+ name = "version_check"
+ version = "0.9.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+diff --git a/widget/headless/HeadlessCompositorWidgetParent.h b/widget/headless/HeadlessCompositorWidgetParent.h
+--- a/widget/headless/HeadlessCompositorWidgetParent.h
++++ b/widget/headless/HeadlessCompositorWidgetParent.h
+@@ -28,9 +28,10 @@
+   void ObserveVsync(VsyncObserver* aObserver) override;
+   RefPtr<VsyncObserver> GetVsyncObserver() const override;
+ 
+-  // Common headless size synchronization.
++  // Common headless size synchronization. The generic compositor protocol,
++  // used by the haiku toolkit, has no NotifyClientSizeChanged message.
+   mozilla::ipc::IPCResult RecvNotifyClientSizeChanged(
+-      const LayoutDeviceIntSize& aClientSize) override;
++      const LayoutDeviceIntSize& aClientSize);
+ 
+ #ifdef XP_WIN
+   // Windows PCompositorWidget messages which have no native-window work to do

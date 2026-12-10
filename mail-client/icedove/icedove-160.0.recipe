@@ -1,4 +1,4 @@
-SUMMARY="A secure, customizable email & news client, forked from Thunderbird"
+SUMMARY="Kanso port of Thunderbird, installed as Mailhound"
 DESCRIPTION="A secure and customizable email, news, and personal information manager \
 forked from Thunderbird. Experience cross-platform, decentralized communication built \
 on open standards, putting you in control of your data and workflow. This extensible \
@@ -6,13 +6,18 @@ platform offers interoperable messaging, contacts, and appointment management."
 HOMEPAGE="https://directory.fsf.org/wiki/Icedove/"
 COPYRIGHT="1998–2026 MZLA Technologies Corporation,"
 LICENSE="MPL v2.0"
-REVISION="2"
+REVISION="3"
 SOURCE_URI="https://ftp.mozilla.org/pub/thunderbird/releases/$portVersion/source/thunderbird-$portVersion.source.tar.xz"
 CHECKSUM_SHA256="0eee5fd3ad212b19d355498dc490d8c672f0dcd3697e242ed9b2fa9519efa4d3"
 SOURCE_DIR="thunderbird-$portVersion"
+# OS_TARGET is Linux. The widget is the Haiku one (cairo-haiku). The
+# HaikuPorts patchset was the initial pull and is not applied.
+# 0003 is the MIME handler, the same fix Iceweasel uses for open-link
+# and OAuth. WebGL dlopens libGLESv2. Do not switch this back to libGL.
 PATCHES="
-	icedove-$portVersion.patchset
-	icedove_launcher-$portVersion.patchset
+	0001-haiku-widget.patch
+	0002-linux-toolkit.patch
+	0003-haiku-exthandler.patch
 	"
 
 # UI backend: "NATIVE" (cairo-haiku) or "GTK" (cairo-gtk3-wayland-only)
@@ -36,8 +41,8 @@ POST_INSTALL_SCRIPTS="
 
 PROVIDES="
 	icedove = $portVersion
-	app:Icedove = $portVersion
-	cmd:icedove = $portVersion
+	app:Mailhound = $portVersion
+	cmd:mailhound = $portVersion
 	"
 CONFLICTS="
 	icedove_bin
@@ -54,7 +59,9 @@ REQUIRES="
 	lib:libffi
 	lib:libfontconfig
 	lib:libfreetype
-	lib:libgl
+	lib:libEGL
+	lib:libglesv2
+	lib:libglib_2.0
 	lib:libharfbuzz
 	lib:libintl
 	lib:libjpeg
@@ -88,7 +95,9 @@ BUILD_REQUIRES="
 	devel:libffi
 	devel:libfontconfig
 	devel:libfreetype
-	devel:libgl
+	devel:libEGL
+	devel:libglesv2
+	devel:libglib_2.0
 	devel:libjpeg
 	devel:libmediahelpers
 	devel:libnspr4
@@ -196,10 +205,6 @@ BUILD()
 	fi
 	
 	./mach build -j4
-
-	cd tools/haiku-launcher
-	gcc -o "Icedove Mail" launcher.cpp -lbe
-	gcc -shared -o "Send with Icedove" addon.cpp -lbe
 }
 
 INSTALL()
@@ -214,24 +219,23 @@ INSTALL()
 
 	./mach install
 
-	mkdir -p $appsDir $binDir $addOnsDir/Tracker
+	mkdir -p $appsDir $binDir
 
-	mv /usr/local/lib/thunderbird $appsDir/Icedove
-	mv $appsDir/Icedove/thunderbird $appsDir/Icedove/Icedove
-	mv $appsDir/Icedove/thunderbird-bin $appsDir/Icedove/icedove-bin
+	mv /usr/local/lib/mailhound $appsDir/Mailhound
+	mv $appsDir/Mailhound/mailhound $appsDir/Mailhound/Mailhound
+	mv $appsDir/Mailhound/mailhound-bin $appsDir/Mailhound/mailhound-bin
 
-	cp "tools/haiku-launcher/Icedove Mail" $appsDir/Icedove
-	cp "tools/haiku-launcher/Send with Icedove" $addOnsDir/Tracker
-	ln -s "$appsDir/Icedove/Icedove" $binDir/icedove
+	# The Deskbar launcher is the Kanso OS application.
+	ln -s "$appsDir/Mailhound/Mailhound" $binDir/mailhound
 
 	mkdir -p $postInstallDir
 	cp -f $portDir/additional-files/fix_profile.sh $postInstallDir
 	chmod -v a+rx $postInstallDir/fix_profile.sh
 
 	# arranging the files in lib directory
-	mkdir -p $appsDir/Icedove/lib
+	mkdir -p $appsDir/Mailhound/lib
 
-	pushd $appsDir/Icedove
+	pushd $appsDir/Mailhound
 	mv -f \
 		libgkcodecs.so       \
 		liblgpllibs.so       \
@@ -264,23 +268,7 @@ INSTALL()
 		-e "s|@LONG_INFO@|$LONG_INFO|" \
 		$portDir/additional-files/icedove.rdef.in > icedove.rdef
 
-	sed \
-		-e "s|@MAJOR@|$MAJOR|" \
-		-e "s|@MIDDLE@|$MIDDLE|" \
-		-e "s|@MINOR@|$MINOR|" \
-		-e "s|@LONG_INFO@|$LONG_INFO|" \
-		$portDir/additional-files/icedove_launcher.rdef.in > icedove_launcher.rdef
+	addResourcesToBinaries icedove.rdef $appsDir/Mailhound/Mailhound
 
-	sed \
-		-e "s|@MAJOR@|$MAJOR|" \
-		-e "s|@MIDDLE@|$MIDDLE|" \
-		-e "s|@MINOR@|$MINOR|" \
-		-e "s|@LONG_INFO@|$LONG_INFO|" \
-		$portDir/additional-files/icedove_addon.rdef.in > icedove_addon.rdef
-
-	addResourcesToBinaries icedove.rdef $appsDir/Icedove/Icedove
-	addResourcesToBinaries icedove_launcher.rdef "$appsDir/Icedove/Icedove Mail"
-	addResourcesToBinaries icedove_addon.rdef "$addOnsDir/Tracker/Send with Icedove"
-
-	addAppDeskbarSymlink $appsDir/Icedove/Icedove
+	addAppDeskbarSymlink $appsDir/Mailhound/Mailhound
 }
