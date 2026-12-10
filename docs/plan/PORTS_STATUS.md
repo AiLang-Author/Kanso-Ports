@@ -2,7 +2,7 @@
 
 Living list for the easy Haiku-native ports: a recipe whose
 `REQUIRES` is only `haiku`, that builds with `makefile_engine`,
-and that ships with no patches. 150 ports. The VFS work is
+and that ships with no patches. 147 ports. The VFS work is
 handed off and is not tracked here.
 
 Checked 2026-12-09 against the kit headers with host g++.
@@ -18,16 +18,18 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 84 green, 5 yellow, 16 red, 45 not started.
+Counts: 83 green, 5 yellow, 15 red, 44 not started.
 
-Triage of the 16 red rows. Leave a group alone until the missing piece exists.
+Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
 - Game kit, parked: babybe, bemines, bespider, bshisen, lightsoff, minesweeper, organizer, scoundrel, timebomb, wakeup.
 - Decorators, parked: hakidecors. The decorator add-on uses private app_server types.
-- Device publisher still to do: drive_encryption is the disk locker (TrueCrypt), not the CD player. It stays skipped. Linux already opens those volumes with `cryptsetup --type tcrypt`.
 - Tried again and still red: eventual, querywatcher, stylededitplus, taskmanager. The note on the row is the first error.
 
 The not-started rows are media and network clients, screensavers, and the large applications, plus LnLauncher, which stays unported.
+
+Removed from this list because Linux already supplies them: getconf, drive_encryption, and vmware-addons. The recipe tree also drops shells, Linux terminal emulators, printer drivers, Haiku kernel drivers, and firmware blobs.
+
 
 Depot: the green and yellow apps are the catalog. No package is published yet. The `package` tool that writes an hpkg is not ported.
 
@@ -73,7 +75,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | foldershaper | green | haiku-apps | 1000 | A tool to retro-fit looks and layout of existing folders | No source change. Sources are in `src/renku/apps/foldershaper`. |
 | fontboy | green | haiku-apps | 1000 | A small application to show your installed fonts | The app's `ColorItem.h` and `ColorPreview.h` are included by path, so they are not the kit headers of the same name. `os/support/ByteOrder.h` is `<ByteOrder.h>`, and `htonl` needs `<arpa/inet.h>`. `TestFFont.cpp` and the SplitPane demo are separate programs and are not in the Makefile. Sources are in `src/renku/apps/fontboy`, output name `FontBoy`. |
 | functionplotter | green | haiku-apps | 1000 | Plots an abitrary number of functions in parameter form | `be/support/List.h` is `<List.h>`. `cout` is `std::cout`. Sources are in `src/renku/apps/functionplotter`. |
-| getconf | green | sys-apps | 1000 | Prints out values of POSIX configuration variables | No source change. Sources are in `src/renku/apps/getconf`, output name `getconf`. |
 | hdialog | green | haiku-apps | 1000 | Create GUI dialogs from shell scripts | No source change. Sources are in `src/renku/apps/hdialog`, output name `hdialog`. |
 | hexvexed | green | haiku-games | 1000 | A tile puzzle game for Haiku | No source change. Sources are in `src/renku/apps/hexvexed`. |
 | jammin | green | haiku-apps | 1000 | The Jamfile Administrator | `iostream.h` is `<iostream>`. Default arguments stay on the declarations. Sources are in `src/renku/apps/jammin`. |
@@ -127,8 +128,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | bemines | red | haiku-games | 1000 | More than a near-exact clone of the classic Windows game | `FileGameSound.h`. The game kit is not ported. `BObjectList` is also still constructed with the old `(count, owning)` arguments. |
 | bespider | red | haiku-games | 300 | A spider solitaire clone for Haiku | `FileGameSound.h`. The game kit is not ported. |
 | bshisen | red | haiku-apps | 1000 | BeOS tile matching game | `SimpleGameSound.h` and `FileGameSound.h`. The game kit is not ported. `map` does not name a type. |
-
-| drive_encryption | red | haiku-apps | 1000 | A tool to encrypt devices and file images | `DriveEncryption.cpp` includes `KernelExport.h`, which is not in the tree. Also provides an add-on. |
 | eventual | red | haiku-apps | 1000 | A time management system | `ostream.h` is not in the tree. The archive builds four programs. |
 | hakidecors | red | haiku-misc | 1000 | Haki Decorators Pack for Haiku | `HakiDecorator.h` includes `DecorManager.h`, which is not in the tree. |
 | lightsoff | red | haiku-games | 1000 | A puzzle game based on the original handheld game Lights Out | `FileGameSound.h`. The game kit is not ported. |
@@ -180,7 +179,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | toner | not started | haiku-apps | 1000 | A tone generator |  |
 | virtualbelive | not started | haiku-apps | 1000 | A basic video editing software |  |
 | vision | not started | haiku-apps | 1000 | A fast and full-featured native IRC client |  |
-| vmware-addons | not started | app-emulation | 1000 | Tools for using Haiku in a VMware virtual machine |  |
 | vncviewer | not started | haiku-apps | 1000 | VNC Viewer for BeOS and Haiku |  |
 | vwget | not started | haiku-apps | 300 | A visual version for GNU's wget |  |
 | weather | not started | haiku-apps | 1000 | A simple weather application |  |
