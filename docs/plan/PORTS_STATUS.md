@@ -18,14 +18,14 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 79 green, 5 yellow, 21 red, 45 not started.
+Counts: 81 green, 5 yellow, 19 red, 45 not started.
 
-Triage of the 21 red rows. Leave a group alone until the missing piece exists.
+Triage of the 19 red rows. Leave a group alone until the missing piece exists.
 
 - Game kit, parked: babybe, bemines, bespider, bshisen, lightsoff, minesweeper, organizer, scoundrel, timebomb, wakeup.
 - Decorators, parked: hakidecors. The decorator add-on uses private app_server types.
 - Device publisher still to do: drive_encryption is the disk locker (TrueCrypt), not the CD player. It stays skipped. Linux already opens those volumes with `cryptsetup --type tcrypt`.
-- Tried again and still red: batchrename, catkeyseditor, eventual, mrpeeps, querywatcher, stylededitplus, takenotes, taskmanager, thememanager. The note on the row is the first error.
+- Tried again and still red: batchrename, catkeyseditor, eventual, querywatcher, stylededitplus, taskmanager, thememanager. The note on the row is the first error.
 
 The not-started rows are media and network clients, screensavers, and the large applications, plus LnLauncher, which stays unported.
 
@@ -81,6 +81,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | lockworkstation | green | haiku-apps | 1000 | Lock your Haiku workstation | The application and the preflet compile. `KernelKit.h` in this directory includes `OS.h` and `image.h`. The preflet output name is `LockWorkstationPreflet`. Sources are in `src/renku/apps/lockworkstation`. |
 | matching-columns | green | haiku-games | 1000 | A matching game | High-score names are copied with `memcpy`, because a `char` array cannot be assigned. The `Display` default argument stays on the declaration. Sources are in `src/renku/apps/matching-columns`, output name `matching-columns`. |
 | memochip | green | haiku-apps | 1000 | A simple desktop memo tool | `__declspec(dllexport)` was removed from `MCMiniIcon`. Sources are in `src/renku/apps/memochip`. |
+| mrpeeps | green | haiku-apps | 1000 | A simple, powerful contact manager | `LocaleRoster.h` is included by path so it is not the kit header. `B_NOT_ALLOWED` is `B_ERROR`, so the debug printer keeps the `B_ERROR` case. `time` and `localtime` need `<ctime>`. Sources are in `src/renku/apps/mrpeeps`, output name `MrPeeps`. |
 | netpulse | green | haiku-apps | 1000 | A replicant showing the network status | No source change. Sources are in `src/renku/apps/netpulse`. |
 | openoriginpackage | green | haiku-apps | 1000 | A Tracker add-on to find the package a file originates from | No source change. The binary name is `Open Origin Package`. Sources are in `src/renku/apps/openoriginpackage`. |
 | pad | green | app-text | 1000 | A freeware notepad program, similar to Apple's Notepad app | The headers lived beside `code/`, so both directories are flattened into the app directory. Sources are in `src/renku/apps/pad`. |
@@ -100,6 +101,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | slayer | green | haiku-apps | 1000 | A tool to manage teams and threads | `private/shared/StringForSize.h` is `<StringForSize.h>`. `KernelKit.h` in this directory includes `OS.h` and `image.h`. Sources are in `src/renku/apps/slayer`. |
 | snapshot | green | haiku-apps | 1000 | Tracker add-on to take snapshots of files or folders | No source change. Sources are in `src/renku/apps/snapshot`. |
 | superprefs | green | haiku-apps | 1000 | Control Panel with Categorization and Search for Haiku | `private/interface/AboutWindow.h` is the public `<AboutWindow.h>`. Sources are in `src/renku/apps/superprefs`. |
+| takenotes | green | haiku-apps | 1000 | A note taking application | `kernel/fs_index.h` is `<fs_index.h>`. `SettingsWindow.cpp` is not in the Makefile, and `SettingsWindow.h` is not in the archive. Sources are in `src/renku/apps/takenotes`, output name `TakeNotes`. |
 | taresizer | green | haiku-apps | 1000 | A tool to quickly manipulate images | No source change. Sources are in `src/renku/apps/taresizer`. |
 | timetracker | green | haiku-apps | 1000 | Keeps track of the time you spend on your various projects | `KernelKit.h` in this directory includes `OS.h` and `image.h`. Sources are in `src/renku/apps/timetracker`. |
 | tipster | green | haiku-apps | 100 | An application to display Haiku usage tips | Same AboutWindow include as 2Pow. Sources are in `src/renku/apps/tipster`. |
@@ -130,12 +132,10 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | hakidecors | red | haiku-misc | 1000 | Haki Decorators Pack for Haiku | `HakiDecorator.h` includes `DecorManager.h`, which is not in the tree. |
 | lightsoff | red | haiku-games | 1000 | A puzzle game based on the original handheld game Lights Out | `FileGameSound.h`. The game kit is not ported. |
 | minesweeper | red | haiku-games | 1000 | A Windows Minesweeper clone | `SimpleGameSound.h`. The game kit is not ported. |
-| mrpeeps | red | haiku-apps | 1000 | A simple, powerful contact manager | `Locale` does not name a type. |
 | organizer | red | haiku-apps | 1000 | An organizer to keep track on your appointments, notes and stuff | `main.cpp` pulls in `game/DirectWindow.h`, which is not in the tree. |
 | querywatcher | red | haiku-apps | 1000 | An application that monitors Tracker queries | `be/kernel/fs_info.h` is not on the include path. `Preference.h` and `CLVListItem.h` are missing too. |
 | scoundrel | red | games-board | 1000 | A rogue-like card game | `FileGameSound.h` and `SimpleGameSound.h`. The game kit is not ported. `BObjectList` is also still constructed with the old `(count, owning)` arguments. |
 | stylededitplus | red | haiku-apps | 1000 | An improved version of StyledEdit | `main.cpp` includes `App.h`, which is not in the archive. |
-| takenotes | red | haiku-apps | 1000 | A note taking application | `kernel/fs_index.h` is missing, and `SettingsWindow.h` is not in the source archive. |
 | taskmanager | red | haiku-apps | 1000 | Cool NT-like system and process monitor | `NetPositive.h` is not in the tree. |
 | thememanager | red | haiku-apps | 1000 | A tool to manage Haiku themes | `make_color` is redefined in `UITheme.h`. The kit already has that function. |
 | timebomb | red | haiku-apps | 1000 | A loud digital alarm clock | `SimpleGameSound.h`. The game kit is not ported. `cd.h` also includes `scsi.h`, which is not in the tree. |
