@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 88 green, 5 yellow, 15 red, 28 not started.
+Counts: 89 green, 6 yellow, 15 red, 26 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -74,6 +74,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | flyingtroll | green | haiku-apps | 300 | A simple app for browsing local documentation | No source change. Sources are in `src/renku/apps/flyingtroll`. |
 | foldershaper | green | haiku-apps | 1000 | A tool to retro-fit looks and layout of existing folders | No source change. Sources are in `src/renku/apps/foldershaper`. |
 | fontboy | green | haiku-apps | 1000 | A small application to show your installed fonts | The app's `ColorItem.h` and `ColorPreview.h` are included by path, so they are not the kit headers of the same name. `os/support/ByteOrder.h` is `<ByteOrder.h>`, and `htonl` needs `<arpa/inet.h>`. `TestFFont.cpp` and the SplitPane demo are separate programs and are not in the Makefile. Sources are in `src/renku/apps/fontboy`, output name `FontBoy`. |
+| ftppositive | green | haiku-apps | 1000 | A simple graphical FTP client | Linux sockets replace `sin_len` and `SO_NONBLOCK`. The EUC-JP and Shift-JIS encoder add-ons compile and are not in the application. Also provides an add-on. Sources are in `src/renku/apps/ftppositive`. |
 | functionplotter | green | haiku-apps | 1000 | Plots an abitrary number of functions in parameter form | `be/support/List.h` is `<List.h>`. `cout` is `std::cout`. Sources are in `src/renku/apps/functionplotter`. |
 | haikuwebsearch | green | haiku-apps | 1000 | A search application | The search button runs `xdg-open` on the query URL. Sources are in `src/renku/apps/haikuwebsearch`. |
 | hdialog | green | haiku-apps | 1000 | Create GUI dialogs from shell scripts | No source change. Sources are in `src/renku/apps/hdialog`, output name `hdialog`. |
@@ -128,6 +129,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | binaryclock | yellow | haiku-apps | 1000 | A binary clock application and screensaver | The application compiles. The `SetTwentyFour` default argument stays on the declaration. The screensaver includes `ScreenSaver.h` and is not in the build. Also provides an add-on. Sources are in `src/renku/apps/binaryclock`. |
 | lingua | yellow | haiku-apps | 1000 | A multiple language translation utility | The application compiles. `NetworkKit.h` is `NetEndpoint.h` and `NetBuffer.h`. The resources are a binary `Lingua.rsrc`, not an rdef. Sources are in `src/renku/apps/lingua`. |
 | pecorename | yellow | haiku-apps | 1000 | A powerful renaming utility | The application compiles. The Tracker add-on is not in the build. Also provides an add-on. Sources are in `src/renku/apps/pecorename`. |
+| replicat | yellow | haiku-misc | 1000 | Neko the Replicat | `__declspec(dllexport)` was removed from `VuKitten`. The kitten pictures are a binary `replicat.rsrc`, not an rdef, so nothing attaches them. Sources are in `src/renku/apps/replicat`. |
 | shredder | yellow | haiku-apps | 300 | Safely delete files | The application compiles. The Tracker add-on in `Shredder-S` is not in the build. Sources are in `src/renku/apps/shredder`. |
 | babybe | red | haiku-apps | 1000 | Simple game for small children | `SimpleGameSound.h`. The game kit is not ported. |
 | bemines | red | haiku-games | 1000 | More than a near-exact clone of the classic Windows game | `FileGameSound.h`. The game kit is not ported. `BObjectList` is also still constructed with the old `(count, owning)` arguments. |
@@ -154,7 +156,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | benettris | not started | haiku-games | 1000 | Tetris client and server |  |
 | bic | not started | haiku-apps | 1000 | WYSIWYG GUI designer |  |
 | brie | not started | haiku-apps | 1000 | An IDE for rapid development of apps |  |
-| ftppositive | not started | haiku-apps | 1000 | A simple graphical FTP client |  |
 | globe | not started | haiku-apps | 100 | A web editor |  |
 | gloom3d | not started | haiku-games | 1000 | Port of the Boom3D Quake-like engine to Haiku |  |
 | internalmidi | not started | haiku-apps | 1000 | A MIDI node creator |  |
@@ -166,7 +167,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | q | not started | haiku-apps | 1000 | An interactive 'analogue' synth sequencer |  |
 | qscope | not started | haiku-apps | 1000 | A triggered oscilloscope application |  |
 | remotecontrol | not started | haiku-apps | 1000 | Remote control your Haiku machines with ease! |  |
-| replicat | not started | haiku-misc | 1000 | Neko the Replicat |  |
 | samedi | not started | haiku-apps | 1000 | Play back audio samples via MIDI |  |
 | sidplayer | not started | haiku-apps | 1000 | A replayer program for C64 music (SID tunes) for Haiku and Unix |  |
 | virtualbelive | not started | haiku-apps | 1000 | A basic video editing software |  |
