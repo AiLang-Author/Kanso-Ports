@@ -1,0 +1,20 @@
+/*
+ * Copyright 2011, Alexandre Deckner (alex@zappotek.com)
+ * Distributed under the terms of the MIT License.
+ *
+ */
+
+
+resource(1, "BEOS:APP_SIG") #'MIMS' "application/x-vnd.Uzzl-Microbe";
+
+resource app_version {
+	major  = 1,
+	middle = 0,
+	minor  = 0,
+
+	variety = B_APPV_BETA,
+	internal = 0,
+
+	short_info = "Microbe",
+	long_info = "Microbe ©2011 Haiku, Inc."
+};
