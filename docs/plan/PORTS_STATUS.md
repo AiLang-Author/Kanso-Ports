@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 92 green, 6 yellow, 15 red, 23 not started.
+Counts: 94 green, 6 yellow, 15 red, 21 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -49,6 +49,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | bafx | green | haiku-apps | 1000 | A file manager for Haiku | `kernel/fs_attr.h` is the flat `<fs_attr.h>`. `struct tm` needs `<ctime>`. A missing file reports `B_ENTRY_NOT_FOUND`. Sources are in `src/renku/apps/bafx`. |
 | bamkeys | green | haiku-apps | 1000 | Spatially map your display to navigate windows with the keyboard | The preflet and the input-server filter compile. `add-ons/input_server/InputServerFilter.h` is `<InputServerFilter.h>`. `shared/Prefs.cpp` replaces the gcc2 `libPrefs.a`. Also provides an add-on. Sources are in `src/renku/apps/bamkeys`. |
 | batchrename | green | haiku-apps | 1000 | An application and Tracker add-on to rename multiple files at once | The source group list owns its items, `BObjectList<Group, true>`. The rename-group list does not. `localtime_r` needs `<ctime>`. Sources are in `src/renku/apps/batchrename`, output name `batchrename`. |
+| bdirectconnect | green | haiku-apps | 1000 | A P2P file sharing client for the Direct Connect Protocol | `private/interface/ColumnListView.h` and `ColumnTypes.h` are the public headers. `BONE_BUILD` selects the POSIX sockets. Sources are in `src/renku/apps/bdirectconnect`, output name `BDirectConnect`. |
 | bebattle | green | haiku-games | 1000 | A fun strategy board game | No source change. Sources are in `src/renku/apps/bebattle`. |
 | belife | green | haiku-apps | 1000 | Conway's Game of Life | `map.h` is `<map>`. The debug print uses `std::cout`. Sources are in `src/renku/apps/belife`. |
 | beohms | green | haiku-apps | 1000 | Ohm's Law calculator | `main()` had no return type. It is `int main` now. Sources are in `src/renku/apps/beohms`. |
@@ -58,6 +59,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | bevexed | green | haiku-games | 300 | A maddeningly-addictive puzzle game | `BObjectList` takes ownership as a template argument, `BObjectList<BString, true>`, not as a second constructor argument. Sources are in `src/renku/apps/bevexed`. |
 | bong | green | haiku-games | 1000 | BeOS version of Pong | `KernelKit.h` in this directory includes `OS.h` and `image.h`. The old `device/` and `media/` prefixes are the public headers. `BJoystick` reads evdev. Sources are in `src/renku/apps/bong`. |
 | bookmarkconverter | green | haiku-apps | 1000 | A tool to convert browser bookmarks | No source change. Sources are in `src/renku/apps/bookmarkconverter`, output name `bookmarkconverter`. |
+| brie | green | haiku-apps | 1000 | An IDE for rapid development of apps | `URLView.cpp` includes `Clipboard.h`. Sources are in `src/renku/apps/brie`, output name `BRIE`. |
 | bsnow | green | haiku-apps | 1000 | An app to make it snow | No source change. Sources are in `src/renku/apps/bsnow`. |
 | butterfly | green | haiku-apps | 1000 | A picture browser based on the translators | `B_BACKGROUND_ERASE_TEXT` is `B_BACKGROUND_TEXT_OUTLINE`. `oldPrefsView.cpp` is not in the makefile. Sources are in `src/renku/apps/butterfly`. |
 | catkeyseditor | green | haiku-apps | 300 | A tool to translate catkeys used to localize Haiku apps | The editor compiles. `CatKeyStore` and the translation widgets live in `shared/`. The Pootle client is a second program and is not in this build. Sources are in `src/renku/apps/catkeyseditor`, output name `CatKeysEditor`. |
@@ -151,13 +153,11 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | wakeup | red | haiku-apps | 1000 | An application that plays a sound after a given time | `FileGameSound.h`. The game kit is not ported. |
 | amc | not started | media-sound | 1000 | A'dam Music Composer |  |
 | auralillusion | not started | media-sound | 1000 | An audio sample editor |  |
-| bdirectconnect | not started | haiku-apps | 1000 | A P2P file sharing client for the Direct Connect Protocol |  |
 | beae | not started | haiku-apps | 300 | A well featured audio editor |  |
 | bebuilder | not started | haiku-apps | 1000 | GUI designer for BeOS |  |
 | befar | not started | haiku-apps | 1000 | A two-panel filemanager |  |
 | benettris | not started | haiku-games | 1000 | Tetris client and server |  |
 | bic | not started | haiku-apps | 1000 | WYSIWYG GUI designer |  |
-| brie | not started | haiku-apps | 1000 | An IDE for rapid development of apps |  |
 | gloom3d | not started | haiku-games | 1000 | Port of the Boom3D Quake-like engine to Haiku |  |
 | internalmidi | not started | haiku-apps | 1000 | A MIDI node creator |  |
 | mev | not started | haiku-apps | 1000 | A MIDI/music sequencer |  |

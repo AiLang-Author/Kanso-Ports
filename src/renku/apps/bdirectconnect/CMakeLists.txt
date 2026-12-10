@@ -1,0 +1,4 @@
+renku_port_program(BDirectConnect
+	OUTPUT_NAME BDirectConnect
+	DEFINES BONE_BUILD CLIENT_TO_CLIENT_COMMUNICATION
+)
