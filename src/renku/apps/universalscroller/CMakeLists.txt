@@ -1,8 +1,8 @@
-renku_port_program(UniversalScroller
+kanso_port_program(UniversalScroller
 	OUTPUT_NAME Preferences
 	EXCLUDE filter/UniversalScroller.cpp filter/instantiator.cpp
 )
-target_include_directories(renku_port_UniversalScroller PRIVATE
+target_include_directories(kanso_port_UniversalScroller PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/common
 	${CMAKE_CURRENT_SOURCE_DIR}/include
 	${CMAKE_CURRENT_SOURCE_DIR}/preferences)
@@ -14,7 +14,7 @@ if(TARGET UniversalScroller)
 endif()
 
 # Installed path contains input_server/filters.
-renku_port_addon(UniversalScrollerFilter
+kanso_port_addon(UniversalScrollerFilter
 	KIND filters
 	SOURCES
 		filter/UniversalScroller.cpp

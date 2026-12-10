@@ -1,2 +1,2 @@
-renku_port_program(Toner
+kanso_port_program(Toner
 )

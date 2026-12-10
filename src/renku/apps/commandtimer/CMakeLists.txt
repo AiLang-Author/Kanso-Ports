@@ -1,2 +1,2 @@
-renku_port_program(CommandTimer
+kanso_port_program(CommandTimer
 )

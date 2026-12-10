@@ -1,2 +1,2 @@
-renku_port_program(ServicesWatcher
+kanso_port_program(ServicesWatcher
 )

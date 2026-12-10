@@ -6,7 +6,7 @@ class VWGetApp : public BApplication {
 public:
 	VWGetApp()
 		:
-		BApplication("application/x-vnd.renku-VWGet")
+		BApplication("application/x-vnd.Kanso-VWGet")
 	{
 		(new VWGetWindow())->Show();
 	}

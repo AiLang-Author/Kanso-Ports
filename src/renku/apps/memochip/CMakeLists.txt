@@ -1,2 +1,2 @@
-renku_port_program(MemoChip
+kanso_port_program(MemoChip
 )

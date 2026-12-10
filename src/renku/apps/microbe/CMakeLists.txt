@@ -1,3 +1,3 @@
-renku_port_program(Microbe
+kanso_port_program(Microbe
 	OUTPUT_NAME Microbe
 )

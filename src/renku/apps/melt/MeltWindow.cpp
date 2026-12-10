@@ -57,7 +57,7 @@ MeltWindow::MeltWindow()
 	AddChild(background);
 
 	fVolume = new BTextControl(BRect(8, 8, 670, 32), "volume", "Name:",
-		"Renku", NULL);
+		"Kanso", NULL);
 	background->AddChild(fVolume);
 
 	BPath home;
@@ -197,7 +197,7 @@ MeltWindow::Start()
 
 	std::string volume = fVolume->Text();
 	if (volume.empty())
-		volume = "Renku";
+		volume = "Kanso";
 	std::string output = fOutput->Text();
 	bool device = output.compare(0, 5, "/dev/") == 0;
 

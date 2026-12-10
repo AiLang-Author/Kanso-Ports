@@ -1,2 +1,2 @@
-renku_port_program(QuickLaunch
+kanso_port_program(QuickLaunch
 )

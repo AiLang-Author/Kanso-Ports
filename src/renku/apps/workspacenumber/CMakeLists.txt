@@ -1,2 +1,2 @@
-renku_port_program(WorkspaceNumber
+kanso_port_program(WorkspaceNumber
 )

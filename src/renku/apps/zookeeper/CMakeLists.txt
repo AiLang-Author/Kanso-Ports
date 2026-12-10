@@ -1,2 +1,2 @@
-renku_port_program(ZooKeeper
+kanso_port_program(ZooKeeper
 )

@@ -1,2 +1,2 @@
-renku_port_program(Bong
+kanso_port_program(Bong
 )

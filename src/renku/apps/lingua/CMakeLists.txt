@@ -1,2 +1,2 @@
-renku_port_program(Lingua
+kanso_port_program(Lingua
 )

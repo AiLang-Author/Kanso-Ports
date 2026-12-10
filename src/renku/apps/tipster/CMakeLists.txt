@@ -1,2 +1,2 @@
-renku_port_program(Tipster
+kanso_port_program(Tipster
 )

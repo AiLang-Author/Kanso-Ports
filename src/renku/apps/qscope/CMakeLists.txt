@@ -1,3 +1,3 @@
-renku_port_program(QScope
+kanso_port_program(QScope
 	OUTPUT_NAME QScope
 )

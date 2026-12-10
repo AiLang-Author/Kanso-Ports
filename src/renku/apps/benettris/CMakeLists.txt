@@ -1,4 +1,4 @@
-renku_port_program(BeNetTris
+kanso_port_program(BeNetTris
 	OUTPUT_NAME BeNetTris
 )
 
@@ -13,7 +13,7 @@ set(_benettris_dirs
 	${CMAKE_CURRENT_SOURCE_DIR}/Share
 	${CMAKE_CURRENT_SOURCE_DIR}/Views
 )
-target_include_directories(renku_port_BeNetTris PRIVATE ${_benettris_dirs})
+target_include_directories(kanso_port_BeNetTris PRIVATE ${_benettris_dirs})
 if(TARGET BeNetTris)
 	target_include_directories(BeNetTris PRIVATE ${_benettris_dirs})
 endif()

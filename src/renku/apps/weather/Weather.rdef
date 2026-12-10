@@ -1,4 +1,4 @@
-resource app_signature "application/x-vnd.renku-Weather";
+resource app_signature "application/x-vnd.Kanso-Weather";
 
 resource app_version {
 	major = 1,

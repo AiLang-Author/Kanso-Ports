@@ -1,4 +1,4 @@
-renku_port_program(BeFAR
+kanso_port_program(BeFAR
 	OUTPUT_NAME BeFAR
 )
 
@@ -13,7 +13,7 @@ set(_befar_dirs
 	${CMAKE_CURRENT_SOURCE_DIR}/Search
 	${CMAKE_CURRENT_SOURCE_DIR}/TextViewer
 )
-target_include_directories(renku_port_BeFAR PRIVATE ${_befar_dirs})
+target_include_directories(kanso_port_BeFAR PRIVATE ${_befar_dirs})
 if(TARGET BeFAR)
 	target_include_directories(BeFAR PRIVATE ${_befar_dirs})
 endif()

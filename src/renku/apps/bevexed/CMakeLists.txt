@@ -1,2 +1,2 @@
-renku_port_program(BeVexed
+kanso_port_program(BeVexed
 )

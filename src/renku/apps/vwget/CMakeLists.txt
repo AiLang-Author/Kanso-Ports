@@ -1,2 +1,2 @@
-renku_port_program(VWGet
+kanso_port_program(VWGet
 )

@@ -1,2 +1,2 @@
-renku_port_program(Replicat
+kanso_port_program(Replicat
 )

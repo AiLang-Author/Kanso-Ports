@@ -1,4 +1,4 @@
-resource app_signature "application/x-vnd.renku-VWGet";
+resource app_signature "application/x-vnd.Kanso-VWGet";
 
 resource app_version {
 	major = 1,

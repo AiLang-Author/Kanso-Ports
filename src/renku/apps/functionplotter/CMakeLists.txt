@@ -1,1 +1,1 @@
-renku_port_program(FunctionPlotter)
+kanso_port_program(FunctionPlotter)

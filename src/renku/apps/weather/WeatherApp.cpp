@@ -6,7 +6,7 @@ class WeatherApp : public BApplication {
 public:
 	WeatherApp()
 		:
-		BApplication("application/x-vnd.renku-Weather")
+		BApplication("application/x-vnd.Kanso-Weather")
 	{
 		(new WeatherWindow())->Show();
 	}

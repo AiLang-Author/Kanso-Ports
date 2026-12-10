@@ -1,2 +1,2 @@
-renku_port_program(BSnow
+kanso_port_program(BSnow
 )

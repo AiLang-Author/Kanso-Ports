@@ -1,4 +1,4 @@
-renku_port_program(AliveJournal
+kanso_port_program(AliveJournal
 	OUTPUT_NAME AliveJournal
 )
 
@@ -26,7 +26,7 @@ set(_alivejournal_dirs
 	${CMAKE_CURRENT_SOURCE_DIR}/src/ResponseBlockManager
 	${CMAKE_CURRENT_SOURCE_DIR}/src/SettingsFile
 )
-target_include_directories(renku_port_AliveJournal PRIVATE ${_alivejournal_dirs})
+target_include_directories(kanso_port_AliveJournal PRIVATE ${_alivejournal_dirs})
 if(TARGET AliveJournal)
 	target_include_directories(AliveJournal PRIVATE ${_alivejournal_dirs})
 endif()

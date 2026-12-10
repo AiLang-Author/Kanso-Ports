@@ -1,2 +1,2 @@
-renku_port_program(WordClock
+kanso_port_program(WordClock
 )

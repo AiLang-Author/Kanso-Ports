@@ -6,7 +6,7 @@ class MeltApp : public BApplication {
 public:
 	MeltApp()
 		:
-		BApplication("application/x-vnd.renku-Melt")
+		BApplication("application/x-vnd.Kanso-Melt")
 	{
 		(new MeltWindow())->Show();
 	}

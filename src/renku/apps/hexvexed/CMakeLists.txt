@@ -1,2 +1,2 @@
-renku_port_program(HexVexed
+kanso_port_program(HexVexed
 )

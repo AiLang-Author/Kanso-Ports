@@ -1,2 +1,2 @@
-renku_port_program(BeBattle
+kanso_port_program(BeBattle
 )

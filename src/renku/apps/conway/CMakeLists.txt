@@ -1,2 +1,2 @@
-renku_port_program(Conway
+kanso_port_program(Conway
 )

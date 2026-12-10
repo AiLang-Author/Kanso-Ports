@@ -1,3 +1,3 @@
-renku_port_program(BookmarkConverter
+kanso_port_program(BookmarkConverter
     OUTPUT_NAME bookmarkconverter
 )

@@ -1,2 +1,2 @@
-renku_port_program(Shredder
+kanso_port_program(Shredder
 )

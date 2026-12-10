@@ -1,3 +1,3 @@
-renku_port_program(TrackRunner
+kanso_port_program(TrackRunner
 	OUTPUT_NAME TrackRunner
 )

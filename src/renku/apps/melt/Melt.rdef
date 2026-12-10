@@ -1,4 +1,4 @@
-resource app_signature "application/x-vnd.renku-Melt";
+resource app_signature "application/x-vnd.Kanso-Melt";
 
 resource app_version {
 	major = 1,

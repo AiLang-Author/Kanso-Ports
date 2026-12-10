@@ -1,3 +1,3 @@
-renku_port_program(BRIE
+kanso_port_program(BRIE
 	OUTPUT_NAME BRIE
 )

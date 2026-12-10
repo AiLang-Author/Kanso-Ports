@@ -1,2 +1,2 @@
-renku_port_program(CopyNameToClipboard
+kanso_port_program(CopyNameToClipboard
 )

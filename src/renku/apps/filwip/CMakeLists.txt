@@ -1,2 +1,2 @@
-renku_port_program(FilWip
+kanso_port_program(FilWip
 )

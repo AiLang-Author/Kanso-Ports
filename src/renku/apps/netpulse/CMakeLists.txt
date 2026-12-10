@@ -1,2 +1,2 @@
-renku_port_program(NetPulse
+kanso_port_program(NetPulse
 )

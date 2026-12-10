@@ -1,3 +1,3 @@
-renku_port_program(AESAddOn
+kanso_port_program(AESAddOn
     OUTPUT_NAME AESAddOn-D
 )

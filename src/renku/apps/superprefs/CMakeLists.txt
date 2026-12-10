@@ -1,2 +1,2 @@
-renku_port_program(SuperPrefs
+kanso_port_program(SuperPrefs
 )

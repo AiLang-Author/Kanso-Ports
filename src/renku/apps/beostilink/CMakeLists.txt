@@ -1,2 +1,2 @@
-renku_port_program(BeOSTiLink
+kanso_port_program(BeOSTiLink
 )

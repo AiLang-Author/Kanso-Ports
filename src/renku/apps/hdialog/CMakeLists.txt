@@ -1,3 +1,3 @@
-renku_port_program(HDialog
+kanso_port_program(HDialog
     OUTPUT_NAME hdialog
 )

@@ -1,1 +1,1 @@
-renku_port_program(JamMin)
+kanso_port_program(JamMin)

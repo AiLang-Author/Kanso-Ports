@@ -1,2 +1,2 @@
-renku_port_program(TimeTracker
+kanso_port_program(TimeTracker
 )

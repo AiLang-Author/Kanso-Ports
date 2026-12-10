@@ -1,2 +1,2 @@
-renku_port_program(BAfx
+kanso_port_program(BAfx
 )

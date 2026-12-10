@@ -1,2 +1,2 @@
-renku_port_program(FlyingTroll
+kanso_port_program(FlyingTroll
 )

@@ -1,3 +1,3 @@
-renku_port_program(ImageToIcon
+kanso_port_program(ImageToIcon
 	OUTPUT_NAME ImageToIcon
 )

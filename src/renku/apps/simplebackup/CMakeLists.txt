@@ -1,16 +1,16 @@
 # BackupQueue.cpp is a second program. SBWindow launches it by signature.
-renku_port_program(SimpleBackup
+kanso_port_program(SimpleBackup
     RDEFS SimpleBackup.rdef
     EXCLUDE BackupQueue.cpp
 )
-target_include_directories(renku_port_SimpleBackup PRIVATE
+target_include_directories(kanso_port_SimpleBackup PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/BackupQueue)
 if(TARGET SimpleBackup)
     target_include_directories(SimpleBackup PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/BackupQueue)
 endif()
 
-renku_port_program(SimpleBackupQueue
+kanso_port_program(SimpleBackupQueue
     OUTPUT_NAME SimpleBackupQueue
     RDEFS BackupQueue/SBQueue.rdef
     EXCLUDE

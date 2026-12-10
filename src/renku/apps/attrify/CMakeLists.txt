@@ -1,3 +1,3 @@
-renku_port_program(Attrify
+kanso_port_program(Attrify
 	OUTPUT_NAME Attrify
 )

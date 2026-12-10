@@ -1,2 +1,2 @@
-renku_port_program(FolderShaper
+kanso_port_program(FolderShaper
 )

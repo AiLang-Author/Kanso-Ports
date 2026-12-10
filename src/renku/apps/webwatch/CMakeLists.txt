@@ -1,2 +1,2 @@
-renku_port_program(WebWatch
+kanso_port_program(WebWatch
 )

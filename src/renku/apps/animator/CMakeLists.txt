@@ -1,2 +1,2 @@
-renku_port_program(Animator
+kanso_port_program(Animator
 )

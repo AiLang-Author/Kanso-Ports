@@ -1,2 +1,2 @@
-renku_port_program(WhereIsMyMouse
+kanso_port_program(WhereIsMyMouse
 )

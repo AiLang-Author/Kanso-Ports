@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: RenkuLin Ports <ports@localhost>
+From: Kanso-Ports <ports@localhost>
 Date: Thu, 10 Dec 2026 00:00:00 +0000
-Subject: [PATCH] Publish VLC audio and video through the Renku media kit
+Subject: [PATCH] Publish VLC audio and video through the Kanso media kit
 
 Add mediakit audio and video plugins. They are built unconditionally.
 The video module publishes BGRA and does not open a window.
@@ -28,9 +28,9 @@ index 0000000..0000000
 +++ b/modules/audio_output/mediakit.cpp
 @@ -0,0 +1,286 @@
 +/*****************************************************************************
-+ * mediakit.cpp: Renku media kit audio output for VLC
++ * mediakit.cpp: Kanso media kit audio output for VLC
 + *****************************************************************************
-+ * Copyright (C) 2026 Renku
++ * Copyright (C) 2026 Kanso
 + *
 + * This program is free software; you can redistribute it and/or modify it
 + * under the terms of the GNU Lesser General Public License as published by
@@ -68,7 +68,7 @@ index 0000000..0000000
 +
 +struct aout_sys_t
 +{
-+    renku::media::ConnectionRing ring;
++    kanso::media::ConnectionRing ring;
 +    bool         ring_open;
 +    bool         paused;
 +    uint32_t     stride;
@@ -93,7 +93,7 @@ index 0000000..0000000
 +
 +vlc_module_begin()
 +    set_shortname(N_("Media kit"))
-+    set_description(N_("Renku media kit audio output"))
++    set_description(N_("Kanso media kit audio output"))
 +    set_category(CAT_AUDIO)
 +    set_subcategory(SUBCAT_AUDIO_AOUT)
 +    set_capability("audio output", 1000)
@@ -143,7 +143,7 @@ index 0000000..0000000
 +    aout_sys_t *sys = aout->sys;
 +    while (sys->pending_bytes >= sys->stride) {
 +        for (;;) {
-+            status_t status = renku::media::ring_publish(&sys->ring,
++            status_t status = kanso::media::ring_publish(&sys->ring,
 +                                                         sys->pending,
 +                                                         sys->stride);
 +            if (status == B_OK)
@@ -258,7 +258,7 @@ index 0000000..0000000
 +    if (sys->ring_open)
 +        Stop(aout);
 +
-+    status_t status = renku::media::ring_create(kSlots, kStride, &sys->ring);
++    status_t status = kanso::media::ring_create(kSlots, kStride, &sys->ring);
 +    if (status != B_OK)
 +        return VLC_EGENERIC;
 +
@@ -278,7 +278,7 @@ index 0000000..0000000
 +{
 +    aout_sys_t *sys = aout->sys;
 +    if (sys->ring_open) {
-+        renku::media::ring_close(&sys->ring);
++        kanso::media::ring_close(&sys->ring);
 +        sys->ring_open = false;
 +    }
 +    free(sys->pending);
@@ -336,9 +336,9 @@ index 0000000..0000000
 +++ b/modules/video_output/mediakit.cpp
 @@ -0,0 +1,254 @@
 +/*****************************************************************************
-+ * mediakit.cpp: Renku media kit video output for VLC
++ * mediakit.cpp: Kanso media kit video output for VLC
 + *****************************************************************************
-+ * Copyright (C) 2026 Renku
++ * Copyright (C) 2026 Kanso
 + *
 + * This program is free software; you can redistribute it and/or modify it
 + * under the terms of the GNU Lesser General Public License as published by
@@ -370,7 +370,7 @@ index 0000000..0000000
 +#include <string.h>
 +
 +#ifndef VIDEO_BGRA
-+using renku::media::VIDEO_BGRA;
++using kanso::media::VIDEO_BGRA;
 +#endif
 +static_assert(VIDEO_BGRA == 1, "media kit BGRA tag");
 +
@@ -378,8 +378,8 @@ index 0000000..0000000
 +
 +struct vout_display_sys_t
 +{
-+    renku::media::ConnectionRing descs;
-+    renku::media::VideoPool videos;
++    kanso::media::ConnectionRing descs;
++    kanso::media::VideoPool videos;
 +    picture_pool_t *pics;
 +    bool            ring_open;
 +    bool            pool_open;
@@ -395,7 +395,7 @@ index 0000000..0000000
 +
 +vlc_module_begin()
 +    set_shortname(N_("Media kit"))
-+    set_description(N_("Renku media kit video output"))
++    set_description(N_("Kanso media kit video output"))
 +    set_category(CAT_VIDEO)
 +    set_subcategory(SUBCAT_VIDEO_VOUT)
 +    set_capability("vout display", 1000)
@@ -462,10 +462,10 @@ index 0000000..0000000
 +    if (sys->pool_open && sys->width == width && sys->height == height)
 +        return VLC_SUCCESS;
 +    if (sys->pool_open) {
-+        renku::media::video_pool_close(&sys->videos);
++        kanso::media::video_pool_close(&sys->videos);
 +        sys->pool_open = false;
 +    }
-+    status_t status = renku::media::video_pool_create(kSlots, width, height,
++    status_t status = kanso::media::video_pool_create(kSlots, width, height,
 +                                                      &sys->videos);
 +    if (status != B_OK)
 +        return VLC_EGENERIC;
@@ -500,7 +500,7 @@ index 0000000..0000000
 +            ensure_pool(sys, width, height) == VLC_SUCCESS &&
 +            copy_bgra(sys->bgra, (uint32_t)stride, picture, width, height)) {
 +            int64_t pts = (int64_t)picture->date;
-+            status_t status = renku::media::video_publish(&sys->descs,
++            status_t status = kanso::media::video_publish(&sys->descs,
 +                                                          &sys->videos, pts,
 +                                                          sys->bgra, width,
 +                                                          height,
@@ -552,8 +552,8 @@ index 0000000..0000000
 +        vd->fmt.i_y_offset = 0;
 +    }
 +
-+    status_t status = renku::media::ring_create(kSlots,
-+                                                sizeof(renku::media::VideoDesc),
++    status_t status = kanso::media::ring_create(kSlots,
++                                                sizeof(kanso::media::VideoDesc),
 +                                                &sys->descs);
 +    if (status != B_OK) {
 +        free(sys);
@@ -579,9 +579,9 @@ index 0000000..0000000
 +    vout_display_t *vd = (vout_display_t *)obj;
 +    vout_display_sys_t *sys = vd->sys;
 +    if (sys->pool_open)
-+        renku::media::video_pool_close(&sys->videos);
++        kanso::media::video_pool_close(&sys->videos);
 +    if (sys->ring_open)
-+        renku::media::ring_close(&sys->descs);
++        kanso::media::ring_close(&sys->descs);
 +    if (sys->pics)
 +        picture_pool_Release(sys->pics);
 +    free(sys->bgra);

@@ -1,3 +1,3 @@
-renku_port_program(SuperFreeCell
+kanso_port_program(SuperFreeCell
 	OUTPUT_NAME SuperFreeCell
 )

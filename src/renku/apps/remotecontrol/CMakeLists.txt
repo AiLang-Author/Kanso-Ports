@@ -7,7 +7,7 @@ set(_remote_dirs
 	${CMAKE_CURRENT_SOURCE_DIR}/Shared
 )
 
-renku_port_program(RCClient
+kanso_port_program(RCClient
 	OUTPUT_NAME RCClient
 	EXCLUDE
 		RCServer/InputListener.cpp
@@ -21,12 +21,12 @@ renku_port_program(RCClient
 		RCInputDevice/RCInputDevice.cpp
 		RCInputFilter/RCInputFilter.cpp
 )
-target_include_directories(renku_port_RCClient PRIVATE ${_remote_dirs})
+target_include_directories(kanso_port_RCClient PRIVATE ${_remote_dirs})
 if(TARGET RCClient)
 	target_include_directories(RCClient PRIVATE ${_remote_dirs})
 endif()
 
-renku_port_program(RCServer
+kanso_port_program(RCServer
 	OUTPUT_NAME RCServer
 	EXCLUDE
 		RCClient/ClientApp.cpp
@@ -41,12 +41,12 @@ renku_port_program(RCServer
 		RCInputDevice/RCInputDevice.cpp
 		RCInputFilter/RCInputFilter.cpp
 )
-target_include_directories(renku_port_RCServer PRIVATE ${_remote_dirs})
+target_include_directories(kanso_port_RCServer PRIVATE ${_remote_dirs})
 if(TARGET RCServer)
 	target_include_directories(RCServer PRIVATE ${_remote_dirs})
 endif()
 
-renku_port_addon(RCInputDevice
+kanso_port_addon(RCInputDevice
 	KIND devices
 	OUTPUT_NAME RCInputDevice
 	SOURCES
@@ -58,7 +58,7 @@ renku_port_addon(RCInputDevice
 	INCLUDES ${_remote_dirs}
 )
 
-renku_port_addon(RCInputFilter
+kanso_port_addon(RCInputFilter
 	KIND filters
 	OUTPUT_NAME RCInputFilter
 	SOURCES

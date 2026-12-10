@@ -1,2 +1,2 @@
-renku_port_program(Melt
+kanso_port_program(Melt
 )

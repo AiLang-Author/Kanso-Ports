@@ -1,2 +1,2 @@
-renku_port_program(Connect4
+kanso_port_program(Connect4
 )

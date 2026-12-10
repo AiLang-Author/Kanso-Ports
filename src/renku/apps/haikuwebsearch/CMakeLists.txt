@@ -1,2 +1,2 @@
-renku_port_program(HaikuWebSearch
+kanso_port_program(HaikuWebSearch
 )

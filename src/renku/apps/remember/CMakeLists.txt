@@ -1,2 +1,2 @@
-renku_port_program(Remember
+kanso_port_program(Remember
 )

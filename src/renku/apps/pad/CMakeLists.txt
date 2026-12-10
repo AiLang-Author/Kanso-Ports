@@ -1,2 +1,2 @@
-renku_port_program(Pad
+kanso_port_program(Pad
 )
