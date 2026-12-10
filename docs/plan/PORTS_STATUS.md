@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 102 green, 6 yellow, 15 red, 13 not started.
+Counts: 103 green, 6 yellow, 15 red, 12 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -84,6 +84,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | ftppositive | green | haiku-apps | 1000 | A simple graphical FTP client | Linux sockets replace `sin_len` and `SO_NONBLOCK`. The EUC-JP and Shift-JIS encoder add-ons compile and are not in the application. Also provides an add-on. Sources are in `src/renku/apps/ftppositive`. |
 | functionplotter | green | haiku-apps | 1000 | Plots an abitrary number of functions in parameter form | `be/support/List.h` is `<List.h>`. `cout` is `std::cout`. Sources are in `src/renku/apps/functionplotter`. |
 | globe | green | haiku-apps | 100 | A web editor | The app's `ToolBar.h` is included by path, so it is not the kit `BToolBar`. Sources are in `src/renku/apps/globe`, output name `Globe`. |
+| gloom3d | green | haiku-games | 1000 | Port of the Boom3D Quake-like engine to Haiku | No source change. The frame is a `BDirectWindow`. The makefile names the game kit, and no game-kit header is included. Sources are in `src/renku/apps/gloom3d`, output name `Gloom3D`. |
 | haikuwebsearch | green | haiku-apps | 1000 | A search application | The search button runs `xdg-open` on the query URL. Sources are in `src/renku/apps/haikuwebsearch`. |
 | hdialog | green | haiku-apps | 1000 | Create GUI dialogs from shell scripts | No source change. Sources are in `src/renku/apps/hdialog`, output name `hdialog`. |
 | hexvexed | green | haiku-games | 1000 | A tile puzzle game for Haiku | No source change. Sources are in `src/renku/apps/hexvexed`. |
@@ -162,7 +163,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | amc | not started | media-sound | 1000 | A'dam Music Composer |  |
 | beae | not started | haiku-apps | 300 | A well featured audio editor |  |
 | bic | not started | haiku-apps | 1000 | WYSIWYG GUI designer |  |
-| gloom3d | not started | haiku-games | 1000 | Port of the Boom3D Quake-like engine to Haiku |  |
 | internalmidi | not started | haiku-apps | 1000 | A MIDI node creator |  |
 | mev | not started | haiku-apps | 1000 | A MIDI/music sequencer |  |
 | midikeyboard | not started | haiku-apps | 1000 | An on-screen MIDI Keyboard |  |
