@@ -1,6 +1,6 @@
 # RenkuPorts status
 
-Living list for the easy Haiku-native ports. 159 ports.
+Living list for the easy Haiku-native ports. 161 ports.
 The opening set required only `haiku`, `makefile_engine`, and no patches.
 The later rows are other apps that require only `haiku`.
 The VFS work is handed off and is not tracked here.
@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 128 green, 6 yellow, 15 red, 10 not started.
+Counts: 130 green, 6 yellow, 15 red, 10 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -104,6 +104,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | imagetoicon | green | haiku-misc | 1000 | Tracker add-on which creates BeOS style bitmap icons from images | No source change. Also provides an add-on. Sources are in `src/renku/apps/imagetoicon`, output name `ImageToIcon`. |
 | jammin | green | haiku-apps | 1000 | The Jamfile Administrator | `iostream.h` is `<iostream>`. Default arguments stay on the declarations. Sources are in `src/renku/apps/jammin`. |
 | joystickutilizer | green | haiku-apps | 1000 | Converts joystick signals to keyboard events | The application and the input device compile. `BJoystick` reads evdev and names the sticks `joystick1` onward. Also provides an add-on. Sources are in `src/renku/apps/joystickutilizer`. |
+| kansodepot | green | haiku-apps | 1000 | Package manager, renamed from HaikuDepot | The visible name is KansoDepot. Requests still go to `https://depot.haiku-os.org`. Install and uninstall return `B_NOT_SUPPORTED` and say "not yet". Dump-export models are generated from the depot JSON schemas. The solver windows are the package server's ProblemWindow and ResultWindow. A bearer token is stored as the authentication password. Sources are in `src/renku/apps/kansodepot`, output name `KansoDepot`. |
 | keycursor | green | haiku-apps | 1000 | Control your mouse with the keyboard | The preflet and the add-on compile. The preflet is built with `I_AM_THE_PREFLET`. The old `add-ons/input_server` headers are the public input-server headers. Also provides an add-on. Sources are in `src/renku/apps/keycursor`. |
 | keymapswitcher | green | haiku-apps | 1000 | An easy to use Keymap Switcher | The preference and the filter compile. Sources are in `src/renku/apps/keymapswitcher`. |
 | lockworkstation | green | haiku-apps | 1000 | Lock your Haiku workstation | The application and the preflet compile. `KernelKit.h` in this directory includes `OS.h` and `image.h`. The preflet output name is `LockWorkstationPreflet`. Sources are in `src/renku/apps/lockworkstation`. |
@@ -151,6 +152,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | toner | green | haiku-apps | 1000 | A tone generator | No source change. `TonePlayer` is a `BSoundPlayer`. Sources are in `src/renku/apps/toner`. |
 | trackrunner | green | haiku-apps | 1000 | A Tracker addon which runs commands and scripts on selected files | `private/shared/ToolBar.h` is `<ToolBar.h>`. `private/shared/CommandPipe.h` is `<CommandPipe.h>`. `private/tracker/IconMenuItem.h` is `<IconMenuItem.h>`. `BUrl` takes the encode flag. Also provides an add-on. Sources are in `src/renku/apps/trackrunner`, output name `TrackRunner`. |
 | transplus | green | haiku-apps | 1000 | Extension to the data-stream translation kit | `__declspec(dllexport)` was removed from `TranslatorWP`. `TransWP.cp` is built as `TransWP.cpp`. The output name is `libtransplus`. Sources are in `src/renku/apps/transplus`. |
+| trax | green | haiku-apps | 1000 | Find files by name and location | FastTraX and TraX, plus each Tracker add-on. GNU regex names need `_GNU_SOURCE`. Creation time is the `statx` birth time, and a filesystem that does not report one does not match. `B_NOT_ALLOWED` is the same value as `B_ERROR`. Sources are in `src/renku/apps/trax`, output names `FastTraX` and `TraX`. |
 | unicode_input_method | green | haiku-misc | 1000 | Unicode input method for Haiku | The input method compiles. Sources are in `src/renku/apps/unicode_input_method`. |
 | universalscroller | green | haiku-misc | 1000 | Enhanced input methods for BeOS and Haiku | The preferences application and the filter compile. `be/support/TypeConstants.h` is `<TypeConstants.h>`. Sources are in `src/renku/apps/universalscroller`. |
 | vcardpeople | green | haiku-misc | 1000 | Utilities to convert between VCard and BeOS 'Person' files | Two programs, `people2vcard` and `vcard2people`. Sources are in `src/renku/apps/vcardpeople`. |
