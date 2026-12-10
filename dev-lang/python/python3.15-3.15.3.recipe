@@ -80,7 +80,7 @@ PROVIDES="
 	lib:libpython$pyShortVer$secondaryArchSuffix = 1.0
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:file
 	lib:libbz2$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
@@ -99,7 +99,7 @@ REQUIRES="
 	lib:libzstd$secondaryArchSuffix
 	"
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libedit$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix

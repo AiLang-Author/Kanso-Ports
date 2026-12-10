@@ -19,12 +19,12 @@ PROVIDES="
 	app:Cherry_Blossom = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libtag
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libtag
 	"
 BUILD_PREREQUIRES="

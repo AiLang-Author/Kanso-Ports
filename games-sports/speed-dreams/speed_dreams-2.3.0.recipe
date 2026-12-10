@@ -19,7 +19,7 @@ PROVIDES="
 	speed_dreams$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libenet$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
@@ -34,7 +34,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libenet$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix

@@ -19,7 +19,7 @@ PROVIDES="
 	app:Puri$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:stockfish
 	lib:lib3ds$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
@@ -28,7 +28,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:lib3ds$secondaryArchSuffix
 	devel:libgl$secondaryArchSuffix
 	devel:libglu$secondaryArchSuffix

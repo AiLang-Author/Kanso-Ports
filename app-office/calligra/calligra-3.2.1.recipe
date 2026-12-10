@@ -62,7 +62,7 @@ PROVIDES="
 	lib:libwordsprivate$secondaryArchSuffix = $libVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libboost_system$secondaryArchSuffix
 	lib:libetonyek_0.1$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
@@ -150,7 +150,7 @@ REQUIRES_okular_plugins="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	poppler23${secondaryArchSuffix}_devel
 	poppler23${secondaryArchSuffix}_qt5_devel

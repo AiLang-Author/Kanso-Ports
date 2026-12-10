@@ -24,11 +24,11 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libmupdf$secondaryArchSuffix >= 1.20
 	devel:libfreetype$secondaryArchSuffix
 	swig$secondaryArchSuffix
@@ -52,7 +52,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 			\""
 	fi
 	eval "REQUIRES_$pythonPackage=\"
-		haiku
+		kanso
 		cmd:python$pythonVersion
 		lib:libmupdf$secondaryArchSuffix
 		lib:libfreetype$secondaryArchSuffix

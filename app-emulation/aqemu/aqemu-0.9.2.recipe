@@ -22,7 +22,7 @@ PROVIDES="
 	app:AQEMU$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	qemu$secondaryArchSuffix
 	lib:libdbus_1$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -35,7 +35,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libdbus_1$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix
 	devel:libQt5Gui$secondaryArchSuffix

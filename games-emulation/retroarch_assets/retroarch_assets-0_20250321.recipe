@@ -17,7 +17,7 @@ PROVIDES="
 	retroarch_assets = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 INSTALL()

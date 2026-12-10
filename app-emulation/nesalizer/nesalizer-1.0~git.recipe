@@ -19,13 +19,13 @@ PROVIDES="
 	app:Nesalizer
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
 	lib:libsdl2_2.0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libexecinfo$secondaryArchSuffix
 	devel:libsdl2_2.0$secondaryArchSuffix
 	"

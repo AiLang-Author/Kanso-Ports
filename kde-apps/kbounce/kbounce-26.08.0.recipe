@@ -19,7 +19,7 @@ PROVIDES="
 	app:KBounce = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKDEGames6$secondaryArchSuffix
 	# KF6
@@ -50,7 +50,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libKDEGames6$secondaryArchSuffix
 	# KF6

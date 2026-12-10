@@ -19,7 +19,7 @@ PROVIDES="
 #	lib:libkwalletbackend5$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgcrypt$secondaryArchSuffix
 	lib:libgpgmepp$secondaryArchSuffix
 	lib:libKF5Auth$secondaryArchSuffix
@@ -53,7 +53,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libgcrypt$secondaryArchSuffix
 	devel:libgpgmepp$secondaryArchSuffix

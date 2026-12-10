@@ -23,7 +23,7 @@ PROVIDES="
 	app:QMPlay2$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku${secondaryArchSuffix}
+	kanso${secondaryArchSuffix}
 	qt6_tools${secondaryArchSuffix}
 	cmd:yt_dlp
 #	lib:libass$secondaryArchSuffix
@@ -52,7 +52,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 #	devel:libass$secondaryArchSuffix
 	devel:libavcodec$secondaryArchSuffix >= 60

@@ -20,7 +20,7 @@ PROVIDES="
 	lib:libKF5Codecs$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	"
 
@@ -33,7 +33,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libQt5Core$secondaryArchSuffix
 	"

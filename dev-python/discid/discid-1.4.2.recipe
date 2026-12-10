@@ -18,7 +18,7 @@ if [ $effectiveTargetArchitecture = x86_gcc2 ]; then
 		"
 else
 	REQUIRES="
-		haiku
+		kanso
 		lib:libdiscid
 		"
 fi

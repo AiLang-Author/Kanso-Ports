@@ -24,7 +24,7 @@ PROVIDES="
 	# lib:PolyKit$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgme$secondaryArchSuffix
 	lib:libsanta$secondaryArchSuffix
 	"
@@ -37,7 +37,7 @@ if [ "$targetArchitecture" = x86_gcc2 ]; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libgme$secondaryArchSuffix
 	devel:libsanta$secondaryArchSuffix
 	"

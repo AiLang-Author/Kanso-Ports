@@ -21,7 +21,7 @@ PROVIDES="
 	lib:purple_discord$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgcrypt$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libjson_glib_1.0$secondaryArchSuffix
@@ -33,7 +33,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libgcrypt$secondaryArchSuffix
 	devel:libglib_2.0$secondaryArchSuffix
 	devel:libjson_glib_1.0$secondaryArchSuffix

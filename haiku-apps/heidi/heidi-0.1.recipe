@@ -21,12 +21,12 @@ PROVIDES="
 	app:Heidi = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libscintilla$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libscintilla$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

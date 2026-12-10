@@ -51,7 +51,7 @@ PROVIDES="
 	cmd:transmission_show$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libdht$secondaryArchSuffix
@@ -70,7 +70,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libdht$secondaryArchSuffix
 	devel:libevent_2.1$secondaryArchSuffix

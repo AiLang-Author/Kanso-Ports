@@ -40,14 +40,14 @@ PROVIDES="
 	cmd:openjkded$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
 	lib:libsdl2_2.0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libgl$secondaryArchSuffix
 	devel:libintl$secondaryArchSuffix
 	devel:libsdl2_2.0$secondaryArchSuffix

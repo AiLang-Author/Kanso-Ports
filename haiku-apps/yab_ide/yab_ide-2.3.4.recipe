@@ -25,7 +25,7 @@ PROVIDES="
 	app:yab_IDE = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	#yab_buildfactory
 	yab_documentation
 	yab

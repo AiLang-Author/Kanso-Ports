@@ -19,11 +19,11 @@ PROVIDES="
 	app:ImageToIcon
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	jamfile_engine
 	"
 BUILD_PREREQUIRES="

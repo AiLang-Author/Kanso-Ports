@@ -17,13 +17,13 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:gdb
 	cmd:python3.10
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:python3.10

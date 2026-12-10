@@ -15,7 +15,7 @@ PROVIDES="
 	cmd:fennel = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lua
 	"
 

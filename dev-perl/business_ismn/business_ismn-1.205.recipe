@@ -14,13 +14,13 @@ PROVIDES="
 	business_ismn = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	tie_cycle
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

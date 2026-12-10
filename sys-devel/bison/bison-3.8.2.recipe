@@ -27,12 +27,12 @@ PROVIDES="
 	devel:liby$secondaryArchSuffix = $portVersion compat >= 2
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:m4
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:awk

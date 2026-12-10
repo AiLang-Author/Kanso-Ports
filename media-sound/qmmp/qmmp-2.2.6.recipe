@@ -28,7 +28,7 @@ PROVIDES="
 	lib:libqmmpui$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libarchive$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
@@ -87,7 +87,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libarchive$secondaryArchSuffix
 	devel:libavcodec$secondaryArchSuffix >= 60

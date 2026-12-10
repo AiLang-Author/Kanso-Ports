@@ -22,14 +22,14 @@ PROVIDES="
 	app:OpenTyrian
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	opentyrian_data
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_net_1.2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libSDL$secondaryArchSuffix
 	devel:libSDL_net$secondaryArchSuffix
 	"

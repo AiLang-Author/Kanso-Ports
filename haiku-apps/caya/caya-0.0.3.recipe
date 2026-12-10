@@ -18,14 +18,14 @@ PROVIDES="
 	app:Caya
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libexpat
 	lib:libssl
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libexpat
 	devel:libssl
 	devel:libz

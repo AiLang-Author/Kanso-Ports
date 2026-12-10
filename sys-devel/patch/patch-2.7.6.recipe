@@ -21,7 +21,7 @@ PROVIDES="
 	cmd:patch = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 if [ -n "$secondaryArchSuffix" ]; then
 CONFLICTS="
@@ -33,7 +33,7 @@ REPLACES="
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:awk

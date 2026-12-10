@@ -19,7 +19,7 @@ PROVIDES="
 	lib:libKF5KrossUi$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libKF5Auth$secondaryArchSuffix
 	lib:libKF5Bookmarks$secondaryArchSuffix
 	lib:libKF5Codecs$secondaryArchSuffix
@@ -60,7 +60,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libKF5Auth$secondaryArchSuffix == $portVersion
 	devel:libKF5Bookmarks$secondaryArchSuffix == $portVersion

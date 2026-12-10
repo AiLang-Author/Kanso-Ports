@@ -28,7 +28,7 @@ PROVIDES="
 	lib:libtvision$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libncursesw$secondaryArchSuffix
 	"
 
@@ -52,7 +52,7 @@ REQUIRES_tools="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 #	devel:libgtest$secondaryArchSuffix # only needed if using -DTV_BUILD_TESTS=YES in BUILD below
 	devel:libncursesw$secondaryArchSuffix
 	"

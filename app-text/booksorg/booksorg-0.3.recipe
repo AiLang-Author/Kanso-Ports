@@ -24,7 +24,7 @@ PROVIDES="
 	app:BooksOrg = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libpoppler$secondaryArchSuffix
 	lib:libpoppler_qt5$secondaryArchSuffix
@@ -38,7 +38,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	poppler24${secondaryArchSuffix}_qt5_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libpoppler$secondaryArchSuffix >= 144

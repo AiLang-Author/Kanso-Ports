@@ -22,7 +22,7 @@ PROVIDES="
 	android_file_transfer$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	userland_fs
 	lib:libcrypto$secondaryArchSuffix
 	"
@@ -32,7 +32,7 @@ PROVIDES_qt="
 	app:AndroidFileTransfer = $portVersion
 	"
 REQUIRES_qt="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	lib:libQt5Gui$secondaryArchSuffix
@@ -40,7 +40,7 @@ REQUIRES_qt="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	userland_fs
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libQt5Core$secondaryArchSuffix

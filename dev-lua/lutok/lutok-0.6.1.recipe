@@ -34,7 +34,7 @@ PROVIDES="
 	lib:liblutok$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:liblua$secondaryArchSuffix
 	"
 
@@ -48,7 +48,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:liblua$secondaryArchSuffix >= 5.4
 	devel:libatf_c++$secondaryArchSuffix
 	"

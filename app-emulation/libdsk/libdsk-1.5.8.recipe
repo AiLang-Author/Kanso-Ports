@@ -29,7 +29,7 @@ PROVIDES="
 	lib:libdsk$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -59,7 +59,7 @@ if [ -z "$secondaryArchSuffix" ]; then
 		"
 	REQUIRES_tools="
 		libdsk == $portVersion base
-		haiku
+		kanso
 		lib:libbz2
 		lib:libdsk
 		lib:libz
@@ -67,7 +67,7 @@ if [ -z "$secondaryArchSuffix" ]; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"

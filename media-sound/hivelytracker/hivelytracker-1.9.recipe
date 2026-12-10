@@ -22,7 +22,7 @@ PROVIDES="
 	app:HivelyTracker = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	dejavu
 	lib:libfreetype
 	lib:libSDL_1.2
@@ -32,7 +32,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libfreetype
 	devel:libSDL_1.2
 	devel:libSDL_image_1.2

@@ -23,7 +23,7 @@ PROVIDES="
 	app:TrenchBroom
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libassimp$secondaryArchSuffix
 	lib:libcatch2$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
@@ -40,7 +40,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libassimp$secondaryArchSuffix
 	devel:libcatch2$secondaryArchSuffix
 	devel:libexecinfo$secondaryArchSuffix

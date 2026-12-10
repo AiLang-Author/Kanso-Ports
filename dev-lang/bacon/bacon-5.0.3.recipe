@@ -30,13 +30,13 @@ PROVIDES="
 	cmd:bacongui_fltk$commandSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libfltk$secondaryArchSuffix
 	lib:libfltk_images$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libfltk$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

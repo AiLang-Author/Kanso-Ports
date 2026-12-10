@@ -29,11 +29,11 @@ PROVIDES="
 	cmd:jam = $portVersion compat >= 2.5
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:bison

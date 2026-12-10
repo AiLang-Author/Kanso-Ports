@@ -42,7 +42,7 @@ PROVIDES="
 	lib:libguile_srfi_srfi_60_v_2$secondaryArchSuffix = 2.0.2 compat >= 2
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libffi$secondaryArchSuffix
 	lib:libgc$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
@@ -61,7 +61,7 @@ PROVIDES_tools="
 	cmd:guile_tools$commandSuffix = $portVersion
 	"
 REQUIRES_tools="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	guile1$secondaryArchSuffix == $portVersion base
 	lib:libgmp$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
@@ -83,7 +83,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libffi$secondaryArchSuffix
 	devel:libgc$secondaryArchSuffix
 	devel:libgmp$secondaryArchSuffix

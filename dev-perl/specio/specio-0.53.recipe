@@ -21,7 +21,7 @@ PROVIDES="
 	specio = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	clone
 	clone_pp
 	devel_stacktrace
@@ -39,7 +39,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

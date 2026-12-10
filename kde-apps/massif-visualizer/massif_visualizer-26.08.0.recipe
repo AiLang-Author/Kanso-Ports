@@ -19,7 +19,7 @@ PROVIDES="
 	app:MassifVisualizer = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKChart6$secondaryArchSuffix
 	# KF6
@@ -47,7 +47,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libKChart6$secondaryArchSuffix
 	devel:libkgraphviewer$secondaryArchSuffix
 	# KF6

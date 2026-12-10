@@ -17,11 +17,11 @@ PROVIDES="
 	addon:screen_keyboard
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

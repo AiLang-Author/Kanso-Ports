@@ -22,7 +22,7 @@ PROVIDES="
 	lib:libKF5KHtml$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libgif$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
@@ -77,7 +77,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libgif$secondaryArchSuffix

@@ -20,13 +20,13 @@ PROVIDES="
 	config_autoconf = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	capture_tiny
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make
@@ -38,7 +38,7 @@ TEST_REQUIRES="
 	"
 if [ "$targetArchitecture" = x86_gcc2 ]; then
 	TEST_REQUIRES+="
-		haiku_x86_devel
+		kanso_x86_devel
 		cmd:gcc_x86
 		"
 else

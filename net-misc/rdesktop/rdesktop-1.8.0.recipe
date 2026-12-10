@@ -23,13 +23,13 @@ PROVIDES="
 	cmd:rdesktop = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libcrypto
 	lib:libssl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libssl
 	"
 BUILD_PREREQUIRES="

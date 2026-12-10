@@ -19,7 +19,7 @@ PROVIDES="
 	datetime_format_builder = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	datetime
 	datetime_format_strptime
 	params_validate
@@ -27,7 +27,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

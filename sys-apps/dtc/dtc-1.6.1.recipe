@@ -28,7 +28,7 @@ PROVIDES="
 	lib:libfdt_$portVersion$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libyaml_0$secondaryArchSuffix
 	"
 
@@ -44,7 +44,7 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	dtc$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libyaml_0$secondaryArchSuffix
 	"
 
@@ -58,7 +58,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libyaml_0$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

@@ -22,7 +22,7 @@ PROVIDES="
 	lib:libsockhop = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libz
 	"
 
@@ -31,12 +31,12 @@ PROVIDES_devel="
 	devel:libsockhop = $portVersion
 	"
 REQUIRES_devel="
-	haiku_devel
+	kanso_devel
 	sockhop == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libz
 	"
 BUILD_PREREQUIRES="

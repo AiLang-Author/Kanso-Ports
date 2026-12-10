@@ -21,7 +21,7 @@ PROVIDES="
 	app:blobwars = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libintl
 	lib:libSDL2_2.0
 	lib:libSDL2_image_2.0
@@ -32,7 +32,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libintl
 	devel:libSDL2_2.0
 	devel:libSDL2_image_2.0

@@ -38,7 +38,7 @@ PROVIDES="
 	lib:libkgraphviewer$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	devel:libboost_thread$secondaryArchSuffix
 	lib:libcdt$secondaryArchSuffix
 	lib:libcgraph$secondaryArchSuffix
@@ -77,7 +77,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_thread$secondaryArchSuffix >= 1.90.0
 	devel:libgvc$secondaryArchSuffix
 	# KF6

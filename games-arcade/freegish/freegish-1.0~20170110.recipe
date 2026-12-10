@@ -20,7 +20,7 @@ PROVIDES="
 	app:FreeGish = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libGL
 	lib:libogg
 	lib:libopenal
@@ -31,7 +31,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libogg
 	devel:libopenal
 	devel:libpng16

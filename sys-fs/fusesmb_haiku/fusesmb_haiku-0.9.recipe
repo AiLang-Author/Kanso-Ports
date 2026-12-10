@@ -30,14 +30,14 @@ PROVIDES="
 	cmd:"fusesmb_control.sh"
 	"
 REQUIRES="
-	haiku
+	kanso
 	samba
 	userland_fs
 	"
 
 BUILD_REQUIRES="
-	haiku
-	haiku_devel
+	kanso
+	kanso_devel
 	samba_devel
 	userland_fs
 	"

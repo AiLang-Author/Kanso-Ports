@@ -19,11 +19,11 @@ PROVIDES="
 	cryptography$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libffi$secondaryArchSuffix
 	devel:libssl$secondaryArchSuffix >= 3
@@ -50,7 +50,7 @@ for i in "${!PYTHON_VERSIONS[@]}"; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		haiku$secondaryArchSuffix
+		kanso$secondaryArchSuffix
 		asn1crypto_$pythonPackage
 		cffi_$pythonPackage
 		idna_$pythonPackage

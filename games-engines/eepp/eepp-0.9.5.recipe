@@ -19,7 +19,7 @@ PROVIDES="
 	lib:libeepp_debug$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libopenal$secondaryArchSuffix
 	lib:libsdl2_2.0$secondaryArchSuffix
@@ -37,7 +37,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libgl$secondaryArchSuffix
 	devel:libopenal$secondaryArchSuffix
 	devel:libsdl2_2.0$secondaryArchSuffix

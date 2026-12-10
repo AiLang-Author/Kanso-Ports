@@ -21,11 +21,11 @@ PROVIDES="
 	app:batchrename= $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libicuuc
 	"
 BUILD_PREREQUIRES="

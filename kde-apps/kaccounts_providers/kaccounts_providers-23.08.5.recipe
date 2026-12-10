@@ -20,7 +20,7 @@ PROVIDES="
 	kaccounts_providers$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libkaccounts$secondaryArchSuffix
 	lib:libaccounts_qt5$secondaryArchSuffix
 	lib:libsignon_qt5$secondaryArchSuffix
@@ -44,7 +44,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libkaccounts$secondaryArchSuffix
 	devel:libaccounts_qt5$secondaryArchSuffix
 	devel:libsignon_qt5$secondaryArchSuffix

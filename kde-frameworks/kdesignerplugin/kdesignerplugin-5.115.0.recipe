@@ -18,7 +18,7 @@ PROVIDES="
 	cmd:kgendesignerplugin$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libKF5Auth$secondaryArchSuffix
 	lib:libKF5Completion$secondaryArchSuffix
 	lib:libKF5ConfigCore$secondaryArchSuffix
@@ -45,7 +45,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libKF5Auth$secondaryArchSuffix == $portVersion
 	devel:libkf5completion$secondaryArchSuffix == $portVersion

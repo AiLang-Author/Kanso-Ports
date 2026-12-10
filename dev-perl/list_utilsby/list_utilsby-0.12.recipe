@@ -19,12 +19,12 @@ PROVIDES="
 	list_utilsby = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	module_build
 	"
 BUILD_PREREQUIRES="

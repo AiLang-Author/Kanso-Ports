@@ -27,7 +27,7 @@ PROVIDES="
 	games_frozenbubble = $portVersion # this is the perl module name
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
@@ -40,7 +40,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libglib_2.0$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix
 	devel:libintl$secondaryArchSuffix

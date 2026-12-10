@@ -22,7 +22,7 @@ PROVIDES="
 	lib:libKF5Su$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libKF5ConfigCore$secondaryArchSuffix
 	lib:libKF5CoreAddons$secondaryArchSuffix
 	lib:libKF5I18n$secondaryArchSuffix
@@ -39,7 +39,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libKF5ConfigCore$secondaryArchSuffix == $portVersion
 	devel:libKF5CoreAddons$secondaryArchSuffix == $portVersion

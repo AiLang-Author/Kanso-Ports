@@ -39,7 +39,7 @@ PROVIDES="
 	lib:libRecast$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 #	lib:libGL$secondaryArchSuffix
 #	lib:libSDL2_2.0$secondaryArchSuffix
 	"
@@ -57,7 +57,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	# required for the demo application
 #	devel:libGL$secondaryArchSuffix
 #	devel:libSDL2_2.0$secondaryArchSuffix

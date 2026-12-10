@@ -29,7 +29,7 @@ PROVIDES="
 	app:DconfEditor = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libdconf$secondaryArchSuffix
 	lib:libgtk_3$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
@@ -42,7 +42,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libdconf$secondaryArchSuffix
 	devel:libgtk_3$secondaryArchSuffix
 	devel:libglib_2.0$secondaryArchSuffix

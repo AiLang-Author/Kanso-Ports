@@ -18,7 +18,7 @@ PROVIDES="
 	lib:libie$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -30,7 +30,7 @@ REQUIRES_devel="
 	"
 
 BUILD_PREREQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	makefile_engine
 	cmd:gcc$secondaryArchSuffix
 	cmd:make

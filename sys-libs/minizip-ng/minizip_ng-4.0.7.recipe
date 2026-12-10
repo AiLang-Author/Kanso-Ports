@@ -20,7 +20,7 @@ PROVIDES="
 	lib:libminizip_ng$secondaryArchSuffix = $libVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -39,7 +39,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix
 	devel:liblzma$secondaryArchSuffix

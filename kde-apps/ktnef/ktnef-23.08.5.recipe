@@ -19,7 +19,7 @@ PROVIDES="
 	lib:libKPim5Tnef$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	# KF5
 	lib:libKF5CalendarCore$secondaryArchSuffix
 	lib:libKF5Contacts$secondaryArchSuffix
@@ -42,7 +42,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	# KF5
 	extra_cmake_modules$secondaryArchSuffix >= 5.115.0
 	devel:libKF5CalendarCore$secondaryArchSuffix

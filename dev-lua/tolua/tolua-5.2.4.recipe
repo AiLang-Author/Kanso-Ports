@@ -27,7 +27,7 @@ PROVIDES="
 	lib:libtolua$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:liblua$secondaryArchSuffix
 	"
 
@@ -40,7 +40,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:liblua$secondaryArchSuffix >= 5.3
 	"
 BUILD_PREREQUIRES="

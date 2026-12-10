@@ -24,7 +24,7 @@ PROVIDES="
 	lwp_protocol_https = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	io_socket_ssl
 	libwww_perl
 	net_http
@@ -32,7 +32,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

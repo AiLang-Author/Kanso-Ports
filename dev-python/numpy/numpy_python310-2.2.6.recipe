@@ -34,7 +34,7 @@ if [ $targetArchitecture = "x86_gcc2" ]; then
 fi
 
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:python$pythonVersion
 	lib:libopenblas$secondaryArchSuffix
 	"
@@ -45,7 +45,7 @@ if [ -n "$secondaryArchSuffix" ]; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libopenblas$secondaryArchSuffix
 	build_$pythonPackage
 	installer_$pythonPackage

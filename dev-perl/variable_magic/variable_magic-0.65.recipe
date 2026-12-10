@@ -23,12 +23,12 @@ if [ -n "$secondaryArchSuffix" ]; then
 		"
 fi
 REQUIRES="
-	haiku
+	kanso
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix

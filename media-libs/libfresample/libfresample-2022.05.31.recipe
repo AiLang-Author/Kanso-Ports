@@ -19,7 +19,7 @@ PROVIDES="
 	lib:libfresample$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -27,12 +27,12 @@ PROVIDES_devel="
 	devel:libfresample$secondaryArchSuffix
 	"
 REQUIRES_devel="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	libfresample$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:aclocal

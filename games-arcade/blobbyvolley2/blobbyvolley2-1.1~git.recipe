@@ -30,14 +30,14 @@ PROVIDES="
 	cmd:blobby_server
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libphysfs$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_system$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libphysfs$secondaryArchSuffix

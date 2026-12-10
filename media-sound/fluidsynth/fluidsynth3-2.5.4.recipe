@@ -34,7 +34,7 @@ PROVIDES="
 	lib:libfluidsynth$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libgthread_2.0$secondaryArchSuffix
 	lib:libgomp$secondaryArchSuffix
@@ -68,7 +68,7 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	fluidsynth3$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libSDL3$secondaryArchSuffix
 	"
@@ -77,7 +77,7 @@ CONFLICTS_tools="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	ladspa_sdk${secondaryArchSuffix}_devel
 	devel:libFLAC$secondaryArchSuffix
 	devel:libglib_2.0$secondaryArchSuffix

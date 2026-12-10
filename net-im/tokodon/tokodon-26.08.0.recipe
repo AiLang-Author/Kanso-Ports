@@ -17,7 +17,7 @@ PROVIDES="
 	app:Tokodon = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libopenal$secondaryArchSuffix
 	lib:libQCoro6Core$secondaryArchSuffix
@@ -57,7 +57,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libQCoro6Core$secondaryArchSuffix
 	devel:libQt6Keychain$secondaryArchSuffix
 	# KF6

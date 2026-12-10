@@ -25,7 +25,7 @@ PROVIDES="
 	add_on:EXRTranslator$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 if [ "$effectiveTargetArchitecture" = x86_gcc2 ]; then
 	REQUIRES+="
@@ -45,7 +45,7 @@ else
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 if [ "$effectiveTargetArchitecture" = x86_gcc2 ]; then
 	BUILD_REQUIRES+="

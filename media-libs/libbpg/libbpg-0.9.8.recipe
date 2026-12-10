@@ -19,7 +19,7 @@ PROVIDES="
 	cmd:bpgenc$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
 	lib:libpng16$secondaryArchSuffix
 	"
@@ -43,13 +43,13 @@ PROVIDES_tools="
 	cmd:bpgview$secondaryArchSuffix
 	"
 REQUIRES_tools="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_image_1.2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libjpeg$secondaryArchSuffix
 	devel:libpng16$secondaryArchSuffix
 	devel:libSDL_1.2$secondaryArchSuffix

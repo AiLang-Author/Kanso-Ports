@@ -17,7 +17,7 @@ PROVIDES="
 	markdownpart_kf6$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
 	lib:libKF6ColorScheme$secondaryArchSuffix
@@ -42,7 +42,7 @@ REPLACES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libKF6I18n$secondaryArchSuffix

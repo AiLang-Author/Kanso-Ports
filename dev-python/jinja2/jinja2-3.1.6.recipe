@@ -15,14 +15,14 @@ PROVIDES="
 	$portBaseName = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 REPLACES="
 	jinja
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 
 PYTHON_VERSIONS=(3.10 3.14)
@@ -47,7 +47,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		haiku
+		kanso
 		markupsafe_$pythonPackage
 		cmd:python$pythonVersion
 		\""

@@ -20,7 +20,7 @@ PROVIDES="
 	app:Kanagram = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKEduVocDocument$secondaryArchSuffix
 	# KF6
@@ -47,7 +47,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libKEduVocDocument$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

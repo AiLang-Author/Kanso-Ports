@@ -21,12 +21,12 @@ PROVIDES="
 	app:3DMov = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libgl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libgl
 	"
 BUILD_PREREQUIRES="

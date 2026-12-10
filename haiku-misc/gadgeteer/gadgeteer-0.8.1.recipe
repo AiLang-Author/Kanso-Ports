@@ -21,12 +21,12 @@ PROVIDES="
 	cmd:gadgeteer = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libyaml_0
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libyaml_0
 	"
 BUILD_PREREQUIRES="

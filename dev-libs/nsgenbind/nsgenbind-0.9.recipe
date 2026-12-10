@@ -16,11 +16,11 @@ PROVIDES="
 	cmd:nsgenbind = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	netsurf_buildsystem >= 1.10
 	"
 BUILD_PREREQUIRES="

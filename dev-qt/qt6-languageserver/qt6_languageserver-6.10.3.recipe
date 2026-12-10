@@ -23,12 +23,12 @@ PROVIDES="
 	devel:libQt6LanguageServer$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix == $portVersion
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libQt6Core$secondaryArchSuffix == $portVersion
 	"
 BUILD_PREREQUIRES="

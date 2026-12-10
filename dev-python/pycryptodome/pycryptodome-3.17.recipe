@@ -27,11 +27,11 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libgmp$secondaryArchSuffix
 	"
 
@@ -49,7 +49,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 			\""
 	fi
 	eval "REQUIRES_$pythonPackage=\"
-		haiku$secondaryArchSuffix
+		kanso$secondaryArchSuffix
 		lib:libgmp$secondaryArchSuffix
 		cmd:python$pythonVersion
 		\""

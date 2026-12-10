@@ -22,12 +22,12 @@ PROVIDES="
 	app:WhisperBeNet = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libsanta
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libsanta
 	"
 BUILD_PREREQUIRES="

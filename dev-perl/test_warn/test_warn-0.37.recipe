@@ -18,13 +18,13 @@ PROVIDES="
 	test_warn = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	sub_uplevel
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

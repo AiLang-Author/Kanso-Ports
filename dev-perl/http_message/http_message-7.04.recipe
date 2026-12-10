@@ -14,7 +14,7 @@ PROVIDES="
 	http_message = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	clone
 	encode_locale
 	http_date
@@ -25,7 +25,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

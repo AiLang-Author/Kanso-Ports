@@ -23,7 +23,7 @@ PROVIDES="
 	app:Hexen2
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libmad
 	lib:libogg
 	lib:libSDL_1.2
@@ -31,7 +31,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libmad
 	devel:libogg
 	devel:libSDL_1.2

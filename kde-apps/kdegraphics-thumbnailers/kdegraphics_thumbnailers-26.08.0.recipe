@@ -16,7 +16,7 @@ PROVIDES="
 	kdegraphics_thumbnailers$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libKDcrawQt6$secondaryArchSuffix
 	lib:libKExiv2Qt6$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -37,7 +37,7 @@ REPLACES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libKDcrawQt6$secondaryArchSuffix
 	devel:libKExiv2Qt6$secondaryArchSuffix
 	devel:libQMobipocket6$secondaryArchSuffix

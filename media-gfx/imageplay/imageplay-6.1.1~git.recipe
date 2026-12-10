@@ -29,7 +29,7 @@ PROVIDES="
 	app:imageplay$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libfreeimage$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libgomp$secondaryArchSuffix
@@ -91,7 +91,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libfreeimage$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libjpeg$secondaryArchSuffix

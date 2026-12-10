@@ -22,14 +22,14 @@ PROVIDES="
 	app:Alex4 = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libaldmb_0.9.3
 	lib:liballeg
 	lib:libdumb_0.9.3
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libaldmb_0.9.3
 	devel:liballeg
 	devel:libdumb_0.9.3

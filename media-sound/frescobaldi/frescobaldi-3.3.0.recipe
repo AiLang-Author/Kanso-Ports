@@ -18,7 +18,7 @@ PROVIDES="
 	app:Frescobaldi = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	myspell
 	pyqt5_python310
 	python_ly_python310
@@ -28,7 +28,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	pyqt5_python310
 	python_ly_python310
 	python_poppler_qt5_python310

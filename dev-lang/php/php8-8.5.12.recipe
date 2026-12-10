@@ -40,7 +40,7 @@ PROVIDES="
 	cmd:php_fpm$commandSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
@@ -61,7 +61,7 @@ CONFLICTS="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libcrypto$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix

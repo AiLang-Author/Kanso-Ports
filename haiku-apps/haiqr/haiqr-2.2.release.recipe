@@ -23,7 +23,7 @@ PROVIDES="
 	cmd:haiqr.py
 	"
 REQUIRES="
-	haiku
+	kanso
 	haiku_pyapi_python310
 	pillow_python310
 	qrcode_python310

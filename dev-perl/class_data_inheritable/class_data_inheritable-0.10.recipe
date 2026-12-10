@@ -16,12 +16,12 @@ PROVIDES="
 	class_data_inheritable = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

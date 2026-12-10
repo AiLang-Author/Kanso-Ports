@@ -17,13 +17,13 @@ PROVIDES="
 	cmd:spur64
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libX11
 	lib:libssl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	xlibe_devel
 	devel:libssl
 	"

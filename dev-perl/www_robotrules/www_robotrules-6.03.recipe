@@ -20,13 +20,13 @@ PROVIDES="
 	www_robotrules = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	uri
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

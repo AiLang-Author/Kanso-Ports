@@ -32,11 +32,11 @@ PROVIDES="
 	adwaita_icon_theme_legacy = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gtk_update_icon_cache

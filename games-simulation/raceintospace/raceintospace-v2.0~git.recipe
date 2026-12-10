@@ -29,7 +29,7 @@ PROVIDES="
 	app:raceintospace = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libboost_system$secondaryArchSuffix
 	lib:libjsoncpp$secondaryArchSuffix
 	lib:libphysfs$secondaryArchSuffix
@@ -42,7 +42,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_system$secondaryArchSuffix >= 1.88.0
 	devel:libjsoncpp$secondaryArchSuffix
 	devel:libpng16$secondaryArchSuffix

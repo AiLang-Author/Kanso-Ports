@@ -18,13 +18,13 @@ PROVIDES="
 	app:BePhotoMagic = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libbz2
 	lib:libimagemanip
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libbz2
 	devel:libimagemanip
 	"

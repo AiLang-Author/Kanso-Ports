@@ -26,7 +26,7 @@ PROVIDES="
 	lib:libXcmX11$secondaryArchSuffix = libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libX11$secondaryArchSuffix
 	lib:libXfixes$secondaryArchSuffix
 	lib:libXmu$secondaryArchSuffix
@@ -49,7 +49,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libX11$secondaryArchSuffix
 	devel:libXfixes$secondaryArchSuffix
 	devel:libXmu$secondaryArchSuffix

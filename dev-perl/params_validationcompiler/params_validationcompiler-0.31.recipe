@@ -18,7 +18,7 @@ PROVIDES="
 	params_validationcompiler = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	class_xsaccessor
 	eval_closure
 	exception_class
@@ -26,7 +26,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

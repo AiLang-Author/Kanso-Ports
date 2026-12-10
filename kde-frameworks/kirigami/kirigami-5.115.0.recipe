@@ -21,7 +21,7 @@ PROVIDES="
 	lib:libKF5Kirigami2$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgomp$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	"
@@ -35,7 +35,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libQt5Core$secondaryArchSuffix
 	"

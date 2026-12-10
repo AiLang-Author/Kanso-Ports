@@ -38,12 +38,12 @@ PROVIDES="
 	"
 
 REQUIRES="
-	haiku
+	kanso
 	"
 BUILD_REQUIRES="
 	"
 BUILD_PREREQUIRES="
-	haiku_devel
+	kanso_devel
 	cmd:autoconf
 	cmd:automake
 	cmd:autoreconf

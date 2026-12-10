@@ -20,7 +20,7 @@ PROVIDES="
 	cmd:pencil2d$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:ffmpeg
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -32,7 +32,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libfreetype$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

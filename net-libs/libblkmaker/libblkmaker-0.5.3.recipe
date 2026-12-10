@@ -20,7 +20,7 @@ PROVIDES="
 	lib:libblkmaker_jansson_0.1$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libbase58$secondaryArchSuffix
 	lib:libjansson$secondaryArchSuffix
 	"
@@ -35,7 +35,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbase58$secondaryArchSuffix
 	devel:libjansson$secondaryArchSuffix
 	"

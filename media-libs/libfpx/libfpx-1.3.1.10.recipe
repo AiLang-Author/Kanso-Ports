@@ -17,7 +17,7 @@ PROVIDES="
 	lib:libfpx = 1.0.31 compat >= 1
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 PROVIDES_devel="
@@ -29,7 +29,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:awk

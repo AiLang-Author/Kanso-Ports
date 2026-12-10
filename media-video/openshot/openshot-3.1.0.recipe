@@ -23,7 +23,7 @@ PROVIDES="
 	app:OpenShot$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	httplib2_python310
 	libopenshot_python310
 	pyqt5_python310
@@ -33,7 +33,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	libopenshot_python310
 	pyqt5_python310
 	setuptools_python310

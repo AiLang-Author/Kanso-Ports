@@ -18,14 +18,14 @@ PROVIDES="
 	lib:libloadpng_$libVersion = $libVersion compat >= 1
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:liballeg
 	lib:libpng16
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:liballeg
 	devel:libpng16
 	devel:libz

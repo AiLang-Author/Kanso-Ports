@@ -28,7 +28,7 @@ PROVIDES="
 	lib:libkgetcore$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	sqlite$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -75,7 +75,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_iostreams$secondaryArchSuffix >= 1.90.0
 	devel:libboost_thread$secondaryArchSuffix >= 1.90.0
 	devel:libgpgme$secondaryArchSuffix >= 45

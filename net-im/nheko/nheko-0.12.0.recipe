@@ -20,7 +20,7 @@ PROVIDES="
 	app:Nheko$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcmark$secondaryArchSuffix
 	lib:libcoeurl$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
@@ -55,7 +55,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	lmdbxx
 	devel:libcmark$secondaryArchSuffix
 	devel:libcoeurl$secondaryArchSuffix

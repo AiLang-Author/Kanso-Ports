@@ -38,7 +38,7 @@ PROVIDES="
 	app:Kotatogram
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libabsl_strings$secondaryArchSuffix
 	lib:libabsl_throw_delegate$secondaryArchSuffix
 	lib:libatomic$secondaryArchSuffix
@@ -76,7 +76,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	ffmpeg${secondaryArchSuffix}_devel
 	devel:libabsl_strings$secondaryArchSuffix
 	devel:libabsl_throw_delegate$secondaryArchSuffix

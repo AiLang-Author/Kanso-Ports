@@ -20,7 +20,7 @@ PROVIDES="
 	cmd:firefox= $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libglib_2.0
 	lib:libIDL_2
 	lib:libintl
@@ -42,7 +42,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libglib_2.0
 	devel:libIDL_2
 	devel:libpng16

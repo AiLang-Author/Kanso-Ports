@@ -16,12 +16,12 @@ PROVIDES="
 	add_on:Lava = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libburndevice
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libburndevice
 	"
 BUILD_PREREQUIRES="

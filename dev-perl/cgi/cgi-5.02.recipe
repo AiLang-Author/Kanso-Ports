@@ -23,14 +23,14 @@ PROVIDES="
 	cgi = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	html_parser
 	vendor_perl
 	uri
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -27,7 +27,7 @@ PROVIDES="
 	app:Psi$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:alplay
 	lib:libcrypto$secondaryArchSuffix
 	lib:libgcrypt$secondaryArchSuffix
@@ -46,7 +46,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libgcrypt$secondaryArchSuffix
 	devel:libhunspell_1.7$secondaryArchSuffix

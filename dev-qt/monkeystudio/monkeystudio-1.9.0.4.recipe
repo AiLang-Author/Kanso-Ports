@@ -45,13 +45,13 @@ PROVIDES="
 	app:MonkeyStudio$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libqscintilla2_qt5$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libqscintilla2_qt5$secondaryArchSuffix
 	devel:libqt5Core$secondaryArchSuffix
 	"

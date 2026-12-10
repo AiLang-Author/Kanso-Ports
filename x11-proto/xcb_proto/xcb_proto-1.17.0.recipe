@@ -15,12 +15,12 @@ PROVIDES="
 	devel:xcb_proto = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libxml2
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libxml2
 	devel:util_macros
 	"

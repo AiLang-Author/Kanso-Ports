@@ -19,7 +19,7 @@ PROVIDES="
 	app:CaveExpress = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libatomic$secondaryArchSuffix
 	lib:libbox2d$secondaryArchSuffix
 #	lib:libgtest$secondaryArchSuffix
@@ -35,7 +35,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	glm${secondaryArchSuffix}_devel
 	devel:libbox2d$secondaryArchSuffix
 #	devel:libgtest$secondaryArchSuffix

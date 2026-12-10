@@ -57,7 +57,7 @@ PROVIDES="
 	lib:libMagickWand_7.Q16HDRI$secondaryArchSuffix = $libMagickWandVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libgomp$secondaryArchSuffix
@@ -120,7 +120,7 @@ PROVIDES_doc="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 #	devel:libdjvulibre$secondaryArchSuffix
 #	devel:libfftw3$secondaryArchSuffix

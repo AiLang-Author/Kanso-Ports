@@ -21,7 +21,7 @@ PROVIDES="
 	app:KHangman = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	kdeedu_data$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKEduVocDocument$secondaryArchSuffix
@@ -42,7 +42,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libKEduVocDocument$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

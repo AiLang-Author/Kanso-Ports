@@ -18,12 +18,12 @@ PROVIDES="
 	app:Pogger = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libtinyxml2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libtinyxml2$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

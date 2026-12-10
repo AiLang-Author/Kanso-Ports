@@ -29,7 +29,7 @@ PROVIDES="
 	uqm$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libmikmod$secondaryArchSuffix
 	lib:libogg$secondaryArchSuffix
 	lib:libpng16$secondaryArchSuffix
@@ -40,7 +40,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libmikmod$secondaryArchSuffix
 	devel:libogg$secondaryArchSuffix
 	devel:libpng16$secondaryArchSuffix

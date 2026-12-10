@@ -47,7 +47,7 @@ CONFLICTS="
 	floorp_bin
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libatk_1.0
 	lib:libcairo
 	lib:libcairo_gobject
@@ -70,7 +70,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libdbus_1
 	devel:libdbus_glib_1
 	devel:libevent

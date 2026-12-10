@@ -18,7 +18,7 @@ PROVIDES="
 	datetime_timezone = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	class_singleton
 	module_runtime
 	namespace_autoclean
@@ -29,7 +29,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -25,13 +25,13 @@ PROVIDES="
 	dist_checkconflicts = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	module_runtime
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

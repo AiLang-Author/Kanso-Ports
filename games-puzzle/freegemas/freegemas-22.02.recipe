@@ -23,7 +23,7 @@ PROVIDES="
 	app:Freegemas
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
 	lib:libjsoncpp$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
@@ -33,7 +33,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libintl$secondaryArchSuffix
 	devel:libjsoncpp$secondaryArchSuffix
 	devel:libSDL2_2.0$secondaryArchSuffix

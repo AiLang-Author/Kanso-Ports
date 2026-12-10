@@ -19,7 +19,7 @@ PROVIDES="
 	app:Kubrick = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
 	lib:libKDEGames6$secondaryArchSuffix
@@ -46,7 +46,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix

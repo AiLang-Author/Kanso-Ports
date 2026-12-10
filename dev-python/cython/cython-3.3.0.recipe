@@ -13,7 +13,7 @@ ARCHITECTURES="all !x86_gcc2"
 SECONDARY_ARCHITECTURES="x86"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc$secondaryArchSuffix
@@ -49,7 +49,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		cmd:cythonize$pythonVersion
 		\""
 	eval "REQUIRES_$pythonPackage=\"
-		haiku
+		kanso
 		cmd:python$pythonVersion
 		\""
 

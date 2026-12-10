@@ -31,7 +31,7 @@ PROVIDES="
 	app:QtCreator = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libarchive$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -70,7 +70,7 @@ REQUIRES+="
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libarchive$secondaryArchSuffix
 	devel:libexecinfo$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

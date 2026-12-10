@@ -29,7 +29,7 @@ PROVIDES="
 	lib:libminuetinterfaces$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libfluidsynth$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKDEGames6$secondaryArchSuffix
@@ -81,7 +81,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libfluidsynth$secondaryArchSuffix >= 2
 	devel:libphonon4qt6$secondaryArchSuffix
 	# KF6

@@ -37,7 +37,7 @@ PROVIDES="
 	app:Beam = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libiconv
 	lib:liblayout
 	lib:libpcre
@@ -45,7 +45,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libiconv
 	devel:liblayout >= 1.4.1
 	devel:libpcre >= 1.2.9

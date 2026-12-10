@@ -24,14 +24,14 @@ PROVIDES="
 	xml_sax = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	vendor_perl
 	xml_namespacesupport
 	xml_sax_base
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -33,7 +33,7 @@ PROVIDES="
 	lib:libKF6Mime$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libKF6Codecs$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
 	"
@@ -58,7 +58,7 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libKF6Codecs$secondaryArchSuffix >= $libVersion

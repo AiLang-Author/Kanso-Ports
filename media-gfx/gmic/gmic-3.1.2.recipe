@@ -35,7 +35,7 @@ PROVIDES="
 	lib:libgmic$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libfftw3$secondaryArchSuffix
@@ -68,7 +68,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libavcodec$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix
 	devel:libfftw3$secondaryArchSuffix

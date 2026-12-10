@@ -248,7 +248,7 @@ PROVIDES="
 	devel:libRemarks$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libclang_cpp$secondaryArchSuffix
 	lib:libLLVM_16$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
@@ -397,7 +397,7 @@ PROVIDES_clang="
 	lib:libclang_cpp$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES_clang="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libLLVM_16$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -451,7 +451,7 @@ PROVIDES_lld="
 	devel:liblldWasm$secondaryArchSuffix = $portVersion
 	"
 REQUIRES_lld="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libLLVM_16$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -463,7 +463,7 @@ PROVIDES_libs="
 	lib:libRemarks$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES_libs="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
@@ -495,7 +495,7 @@ PROVIDES_libunwind="
 	lib:libunwind$secondaryArchSuffix = $libunwindLibVersion compat >= $libunwindSoVersion
 	"
 REQUIRES_libunwind="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 SUMMARY_libunwind_devel="Headers and static libraries for LLVM Unwinder - libunwind"
@@ -515,11 +515,11 @@ PROVIDES_libunwind_devel="
 	"
 REQUIRES_libunwind_devel="
 	llvm16${secondaryArchSuffix}_libunwind == $portVersion base
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libz$secondaryArchSuffix
 	setuptools_python310
 	"

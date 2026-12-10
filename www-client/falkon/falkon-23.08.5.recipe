@@ -23,7 +23,7 @@ PROVIDES="
 	app:Falkon$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix >= 3
 #	lib:libintl$secondaryArchSuffix
 	lib:libKF5Archive$secondaryArchSuffix
@@ -48,7 +48,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 #	devel:libintl$secondaryArchSuffix
 	devel:libssl$secondaryArchSuffix >= 3
 	# KF5

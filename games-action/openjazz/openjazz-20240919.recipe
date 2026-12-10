@@ -20,7 +20,7 @@ PROVIDES="
 	app:OpenJazz = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 #	lib:libxmp
 	lib:libmodplug$secondaryArchSuffix
@@ -28,7 +28,7 @@ REQUIRES="
     "
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libSDL$secondaryArchSuffix
 #	devel:libxmp
 	devel:libmodplug$secondaryArchSuffix

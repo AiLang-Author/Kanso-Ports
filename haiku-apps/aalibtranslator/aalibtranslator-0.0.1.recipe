@@ -17,12 +17,12 @@ PROVIDES="
 	app:AALIBTranslator = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libaa
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libaa
 	"
 BUILD_PREREQUIRES="

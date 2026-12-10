@@ -19,7 +19,7 @@ PROVIDES="
 	lib:libcss$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libparserutils$secondaryArchSuffix
 	lib:libwapcaplet$secondaryArchSuffix
 	"
@@ -34,7 +34,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libparserutils$secondaryArchSuffix >= 0.2.5
 	devel:libwapcaplet$secondaryArchSuffix >= 0.4.3

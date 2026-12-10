@@ -20,7 +20,7 @@ PROVIDES="
 	lib:libSolidExtras$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKHealthCertificate$secondaryArchSuffix
 	lib:libKirigamiAddonsStatefulApp$secondaryArchSuffix
@@ -67,7 +67,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	shared_mime_info$secondaryArchSuffix
 	devel:libical$secondaryArchSuffix
 	devel:libKHealthCertificate$secondaryArchSuffix

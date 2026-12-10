@@ -19,7 +19,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		${portName}_$pythonPackage = $portVersion
 		\""
 	eval "REQUIRES_$pythonPackage=\"
-		haiku
+		kanso
 		cmd:python$pythonVersion
 		\""
 

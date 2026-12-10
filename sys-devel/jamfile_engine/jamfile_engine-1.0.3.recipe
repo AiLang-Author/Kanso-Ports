@@ -19,7 +19,7 @@ PROVIDES="
 	jamfile_engine = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD()

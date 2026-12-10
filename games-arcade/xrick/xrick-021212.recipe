@@ -27,13 +27,13 @@ PROVIDES="
 	app:xrick = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libSDL_1.2
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libSDL
 	devel:libz
 	"

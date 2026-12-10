@@ -54,7 +54,7 @@ PROVIDES="
 	lib:libiupweb$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcd$secondaryArchSuffix >= 5.6
 	lib:libfreetype$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
@@ -96,7 +96,7 @@ PROVIDES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	mesa${secondaryArchSuffix}_devel
 	devel:libcd$secondaryArchSuffix
 	devel:libfontconfig$secondaryArchSuffix

@@ -74,7 +74,7 @@ PROVIDES="
 	lib:libkateprivate$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libgpgmepp$secondaryArchSuffix
 	lib:libqt6keychain$secondaryArchSuffix
@@ -116,7 +116,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libgpgmepp$secondaryArchSuffix
 	# KF6

@@ -22,7 +22,7 @@ PROVIDES="
 	app:Marknote = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKirigamiAddonsStatefulApp$secondaryArchSuffix
 	lib:libmd4c$secondaryArchSuffix
@@ -52,7 +52,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libKirigamiAddonsStatefulApp$secondaryArchSuffix
 	devel:libmd4c$secondaryArchSuffix
 	devel:libmd4qt$secondaryArchSuffix

@@ -37,7 +37,7 @@ PROVIDES="
 	app:Fuse$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libgcrypt$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -51,7 +51,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libgcrypt$secondaryArchSuffix
 	devel:libglib_2.0$secondaryArchSuffix

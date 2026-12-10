@@ -21,13 +21,13 @@ PROVIDES="
 	app:IceBreaker$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_mixer_1.2$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libSDL_1.2$secondaryArchSuffix
 	devel:libSDL_mixer_1.2$secondaryArchSuffix
 	"

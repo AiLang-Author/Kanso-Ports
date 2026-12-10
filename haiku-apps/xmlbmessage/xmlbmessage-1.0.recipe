@@ -19,12 +19,12 @@ PROVIDES="
 	cmd:xmlbmessage
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libtinyxml
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libtinyxml
 	"
 

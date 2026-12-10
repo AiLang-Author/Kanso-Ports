@@ -33,7 +33,7 @@ PROVIDES="
 	elforkane_data
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_PREREQUIRES="

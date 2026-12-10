@@ -21,7 +21,7 @@ PROVIDES="
 	lib:libKPim6Mime$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libKF6Codecs$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
 	"
@@ -47,7 +47,7 @@ REPLACES_doc="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libKF6Codecs$secondaryArchSuffix

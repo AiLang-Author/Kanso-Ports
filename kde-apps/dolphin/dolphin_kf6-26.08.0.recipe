@@ -52,7 +52,7 @@ PROVIDES="
 	lib:libdolphinvcs$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 #	dbus$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKF6BalooWidgets$secondaryArchSuffix
@@ -115,7 +115,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libKF6BalooWidgets$secondaryArchSuffix >= $portVersion
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

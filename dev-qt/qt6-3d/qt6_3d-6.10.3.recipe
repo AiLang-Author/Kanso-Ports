@@ -37,7 +37,7 @@ PROVIDES="
 	lib:libQt63DRender$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix == $libVersion
@@ -73,7 +73,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libQt6Core$secondaryArchSuffix == $libVersion
 	devel:libQt6Gui$secondaryArchSuffix == $libVersion
 	devel:libQt6Multimedia$secondaryArchSuffix == $libVersion

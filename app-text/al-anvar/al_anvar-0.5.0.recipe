@@ -19,7 +19,7 @@ PROVIDES="
 	app:Al_Anvar = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libphonon4qt5$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -36,7 +36,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libphonon4qt5$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

@@ -19,7 +19,7 @@ PROVIDES="
 	app:qPDFView$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libdjvulibre$secondaryArchSuffix
 	lib:libGl$secondaryArchSuffix
 	lib:libmagic$secondaryArchSuffix
@@ -35,7 +35,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	poppler24${secondaryArchSuffix}_qt5_devel
 	devel:libdjvulibre$secondaryArchSuffix
 	devel:libGl$secondaryArchSuffix

@@ -352,7 +352,7 @@ PROVIDES+="
 	"
 fi
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libLLVM$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -511,7 +511,7 @@ PROVIDES_clang="
 	lib:libclang_cpp$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES_clang="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:ld.lld
 	lib:libLLVM$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
@@ -567,7 +567,7 @@ PROVIDES_lld="
 	devel:liblldWasm$secondaryArchSuffix = $portVersion
 	"
 REQUIRES_lld="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libLLVM$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -579,7 +579,7 @@ PROVIDES_libs="
 	lib:libRemarks$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES_libs="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
@@ -610,7 +610,7 @@ PROVIDES_libunwind="
 	lib:libunwind$secondaryArchSuffix = $libunwindLibVersion compat >= $libunwindSoVersion
 	"
 REQUIRES_libunwind="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 CONFLICTS_libunwind="
 	llvm12${secondaryArchSuffix}_libunwind
@@ -640,7 +640,7 @@ PROVIDES_libunwind_devel="
 	"
 REQUIRES_libunwind_devel="
 	llvm23${secondaryArchSuffix}_libunwind == $portVersion base
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 
 SUMMARY_openmp="LLVM Openmp implementation"
@@ -654,11 +654,11 @@ PROVIDES_openmp="
 	lib:libomp$secondaryArchSuffix = 1
 	"
 REQUIRES_openmp="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libz$secondaryArchSuffix
 	setuptools_python3.14
 	"

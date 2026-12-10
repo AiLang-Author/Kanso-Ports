@@ -20,7 +20,7 @@ PROVIDES="
 	lib:libzmusiclite$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	"
 
@@ -29,12 +29,12 @@ PROVIDES_devel="
 	devel:libzmusic$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES_devel="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	zmusic$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libglib_2.0$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

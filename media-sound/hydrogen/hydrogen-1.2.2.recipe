@@ -31,7 +31,7 @@ PROVIDES="
 	app:Hydrogen
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	ladspa_sdk$secondaryArchSuffix
 	cmd:rubberband
 	lib:libarchive$secondaryArchSuffix
@@ -63,7 +63,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	ladspa_sdk${secondaryArchSuffix}_devel
 	devel:libarchive$secondaryArchSuffix
 	devel:libcrypto$secondaryArchSuffix >= 3

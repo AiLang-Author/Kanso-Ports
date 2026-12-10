@@ -30,7 +30,7 @@ PROVIDES="
 	"
 
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
 	lib:libavutil$secondaryArchSuffix
@@ -43,7 +43,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libavcodec$secondaryArchSuffix >= 60
 	devel:libavformat$secondaryArchSuffix
 	devel:libavutil$secondaryArchSuffix >= 58

@@ -34,11 +34,11 @@ PROVIDES="
 	addon:FlatDecorator$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	makefile_engine
 	"
 BUILD_PREREQUIRES="

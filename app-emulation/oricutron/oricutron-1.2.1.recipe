@@ -16,12 +16,12 @@ PROVIDES="
 	cmd:oricutron = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libGL
 	lib:libsdl
 	"
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libGL
 	devel:libsdl
 	"

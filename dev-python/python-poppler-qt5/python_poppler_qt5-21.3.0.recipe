@@ -18,14 +18,14 @@ PROVIDES="
 	python_poppler_qt5$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libpoppler_qt5$secondaryArchSuffix
 	"
 PROVIDES_python310="
 	python_poppler_qt5${secondaryArchSuffix}_python310 = $portVersion
 	"
 REQUIRES_python310="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	python_poppler_qt5$secondaryArchSuffix == $portVersion base
 	pyqt5_python310
 	pyqt5_sip_python310
@@ -40,7 +40,7 @@ if [ "$targetArchitecture" = "x86_gcc2" ]; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	pyqt_builder_python310
 	pyqt5_python310
 	setuptools_python310

@@ -29,12 +29,12 @@ PROVIDES="
 	app:Recibe = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libsqlite3
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libsqlite3
 	"
 BUILD_PREREQUIRES="

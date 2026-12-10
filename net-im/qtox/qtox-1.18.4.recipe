@@ -19,7 +19,7 @@ PROVIDES="
 	app:qTox = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavdevice$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
@@ -45,7 +45,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libavcodec$secondaryArchSuffix
 	devel:libavdevice$secondaryArchSuffix

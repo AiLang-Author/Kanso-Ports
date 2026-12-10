@@ -18,7 +18,7 @@ PROVIDES="
 	lib:libmdi$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -26,12 +26,12 @@ PROVIDES_devel="
 	devel:libmdi$secondaryArchSuffix = $portVersion
 	"
 REQUIRES_devel="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	libmdi$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

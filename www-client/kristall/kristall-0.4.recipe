@@ -22,7 +22,7 @@ PROVIDES="
 	app:Kristall$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -34,7 +34,7 @@ REQUIRES="
 	lib:libz$secondaryArchSuffix
 	"
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

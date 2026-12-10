@@ -21,7 +21,7 @@ PROVIDES="
 	app:ScummVM = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:liba52$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libfaad$secondaryArchSuffix
@@ -41,7 +41,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:liba52$secondaryArchSuffix
 	devel:libbz2$secondaryArchSuffix
 	devel:libcrypto$secondaryArchSuffix >= 3

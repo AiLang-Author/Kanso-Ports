@@ -17,12 +17,12 @@ PROVIDES="
 	app:Helios = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:cdrecord
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

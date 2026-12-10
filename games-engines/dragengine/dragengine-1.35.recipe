@@ -53,7 +53,7 @@ PROVIDES="
 	app:delauncher_gui$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libavif$secondaryArchSuffix
 	lib:libdav1d$secondaryArchSuffix
 	lib:libfftw3$secondaryArchSuffix
@@ -83,7 +83,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libavif$secondaryArchSuffix
 	devel:libfftw3$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix

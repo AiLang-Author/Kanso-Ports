@@ -21,12 +21,12 @@ PROVIDES="
 	devel:libfl = 2.0.0 compat >= 2
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:m4
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:aclocal

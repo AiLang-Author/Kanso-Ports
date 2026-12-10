@@ -16,11 +16,11 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 
 PYTHON_VERSIONS=(3.10)
@@ -33,7 +33,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		haiku
+		kanso
 		pyasn1_$pythonPackage # pyasn1>=0.6.1,<0.7.0 (requirements.txt says: >=0.4.7,<0.7.0)
 		cmd:python$pythonVersion
 		\""

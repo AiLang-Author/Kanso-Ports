@@ -26,13 +26,13 @@ PROVIDES="
 	app:Album = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libintl
 	lib:libiptcdata
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libintl
 	devel:libiptcdata
 	"

@@ -17,12 +17,12 @@ PROVIDES="
 	app:$APP = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:zip
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

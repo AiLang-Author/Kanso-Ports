@@ -21,7 +21,7 @@ PROVIDES="
 	app:BePDF = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libbz2
 	lib:libfreetype
 	lib:libpng16
@@ -29,7 +29,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libbz2
 	devel:libfreetype
 	devel:libpng16

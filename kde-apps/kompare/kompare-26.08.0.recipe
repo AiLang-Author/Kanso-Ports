@@ -41,7 +41,7 @@ PROVIDES="
 	lib:libkompareinterface$secondaryArchSuffix = 6
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libkomparediff2$secondaryArchSuffix
 	# KF6
@@ -71,7 +71,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libkomparediff2$secondaryArchSuffix >= 6
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

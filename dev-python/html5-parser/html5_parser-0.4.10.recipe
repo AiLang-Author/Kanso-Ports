@@ -25,11 +25,11 @@ PROVIDES="
 	html5_parser$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libxml2$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
@@ -52,7 +52,7 @@ for i in "${!PYTHON_VERSIONS[@]}"; do
 			\""
 	fi
 	eval "REQUIRES_$pythonPackage=\"
-		haiku$secondaryArchSuffix
+		kanso$secondaryArchSuffix
 		cmd:python$pythonVersion
 		chardet_$pythonPackage
 		lxml_$pythonPackage

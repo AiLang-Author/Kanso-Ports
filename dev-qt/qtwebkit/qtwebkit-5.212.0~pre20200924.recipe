@@ -28,7 +28,7 @@ PROVIDES="
 	lib:libQt5WebKitWidgets$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgnutls$secondaryArchSuffix
 	lib:libhyphen$secondaryArchSuffix
 	lib:libicui18n$secondaryArchSuffix
@@ -61,7 +61,7 @@ PROVIDES_devel="
 	devel:libQt5WebKitWidgets$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES_devel="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	qtwebkit$secondaryArchSuffix == $portVersion base
 	devel:libQt5Core$secondaryArchSuffix
 	devel:libQt5Gui$secondaryArchSuffix
@@ -70,7 +70,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libgnutls$secondaryArchSuffix
 	devel:libhyphen$secondaryArchSuffix
 	devel:libicuuc$secondaryArchSuffix >= 74

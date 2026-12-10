@@ -16,13 +16,13 @@ PROVIDES="
 	file_sharedir = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	class_inspector
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

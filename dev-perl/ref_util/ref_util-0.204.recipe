@@ -15,13 +15,13 @@ PROVIDES="
 	ref_util = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	ref_util_xs
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

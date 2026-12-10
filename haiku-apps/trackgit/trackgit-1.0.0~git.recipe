@@ -20,12 +20,12 @@ PROVIDES="
 	app:TrackGit = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libgit2
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libgit2 >= 1.9
 	"
 BUILD_PREREQUIRES="

@@ -32,7 +32,7 @@ PROVIDES="
 	app:BosWars = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:liblua$secondaryArchSuffix
 	lib:libogg$secondaryArchSuffix
@@ -45,7 +45,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	xlibe${secondaryArchSuffix}_devel
 	devel:libGLU$secondaryArchSuffix
 	devel:liblua$secondaryArchSuffix >= 5.1

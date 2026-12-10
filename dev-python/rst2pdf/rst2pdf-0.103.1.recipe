@@ -15,11 +15,11 @@ PROVIDES="
 	$portBaseName = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 
 PYTHON_VERSIONS=(3.10)

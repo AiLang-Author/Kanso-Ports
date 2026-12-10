@@ -17,7 +17,7 @@ PROVIDES="
 	app:quimup$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libmpdclient$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -28,7 +28,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libmpdclient$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

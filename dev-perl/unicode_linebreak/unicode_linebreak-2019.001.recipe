@@ -23,7 +23,7 @@ if [ -n "$secondaryArchSuffix" ]; then
 		"
 fi
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	mime_charset
 	vendor_perl
 	lib:libsombok$secondaryArchSuffix
@@ -31,7 +31,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libsombok$secondaryArchSuffix
 	devel:libthai$secondaryArchSuffix
 	"

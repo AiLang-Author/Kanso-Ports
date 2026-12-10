@@ -17,7 +17,7 @@ PROVIDES="
 	app:KShisen = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKDEGames6$secondaryArchSuffix
 	lib:libKMahjongg6$secondaryArchSuffix
@@ -44,7 +44,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libKDEGames6$secondaryArchSuffix
 	devel:libKMahjongg6$secondaryArchSuffix
 	# KF6

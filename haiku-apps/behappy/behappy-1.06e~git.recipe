@@ -17,12 +17,12 @@ PROVIDES="
 	app:BeHappy = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	app:NetSurf
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

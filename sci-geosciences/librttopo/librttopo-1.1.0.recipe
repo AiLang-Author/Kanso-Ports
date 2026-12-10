@@ -33,7 +33,7 @@ PROVIDES="
 	lib:librttopo$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgeos_c$secondaryArchSuffix
 	"
 
@@ -42,13 +42,13 @@ PROVIDES_devel="
 	devel:librttopo$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES_devel="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	librttopo$secondaryArchSuffix == $portVersion base
 	devel:libgeos_c$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libgeos_c$secondaryArchSuffix
  	"
 BUILD_PREREQUIRES="

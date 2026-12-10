@@ -25,14 +25,14 @@ PROVIDES="
 	app:SimplyVorbis = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libogg
 	lib:libvorbis
 	lib:libvorbisenc
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	makefile_engine
 	devel:libogg
 	devel:libvorbis

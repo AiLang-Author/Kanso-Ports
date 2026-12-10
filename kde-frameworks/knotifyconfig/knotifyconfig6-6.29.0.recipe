@@ -22,7 +22,7 @@ PROVIDES="
 	lib:libKF6NotifyConfig$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKF6Completion$secondaryArchSuffix
 	lib:libKF6ConfigCore$secondaryArchSuffix
@@ -57,7 +57,7 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libKF6Completion$secondaryArchSuffix >= $libVersion

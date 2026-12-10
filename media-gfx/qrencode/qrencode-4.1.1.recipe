@@ -35,7 +35,7 @@ PROVIDES="
 	lib:libqrencode$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libpng16$secondaryArchSuffix
 	"
 
@@ -53,12 +53,12 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	qrencode$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libpng16$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libpng16$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

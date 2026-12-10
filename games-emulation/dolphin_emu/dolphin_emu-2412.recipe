@@ -37,7 +37,7 @@ PROVIDES="
 	app:Dolphin = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libavcodec
 	lib:libavformat
 	lib:libavutil
@@ -67,7 +67,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libavcodec
 	devel:libavformat
 	devel:libavutil

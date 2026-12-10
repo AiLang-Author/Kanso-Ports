@@ -23,7 +23,7 @@ PROVIDES="
 	lib:librtmp.1$secondaryArchSuffix = 1 compat >= 1
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libssl$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -46,14 +46,14 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	rtmpdump$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libssl$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libssl$secondaryArchSuffix >= 3
 	devel:libz$secondaryArchSuffix
 	"

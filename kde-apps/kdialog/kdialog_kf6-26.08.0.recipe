@@ -25,7 +25,7 @@ PROVIDES="
 	cmd:kdialog_progress_helper$commandSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
 	lib:libKF6Completion$secondaryArchSuffix
@@ -53,7 +53,7 @@ CONFLICTS="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libz$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

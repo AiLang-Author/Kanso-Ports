@@ -37,7 +37,7 @@ PROVIDES="
 	devel:libRmath$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:less
 	lib:libbz2$secondaryArchSuffix
 #	lib:libcairo$secondaryArchSuffix
@@ -67,7 +67,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libcairo$secondaryArchSuffix
 	devel:libcrypto$secondaryArchSuffix >= 3

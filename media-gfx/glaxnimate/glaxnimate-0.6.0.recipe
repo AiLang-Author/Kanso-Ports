@@ -40,7 +40,7 @@ PROVIDES="
 	app:Glaxnimate = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libarchive$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
@@ -74,7 +74,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	ffmpeg8${secondaryArchSuffix}_devel
 	devel:libarchive$secondaryArchSuffix
 #	devel:libavcodec$secondaryArchSuffix >= 59

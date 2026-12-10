@@ -16,11 +16,11 @@ PROVIDES="
 	comcom64$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	dj64$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

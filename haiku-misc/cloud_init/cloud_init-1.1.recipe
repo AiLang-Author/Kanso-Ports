@@ -19,11 +19,11 @@ PROVIDES="
 	cmd:cloud_init = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:curl
 	"
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	makefile_engine
 	"
 BUILD_PREREQUIRES="

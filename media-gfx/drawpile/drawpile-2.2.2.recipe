@@ -24,7 +24,7 @@ PROVIDES="
 	cmd:drawpile_timelapse = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavfilter$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
@@ -52,7 +52,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	qt6_translations$secondaryArchSuffix
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libavcodec$secondaryArchSuffix >= 60

@@ -23,7 +23,7 @@ PROVIDES="
 	lib:libdsfmt = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 PROVIDES_devel="
@@ -31,11 +31,11 @@ PROVIDES_devel="
 	devel:libdSFMT = $portVersion
 	"
 REQUIRES_devel="
-	haiku_devel
+	kanso_devel
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc

@@ -19,12 +19,12 @@ PROVIDES="
 	app:BeMobile = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libsanta
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	lib:libsanta
 	"
 

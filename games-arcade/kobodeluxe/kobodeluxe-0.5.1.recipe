@@ -23,7 +23,7 @@ PROVIDES="
 	app:KoboDeluxe = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libGL
 	lib:libGLU
 	lib:libSDL_1.2
@@ -31,7 +31,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libGL
 	devel:libGLU
 	devel:libSDL_1.2

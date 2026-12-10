@@ -24,7 +24,7 @@ PROVIDES="
 	cmd:kcalc = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
 	lib:libmpfr$secondaryArchSuffix
@@ -50,7 +50,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libgmp$secondaryArchSuffix
 	devel:libmpfr$secondaryArchSuffix >= 6
 	devel:libmpc$secondaryArchSuffix

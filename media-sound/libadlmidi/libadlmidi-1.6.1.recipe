@@ -22,7 +22,7 @@ PROVIDES="
 	lib:libADLMIDI$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -30,12 +30,12 @@ PROVIDES_devel="
 	devel:libADLMIDI$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES_devel="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	libadlmidi$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

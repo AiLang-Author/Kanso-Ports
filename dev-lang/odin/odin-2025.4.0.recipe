@@ -23,13 +23,13 @@ PROVIDES="
 	cmd:odin= $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libLLVM$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libLLVM$secondaryArchSuffix >= 20
 	"

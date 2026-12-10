@@ -20,12 +20,12 @@ PROVIDES="
 	app:UltraDV = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:grep
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc

@@ -21,7 +21,7 @@ PROVIDES="
 	app:Chat_O_Matic = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libgloox$secondaryArchSuffix
@@ -34,12 +34,12 @@ PROVIDES_devel="
 	chat_o_matic${secondaryArchSuffix}_devel = $portVersion
 	"
 REQUIRES_devel="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	chat_o_matic$secondaryArchSuffix == $portVersion base
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libexpat$secondaryArchSuffix
 	devel:libglib_2.0$secondaryArchSuffix
 	devel:libgloox$secondaryArchSuffix

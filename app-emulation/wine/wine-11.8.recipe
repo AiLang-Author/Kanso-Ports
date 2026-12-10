@@ -43,7 +43,7 @@ PROVIDES="
 	cmd:wrc
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libusb$secondaryArchSuffix
 	lib:libvulkan$secondaryArchSuffix
@@ -53,7 +53,7 @@ REPLACES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	ffmpeg6${secondaryArchSuffix}_devel # Optional, min. v6 required
 	gstreamer${secondaryArchSuffix}_devel # Optional
 	gst_plugins_base${secondaryArchSuffix}_devel # Optional

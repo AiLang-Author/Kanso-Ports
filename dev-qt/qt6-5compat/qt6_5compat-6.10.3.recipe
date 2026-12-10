@@ -24,7 +24,7 @@ PROVIDES="
 	lib:libQt6Core5Compat$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libicudata$secondaryArchSuffix
@@ -50,7 +50,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix

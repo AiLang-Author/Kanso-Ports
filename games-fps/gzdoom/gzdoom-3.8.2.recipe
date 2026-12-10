@@ -64,7 +64,7 @@ PROVIDES="
 	app:GZDoom
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libfluidsynth$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -76,7 +76,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libdumb$secondaryArchSuffix
 	devel:libfluidsynth$secondaryArchSuffix

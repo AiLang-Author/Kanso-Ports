@@ -22,7 +22,7 @@ PROVIDES="
 	lib:libboca_${libVersion}$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	smooth$secondaryArchSuffix >= 0.9.10
 	lib:libsmooth_0.9$secondaryArchSuffix >= 0
 	lib:libexpat$secondaryArchSuffix
@@ -41,7 +41,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	smooth${secondaryArchSuffix}_devel >= 0.9.10
 	devel:libsmooth_0.9$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix

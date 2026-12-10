@@ -17,13 +17,13 @@ PROVIDES="
 	http_negotiate = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	http_message
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

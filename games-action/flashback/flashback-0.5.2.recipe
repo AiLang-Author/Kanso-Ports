@@ -24,7 +24,7 @@ PROVIDES="
 	cmd:flashback
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libmodplug$secondaryArchSuffix
 	lib:libogg$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
@@ -33,7 +33,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libmodplug$secondaryArchSuffix
 	devel:libSDL2_2.0$secondaryArchSuffix
 	devel:libvorbisidec$secondaryArchSuffix

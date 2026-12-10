@@ -17,13 +17,13 @@ PROVIDES="
 	http_cookiejar = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	http_date
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

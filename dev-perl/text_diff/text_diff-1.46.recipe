@@ -23,13 +23,13 @@ PROVIDES="
 	text_diff = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	algorithm_diff
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

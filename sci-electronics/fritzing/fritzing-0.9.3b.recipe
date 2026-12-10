@@ -31,7 +31,7 @@ PROVIDES="
 	app:Fritzing = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgit2$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt5Concurrent$secondaryArchSuffix
@@ -48,7 +48,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_filesystem$secondaryArchSuffix >= 1.90.0
 	devel:libgit2$secondaryArchSuffix >= 1.9
 	devel:libQt5Core$secondaryArchSuffix

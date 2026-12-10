@@ -25,7 +25,7 @@ PROVIDES="
 	lib:libspice_server$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libglib_2.0$secondaryArchSuffix
 	lib:libjpeg$secondaryArchSuffix
 	lib:liblz4$secondaryArchSuffix
@@ -47,7 +47,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	# These are needed during build, even if we're not shipping spice's python modules.
 	pyparsing_$pythonPackage
 	six_$pythonPackage

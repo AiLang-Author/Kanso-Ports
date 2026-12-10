@@ -39,15 +39,15 @@ PROVIDES="
 	cmd:runhaskell
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix >= $haikuVersion
+	kanso$secondaryArchSuffix >= $kansoVersion
 	lib:libiconv$secondaryArchSuffix
 	lib:libncursesw$secondaryArchSuffix >= 6
 	lib:libz$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel >= $haikuVersion
-	haiku_devel >= $haikuVersion
+	kanso${secondaryArchSuffix}_devel >= $kansoVersion
+	kanso_devel >= $kansoVersion
 	devel:libgmp$secondaryArchSuffix
 	devel:libiconv$secondaryArchSuffix
 	devel:libncursesw$secondaryArchSuffix >= 6

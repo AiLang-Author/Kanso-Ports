@@ -24,11 +24,11 @@ PROVIDES="
 	devel:libudis86
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_PREREQUIRES="
-	haiku_devel
+	kanso_devel
 	cmd:aclocal
 	cmd:autoconf
 	cmd:gcc

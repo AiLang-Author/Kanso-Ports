@@ -16,11 +16,11 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 
 PYTHON_PACKAGES=(python310)
@@ -46,7 +46,7 @@ for i in "${!PYTHON_PACKAGES[@]}"; do
 			\""
 	fi
 	eval "REQUIRES_$pythonPackage=\"
-		haiku
+		kanso
 		pillow_$pythonPackage
 		cmd:python$pythonVersion
 		\""

@@ -36,12 +36,12 @@ PROVIDES="
 	cmd:vncserver = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libz
 	"
 BUILD_PREREQUIRES="

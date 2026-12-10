@@ -25,7 +25,7 @@ PROVIDES="
 	http_daemon = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	http_date
 	http_message
 	lwp_mediatypes
@@ -33,7 +33,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	module_build_tiny
 	"
 BUILD_PREREQUIRES="

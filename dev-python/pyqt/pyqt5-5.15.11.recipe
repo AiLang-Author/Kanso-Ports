@@ -28,7 +28,7 @@ PROVIDES="
 	pyqt5$secondaryArchSuffix = $portVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libQt5Bluetooth$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
 	lib:libQt5Designer$secondaryArchSuffix
@@ -70,7 +70,7 @@ PROVIDES_python310="
 	cmd:pyuic5$commandSuffix
 	"
 REQUIRES_python310="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	pyqt5$secondaryArchSuffix == $portVersion base
 	pyqt5_sip_python310
 	cmd:python$PYTHON3_VERSION
@@ -87,7 +87,7 @@ if [ "$targetArchitecture" = "x86_gcc2" ]; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	pyqt_builder_python310
 	setuptools_python310
 	sip_python310 >= 6

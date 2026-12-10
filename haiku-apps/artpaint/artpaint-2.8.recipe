@@ -22,12 +22,12 @@ PROVIDES="
 	app:ArtPaint = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	cmd:find
 	devel:libz$secondaryArchSuffix
 	"

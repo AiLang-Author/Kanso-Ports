@@ -33,13 +33,13 @@ PROVIDES="
 	addon:UploadIt = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:curl
 	cmd:zip
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

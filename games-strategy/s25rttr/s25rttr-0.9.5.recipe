@@ -26,7 +26,7 @@ PROVIDES="
 	app:s25edit = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libboost_chrono$secondaryArchSuffix
 	lib:libboost_filesystem$secondaryArchSuffix
 	lib:libboost_iostreams$secondaryArchSuffix
@@ -48,7 +48,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_chrono$secondaryArchSuffix >= 1.90.0
 	devel:libboost_filesystem$secondaryArchSuffix >= 1.90.0
 	devel:libboost_iostreams$secondaryArchSuffix >= 1.90.0

@@ -29,14 +29,14 @@ PROVIDES="
 	cmd:kapidox_generate	= $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:python$pythonVersion
 	jinja2_$pythonPackage
 	pyyaml_$pythonPackage
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	build_$pythonPackage
 	installer_$pythonPackage
 	setuptools_$pythonPackage

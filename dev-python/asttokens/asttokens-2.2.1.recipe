@@ -17,7 +17,7 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 PYTHON_VERSIONS=(3.10)

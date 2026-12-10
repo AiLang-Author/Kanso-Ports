@@ -31,7 +31,7 @@ PROVIDES="
 	lib:libkwavegui$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libaudiofile$secondaryArchSuffix
 	lib:libfftw3$secondaryArchSuffix
 	lib:libFLAC$secondaryArchSuffix
@@ -81,7 +81,7 @@ CONFLICTS="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libaudiofile$secondaryArchSuffix
 	devel:libfftw3$secondaryArchSuffix
 	devel:libFLAC$secondaryArchSuffix

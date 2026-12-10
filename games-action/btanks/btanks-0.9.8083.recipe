@@ -29,7 +29,7 @@ PROVIDES="
 	app:bted = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
 	lib:liblua$secondaryArchSuffix >= 5.3
@@ -41,7 +41,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libexpat$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix
 	devel:liblua$secondaryArchSuffix >= 5.3

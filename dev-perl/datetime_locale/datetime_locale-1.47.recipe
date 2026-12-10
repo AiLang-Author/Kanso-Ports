@@ -15,7 +15,7 @@ PROVIDES="
 	datetime_locale = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	dist_checkconflicts
 	file_sharedir
 	namespace_autoclean
@@ -25,7 +25,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	file_sharedir_install
 	"
 BUILD_PREREQUIRES="

@@ -22,14 +22,14 @@ PROVIDES="
 	exception_class = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	class_data_inheritable
 	devel_stacktrace
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -38,12 +38,12 @@ PROVIDES="
 	app:UberTuber = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:youtube_dl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

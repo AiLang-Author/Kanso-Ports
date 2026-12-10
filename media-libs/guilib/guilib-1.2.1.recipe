@@ -20,7 +20,7 @@ PROVIDES="
 	lib:libGUI_1.2$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	"
@@ -35,7 +35,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libSDL_1.2$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

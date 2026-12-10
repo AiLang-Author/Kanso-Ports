@@ -32,7 +32,7 @@ PROVIDES="
 	app:OpenCubicPlayer = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:curl$secondaryArchSuffix
 	lib:libancient$secondaryArchSuffix >= 2
 	lib:libbz2$secondaryArchSuffix
@@ -58,7 +58,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libancient$secondaryArchSuffix
 	devel:libbz2$secondaryArchSuffix
 	devel:libcjson$secondaryArchSuffix

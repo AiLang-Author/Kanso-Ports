@@ -20,13 +20,13 @@ PROVIDES="
 	app:KeymapSwitcher = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
 	"
 BUILD_PREREQUIRES="
-	haiku_devel
+	kanso_devel
 	makefile_engine
 	cmd:gcc
 	cmd:ld

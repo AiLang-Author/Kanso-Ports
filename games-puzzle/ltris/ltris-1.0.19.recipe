@@ -18,14 +18,14 @@ PROVIDES="
 	app:LTris = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libintl
 	lib:libSDL_1.2
 	lib:libSDL_mixer_1.2
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libintl
 	devel:libSDL
 	devel:libSDL_mixer

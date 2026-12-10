@@ -25,7 +25,7 @@ PROVIDES="
 	"
 
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	zlib$secondaryArchSuffix
 	lib:libavif$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -60,7 +60,7 @@ BUILD_REQUIRES="
 	"
 
 BUILD_PREREQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	cmd:gcc$secondaryArchSuffix
 	cmd:cmake
 	cmd:git

@@ -41,14 +41,14 @@ PROVIDES="
 	app:STLover = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libadmesh$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libglu$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	glm${secondaryArchSuffix}_devel
 	devel:libadmesh$secondaryArchSuffix
 	devel:libgl$secondaryArchSuffix

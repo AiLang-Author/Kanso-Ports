@@ -20,7 +20,7 @@ PROVIDES="
 	cmd:burgerspace_server
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libflatzebra_0.1$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_image_1.2$secondaryArchSuffix
@@ -28,7 +28,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libflatzebra_0.1$secondaryArchSuffix
 	devel:libSDL$secondaryArchSuffix
 	devel:libSDL_image$secondaryArchSuffix

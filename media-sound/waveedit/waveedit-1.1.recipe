@@ -37,7 +37,7 @@ PROVIDES="
 	app:WaveEdit = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libjansson$secondaryArchSuffix
@@ -47,7 +47,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix
 	devel:libjansson$secondaryArchSuffix

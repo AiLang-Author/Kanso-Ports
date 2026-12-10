@@ -16,7 +16,7 @@ PROVIDES="
 	app:KMahjongg = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libkdegames6$secondaryArchSuffix
 	lib:libKMahjongg6$secondaryArchSuffix
@@ -42,7 +42,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libkdegames6$secondaryArchSuffix
 	devel:libKMahjongg6$secondaryArchSuffix
 	# KF6

@@ -18,11 +18,11 @@ PROVIDES="
 	devel:plog$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	#devel:libiconv$secondaryArchSuffix # needed to build samples and tests
 	"
 BUILD_PREREQUIRES="

@@ -22,7 +22,7 @@ PROVIDES="
 	app:WideLands
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libboost_system$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -42,7 +42,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libasio$secondaryArchSuffix
 	devel:libboost_system$secondaryArchSuffix >= 1.83.0
 	devel:libcurl$secondaryArchSuffix

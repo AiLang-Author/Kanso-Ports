@@ -61,7 +61,7 @@ PROVIDES="
 	cmd:xgettext$secondaryArchSuffix = $portVersion compat >= 0
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	gettext${secondaryArchSuffix}_libintl == $portVersion base
 	lib:libiconv$secondaryArchSuffix
 	lib:libncurses$secondaryArchSuffix
@@ -78,12 +78,12 @@ PROVIDES_libintl="
 	lib:libintl$secondaryArchSuffix = 8.1.5 compat >= 8
 	"
 REQUIRES_libintl="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libncurses$secondaryArchSuffix
 	"

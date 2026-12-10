@@ -18,7 +18,7 @@ PROVIDES="
 	app:pcem$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:liballeg$secondaryArchSuffix
 	lib:libalut$secondaryArchSuffix
 	lib:libopenal$secondaryArchSuffix
@@ -30,7 +30,7 @@ BUILD_REQUIRES="
 	devel:libopenal$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	cmd:autoconf
 	cmd:automake
 	cmd:cp

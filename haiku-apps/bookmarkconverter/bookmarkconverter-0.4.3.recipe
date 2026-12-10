@@ -18,11 +18,11 @@ PROVIDES="
 	cmd:bookmarkconverter = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	makefile_engine
 	"
 BUILD_PREREQUIRES="

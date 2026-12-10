@@ -44,7 +44,7 @@ REPLACES="
 	librewolf_bin
 	"
 REQUIRES="
-	haiku
+	kanso
 	noto_emoji
 	noto_emoji_color
 	lib:libcairo
@@ -80,7 +80,7 @@ if [ "$UI_BACKEND" = "GTK" ]; then
 fi
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libevent
 	devel:libffi
 	devel:libfontconfig

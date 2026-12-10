@@ -16,7 +16,7 @@ PROVIDES="
 	kimageformats$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libavif$secondaryArchSuffix
 #	lib:libjxl$secondaryArchSuffix
 	lib:liblcms2$secondaryArchSuffix
@@ -31,7 +31,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libavif$secondaryArchSuffix >= 16
 #	devel:libjxl$secondaryArchSuffix

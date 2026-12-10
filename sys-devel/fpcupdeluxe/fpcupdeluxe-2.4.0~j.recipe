@@ -39,7 +39,7 @@ PROVIDES="
 	cmd:fpcupdeluxe = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 if [ "$targetArchitecture" = x86_gcc2 ]; then
 	REQUIRES+="

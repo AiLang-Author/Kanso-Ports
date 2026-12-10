@@ -17,7 +17,7 @@ SECONDARY_ARCHITECTURES="x86"
 
 # SDL1 cannot be used anymore with pygame since 2.1.0
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libfreetype$secondaryArchSuffix # devel:libSDL2_ttf_2.0 also pulls in this one.
 	devel:libjpeg$secondaryArchSuffix
 	devel:libpng16$secondaryArchSuffix
@@ -56,7 +56,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		haiku$secondaryArchSuffix
+		kanso$secondaryArchSuffix
 		numpy_$pythonPackage
 		cmd:python$pythonVersion
 		lib:libfreetype$secondaryArchSuffix

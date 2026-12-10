@@ -23,7 +23,7 @@ PROVIDES="
 	app:Sigil$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	chardet_$pythonPackage
 	cssselect_$pythonPackage
 	html5lib_$pythonPackage
@@ -40,7 +40,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	chardet_$pythonPackage
 	cssselect_$pythonPackage
 	html5lib_$pythonPackage

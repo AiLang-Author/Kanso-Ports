@@ -42,7 +42,7 @@ PROVIDES+="
 	"
 fi
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libfribidi$secondaryArchSuffix
@@ -62,7 +62,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix
 	devel:libfribidi$secondaryArchSuffix

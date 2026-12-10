@@ -27,7 +27,7 @@ PROVIDES="
 	lib:libKPim6PkPass$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
 	lib:libKF6Archive$secondaryArchSuffix
@@ -58,7 +58,7 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	shared_mime_info$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

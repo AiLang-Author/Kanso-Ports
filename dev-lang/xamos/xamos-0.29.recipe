@@ -24,7 +24,7 @@ PROVIDES="
 	"
 
 REQUIRES="
-	haiku
+	kanso
 	lib:libfreetype
 	lib:libGL
 	lib:libGLU
@@ -42,7 +42,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libfreetype
 	devel:libGL
 	devel:libGLU

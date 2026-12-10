@@ -13,7 +13,7 @@ ARCHITECTURES="all !x86_gcc2"
 SECONDARY_ARCHITECTURES="x86"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libffi$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
@@ -57,7 +57,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		haiku$secondaryArchSuffix
+		kanso$secondaryArchSuffix
 		pycparser_$pythonPackage
 		cmd:python$pythonVersion
 		lib:libffi$secondaryArchSuffix

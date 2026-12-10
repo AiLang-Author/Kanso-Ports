@@ -33,7 +33,7 @@ PROVIDES="
 	"
 
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libosg$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -48,7 +48,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	gcc_syslibs${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libboost_filesystem$secondaryArchSuffix >= 1.90.0

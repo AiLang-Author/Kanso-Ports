@@ -20,12 +20,12 @@ PROVIDES="
 	app:BeRDP = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:rdesktop
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

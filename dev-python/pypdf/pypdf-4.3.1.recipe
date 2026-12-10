@@ -19,11 +19,11 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 
 PYTHON_VERSIONS=(3.10)
@@ -34,7 +34,7 @@ for i in "${!PYTHON_VERSIONS[@]}"; do
 		${portName}_$pythonPackage = $portVersion
 		\"
 	REQUIRES_$pythonPackage=\"
-		haiku
+		kanso
 		cmd:python$pythonVersion
 		\""
 	if [ ${pythonVersion:2} -lt 11 ]; then

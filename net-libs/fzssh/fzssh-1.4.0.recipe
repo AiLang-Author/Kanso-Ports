@@ -27,7 +27,7 @@ PROVIDES="
 	lib:libfzssh_crypt$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libargon2$secondaryArchSuffix
 	lib:libfilezilla$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
@@ -46,7 +46,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libargon2$secondaryArchSuffix
 	devel:libfilezilla$secondaryArchSuffix
 	devel:libgmp$secondaryArchSuffix

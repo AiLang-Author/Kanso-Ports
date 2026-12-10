@@ -33,7 +33,7 @@ PROVIDES="
 	lib:libopenvdb$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libblosc$secondaryArchSuffix
 	lib:libboost_iostreams$secondaryArchSuffix
 	lib:libboost_system$secondaryArchSuffix
@@ -49,7 +49,7 @@ PROVIDES_tools="
 	cmd:vdb_print$commandSuffix
 	"
 REQUIRES_tools="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libblosc$secondaryArchSuffix
 	lib:libboost_iostreams$secondaryArchSuffix
 	lib:libboost_regex$secondaryArchSuffix
@@ -77,7 +77,7 @@ CONFLICTS_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libblosc$secondaryArchSuffix
 	devel:libboost_iostreams$secondaryArchSuffix >= $boostVersion
 	devel:libboost_system$secondaryArchSuffix >= $boostVersion

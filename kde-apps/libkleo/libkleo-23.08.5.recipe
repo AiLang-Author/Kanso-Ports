@@ -22,7 +22,7 @@ PROVIDES="
 	lib:libKPim5Libkleo$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libassuan$secondaryArchSuffix
 	lib:libgpgme$secondaryArchSuffix
 	lib:libgpgmepp$secondaryArchSuffix
@@ -52,7 +52,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= 5.93.0
 	devel:libboost_system$secondaryArchSuffix >= 1.83.0
 	devel:libgpgmepp$secondaryArchSuffix

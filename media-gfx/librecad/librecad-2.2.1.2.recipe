@@ -22,7 +22,7 @@ PROVIDES="
 	cmd:ttf2lff$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libboost_system$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -35,7 +35,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_system$secondaryArchSuffix >= 1.88.0
 	devel:libfreetype$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix

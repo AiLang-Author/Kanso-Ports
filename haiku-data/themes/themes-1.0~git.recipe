@@ -20,10 +20,10 @@ PROVIDES="
 	themes = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 BUILD_REQUIRES="
-	haiku_devel >= $haikuVersion
+	kanso_devel >= $kansoVersion
 	"
 BUILD_PREREQUIRES="
 	"
@@ -38,7 +38,7 @@ PROVIDES_tunetracker="
 	themes_tunetracker = $portVersion
 	"
 REQUIRES_tunetracker="
-	haiku_devel >= $haikuVersion
+	kanso_devel >= $kansoVersion
 	"
 SUPPLEMENTS_tunetracker="
 	thememanager
@@ -49,7 +49,7 @@ PROVIDES_stargate="
 	themes_stargate = $portVersion
 	"
 REQUIRES_stargate="
-	haiku_devel >= $haikuVersion
+	kanso_devel >= $kansoVersion
 	"
 SUPPLEMENTS_stargate="
 	thememanager

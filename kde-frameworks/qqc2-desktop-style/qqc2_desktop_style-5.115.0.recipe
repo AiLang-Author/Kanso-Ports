@@ -18,7 +18,7 @@ PROVIDES="
 	qqc2_desktop_style$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libKF5Archive$secondaryArchSuffix
 	lib:libKF5Auth$secondaryArchSuffix
 	lib:libKF5Codecs$secondaryArchSuffix
@@ -62,7 +62,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libKF5Activities$secondaryArchSuffix == $portVersion
 	devel:libKF5Archive$secondaryArchSuffix == $portVersion

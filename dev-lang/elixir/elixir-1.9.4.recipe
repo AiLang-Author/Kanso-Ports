@@ -22,7 +22,7 @@ PROVIDES="
 	cmd:mix = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:erl >= 20.0
 	"
 

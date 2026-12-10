@@ -27,7 +27,7 @@ PROVIDES="
 	lib:libwavpack$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_bin="
@@ -38,7 +38,7 @@ PROVIDES_bin="
 	cmd:wvunpack$commandSuffix = $portVersion
 	"
 REQUIRES_bin="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	wavpack$secondaryArchSuffix == $portVersion base
 	lib:libiconv$secondaryArchSuffix
 	"
@@ -52,7 +52,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

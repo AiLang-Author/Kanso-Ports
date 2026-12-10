@@ -20,7 +20,7 @@ PROVIDES="
 	lib:librocsgraphtheory$secondaryArchSuffix = 0
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
 	lib:libKF6Archive$secondaryArchSuffix
@@ -62,7 +62,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_thread$secondaryArchSuffix >= 1.90.0
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

@@ -38,7 +38,7 @@ PROVIDES="
 	lib:libkuriikwsfiltereng_private$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKF6Bookmarks$secondaryArchSuffix
 	lib:libKF6ColorScheme$secondaryArchSuffix
@@ -94,7 +94,7 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	qt6_tools${secondaryArchSuffix}_devel
 #	devel:libacl$secondaryArchSuffix

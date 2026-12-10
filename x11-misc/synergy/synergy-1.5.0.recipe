@@ -27,7 +27,7 @@ BUILD_REQUIRES="
 	devel:libcurl
 	"
 BUILD_PREREQUIRES="
-	haiku_devel
+	kanso_devel
 	cmd:cmake
 	cmd:gcc
 	cmd:make

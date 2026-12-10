@@ -20,7 +20,7 @@ PROVIDES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 
 INSTALL()

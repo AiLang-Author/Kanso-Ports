@@ -65,7 +65,7 @@ PROVIDES="
 	lib:libperl$secondaryArchSuffix = $portVersion compat >= $perlShortVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 if [ "$targetArchitecture" = x86_gcc2 ]; then
@@ -88,7 +88,7 @@ REPLACES_doc="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:awk

@@ -25,7 +25,7 @@ PROVIDES="
  	app:sourcetrail
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libclang_cpp$secondaryArchSuffix
 	lib:libboost_atomic$secondaryArchSuffix
 	lib:libboost_charconv$secondaryArchSuffix
@@ -51,7 +51,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libclang_cpp$secondaryArchSuffix >= $clangVer
 	devel:libboost_filesystem$secondaryArchSuffix >= $boostMinimumVersion
 	devel:libicuuc$secondaryArchSuffix >= 74

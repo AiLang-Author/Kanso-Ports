@@ -28,7 +28,7 @@ PROVIDES="
 	app:ac_server
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libopenal$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
@@ -38,7 +38,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libopenal$secondaryArchSuffix
 	devel:libSDL2$secondaryArchSuffix

@@ -35,7 +35,7 @@ PROVIDES="
 	"
 REQUIRES="
 	freedroidrpg_data == $portVersion
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libglew$secondaryArchSuffix
 	lib:libGLU$secondaryArchSuffix
@@ -58,11 +58,11 @@ PROVIDES_data="
 	freedroidrpg_data = $portVersion
 	"
 REQUIRES_data="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libglew$secondaryArchSuffix
 	devel:libGLU$secondaryArchSuffix

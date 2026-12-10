@@ -22,7 +22,7 @@ PROVIDES="
 	lib:libmozjs_128$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 
@@ -35,7 +35,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	mozfile_$pythonPackage
 	cmd:gcc$secondaryArchSuffix
 	devel:libgcc$secondaryArchSuffix

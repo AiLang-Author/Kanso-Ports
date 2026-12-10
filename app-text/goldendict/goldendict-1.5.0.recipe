@@ -23,7 +23,7 @@ PROVIDES="
 	app:GoldenDict$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libao$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
@@ -52,7 +52,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libao$secondaryArchSuffix
 	devel:libavcodec$secondaryArchSuffix
 	devel:libavformat$secondaryArchSuffix

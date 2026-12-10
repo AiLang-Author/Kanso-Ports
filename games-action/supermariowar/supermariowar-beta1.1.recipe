@@ -28,7 +28,7 @@ PROVIDES="
 	cmd:smw_server
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libenet$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
 	lib:libSDL_image_1.2$secondaryArchSuffix
@@ -38,7 +38,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libenet$secondaryArchSuffix
 	devel:libSDL_1.2$secondaryArchSuffix
 	devel:libSDL_image_1.2$secondaryArchSuffix

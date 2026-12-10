@@ -45,7 +45,7 @@ PROVIDES="
 	lib:libQt6UiTools$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix == $libVersion
@@ -68,7 +68,7 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	qt6_tools$secondaryArchSuffix == $portVersion base
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 
 PROVIDES_qdoc="
@@ -77,7 +77,7 @@ PROVIDES_qdoc="
 	"
 REQUIRES_qdoc="
 	qt6_tools$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libclang$secondaryArchSuffix
 	lib:libLLVM$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
@@ -86,7 +86,7 @@ REQUIRES_qdoc="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libclang$secondaryArchSuffix >= $clangVer
 	devel:libclang_cpp$secondaryArchSuffix >= $clangVer
 	devel:libcrypto$secondaryArchSuffix

@@ -29,7 +29,7 @@ PROVIDES="
 	lib:liblabplot$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libqtadvanceddocking_qt6$secondaryArchSuffix
 	lib:libcantorlibs$secondaryArchSuffix
 	lib:libcerf$secondaryArchSuffix
@@ -97,7 +97,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:eigen$secondaryArchSuffix
 	devel:libqtadvanceddocking_qt6$secondaryArchSuffix
 	devel:libcantorlibs$secondaryArchSuffix

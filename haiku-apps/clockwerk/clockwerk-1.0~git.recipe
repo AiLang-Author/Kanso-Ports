@@ -27,12 +27,12 @@ PROVIDES="
 	app:Clockwerk = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libfreetype
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libfreetype
 	"
 BUILD_PREREQUIRES="

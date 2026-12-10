@@ -42,7 +42,7 @@ PROVIDES="
 	lib:libkformdesigner3.2$secondaryArchSuffix = $libVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	breeze_icons$secondaryArchSuffix
 	lib:libKChart$secondaryArchSuffix
 	lib:libKDb3$secondaryArchSuffix
@@ -85,7 +85,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= 5.77
 	breeze_icons$secondaryArchSuffix
 	qthaikuplugins$secondaryArchSuffix

@@ -44,7 +44,7 @@ PROVIDES="
 	app:CudaText
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	"
 if [ "$targetArchitecture" = x86_gcc2 ]; then

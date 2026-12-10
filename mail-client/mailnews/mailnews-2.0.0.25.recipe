@@ -20,7 +20,7 @@ PROVIDES="
 	app:MailNews = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libglib_2.0
 	lib:libIDL_2
 	lib:libintl
@@ -42,7 +42,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libIDL_2
 	devel:libglib_2.0
 	devel:libpng16

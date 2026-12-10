@@ -20,7 +20,7 @@ PROVIDES="
 	qt6_translations$secondaryArchSuffix = $portVersion compat >= 6
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 SUPPLEMENTS="
@@ -28,7 +28,7 @@ SUPPLEMENTS="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel == $portVersion
 	devel:libQt6Core$secondaryArchSuffix == $portVersion
 	"

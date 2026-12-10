@@ -22,7 +22,7 @@ PROVIDES="
 	lib:libKPim5KSieveUi$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libsasl2$secondaryArchSuffix
 	# KF5
 	lib:libKF5Auth$secondaryArchSuffix
@@ -74,7 +74,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libsasl2$secondaryArchSuffix
 	# KF5
 	extra_cmake_modules$secondaryArchSuffix >= 5.112.0

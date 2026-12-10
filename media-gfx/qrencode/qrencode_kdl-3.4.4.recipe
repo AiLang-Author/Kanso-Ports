@@ -24,7 +24,7 @@ PROVIDES="
 	qrencode_kdl = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 PROVIDES_devel="
@@ -32,11 +32,11 @@ PROVIDES_devel="
 	devel:libqrencode_kdl = 3.4.4 compat >= 3
 	"
 REQUIRES_devel="
-	haiku
+	kanso
 	"
 
 BUILD_PREREQUIRES="
-	haiku_devel
+	kanso_devel
 	cmd:gcc
 	cmd:ld
 	"

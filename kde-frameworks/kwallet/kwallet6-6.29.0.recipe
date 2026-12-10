@@ -25,7 +25,7 @@ PROVIDES="
 	lib:libKF6WalletBackend$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgcrypt$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libgio_2.0$secondaryArchSuffix
@@ -69,7 +69,7 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libgcrypt$secondaryArchSuffix

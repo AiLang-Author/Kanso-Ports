@@ -21,7 +21,7 @@ PROVIDES="
 	app:fuel
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:fossil
 	lib:libcrypto$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -37,7 +37,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libGL$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

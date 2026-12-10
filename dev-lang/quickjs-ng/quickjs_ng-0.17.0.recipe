@@ -28,7 +28,7 @@ PROVIDES="
 	lib:libqjs$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 REPLACES="quickjs$secondaryArchSuffix"
 
@@ -42,7 +42,7 @@ REQUIRES_devel="
 REPLACES_devel="quickjs${secondaryArchSuffix}_devel"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

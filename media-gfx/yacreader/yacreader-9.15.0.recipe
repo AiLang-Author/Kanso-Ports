@@ -39,7 +39,7 @@ PROVIDES="
 	app:YACReaderLibrary = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libglu$secondaryArchSuffix
 	lib:libpoppler$secondaryArchSuffix
@@ -54,7 +54,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	poppler24${secondaryArchSuffix}_qt5_devel
 	devel:libgl$secondaryArchSuffix
 	devel:libglu$secondaryArchSuffix

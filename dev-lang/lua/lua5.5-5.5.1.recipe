@@ -24,7 +24,7 @@ PROVIDES="
 	lib:liblua$secondaryArchSuffix = $portVersion compat >= 5.5
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libreadline$secondaryArchSuffix
 	"
 
@@ -42,7 +42,7 @@ CONFLICTS_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libreadline$secondaryArchSuffix >= 8
 	"
 BUILD_PREREQUIRES="

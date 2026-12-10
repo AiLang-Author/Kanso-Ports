@@ -266,7 +266,7 @@ PROVIDES="
 	"
 
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:qsystray
 	lib:libassimp$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
@@ -457,7 +457,7 @@ PROVIDES_devel="
 # and thus build Qt apps without any SSL support.
 REQUIRES_devel="
 	qt5$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libassimp$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
@@ -519,14 +519,14 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	qt5$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libLLVM$secondaryArchSuffix
 	lib:libstdc++$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libassimp$secondaryArchSuffix
 	devel:libclang$secondaryArchSuffix >= 21
 	devel:libclanganalysis$secondaryArchSuffix >= 21

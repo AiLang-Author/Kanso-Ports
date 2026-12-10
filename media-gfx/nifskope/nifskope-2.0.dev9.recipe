@@ -32,7 +32,7 @@ PROVIDES="
 	app:NifSkope = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libGL
 	lib:libGLU
 	lib:libQt5Core
@@ -45,7 +45,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	glm${secondaryArchSuffix}_devel
 	devel:libGLU
 	devel:libqhull_r

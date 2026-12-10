@@ -41,15 +41,15 @@ PROVIDES="
 	app:SymbolFinder
 	"
 REQUIRES="
-	haiku
+	kanso
 	# required by templates
-	haiku_devel
+	kanso_devel
 	lib:libpcre
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libpcre
 	unittest++_devel
 	devel:libz

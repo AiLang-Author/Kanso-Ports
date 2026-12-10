@@ -20,7 +20,7 @@ PROVIDES="
 	lib:libSDL2_Pango$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
 	lib:libpango_1.0$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
@@ -42,7 +42,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libSDL2_2.0$secondaryArchSuffix
 	devel:libpango_1.0$secondaryArchSuffix
 	devel:libintl$secondaryArchSuffix

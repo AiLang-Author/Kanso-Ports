@@ -21,7 +21,7 @@ PROVIDES="
 	"
 
 BUILD_PREREQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	app:DOSBox
 	cmd:awk
 	cmd:cc$secondaryArchSuffix

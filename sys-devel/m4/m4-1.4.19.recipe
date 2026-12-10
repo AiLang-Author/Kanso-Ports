@@ -33,7 +33,7 @@ PROVIDES="
 	cmd:m4$commandSuffix = $portVersion compat >= 1.4
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 if [ "$targetArchitecture" = x86_gcc2 ]; then
 	REPLACES="
@@ -42,7 +42,7 @@ if [ "$targetArchitecture" = x86_gcc2 ]; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:awk

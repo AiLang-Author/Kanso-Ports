@@ -45,7 +45,7 @@ PROVIDES="
 	cmd:wrc
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libvulkan$secondaryArchSuffix
 	lib:libusb$secondaryArchSuffix
@@ -57,7 +57,7 @@ BUILD_REQUIRES="
 	devel:libusb$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	cmd:autoconf
 	cmd:automake
 	cmd:cp

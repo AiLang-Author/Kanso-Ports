@@ -26,7 +26,7 @@ PROVIDES="
 	lib:libkioarchive$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libkdsoap$secondaryArchSuffix
 	lib:libKDSoapWSDiscoveryClient$secondaryArchSuffix
 	lib:libKF5Activities$secondaryArchSuffix
@@ -72,7 +72,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= 5.115
 	kdsoap_ws_discovery_client_qt5${secondaryArchSuffix}_devel
 	devel:libkdsoap$secondaryArchSuffix

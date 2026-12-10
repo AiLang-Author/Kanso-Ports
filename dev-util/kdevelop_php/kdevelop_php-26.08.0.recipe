@@ -18,7 +18,7 @@ PROVIDES="
 	lib:libkdevphpparser$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libKDevPlatformInterfaces$secondaryArchSuffix
 	lib:libKDevPlatformLanguage$secondaryArchSuffix
@@ -66,7 +66,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	kdevelop_pg_qt6${secondaryArchSuffix}_devel
 	devel:libKDevPlatformUtil$secondaryArchSuffix
 	# KF6

@@ -19,13 +19,13 @@ PROVIDES="
 	text_csv = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	text_csv_xs
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -34,7 +34,7 @@ PROVIDES="
 	lib:libQt5WebEngineWidgets$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libexecinfo$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
@@ -83,13 +83,13 @@ PROVIDES_devel="
 	devel:libQt5WebEngineWidgets$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES_devel="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	qtwebengine$secondaryArchSuffix == $portVersion base
 	devel:libQt5Designer$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libexecinfo$secondaryArchSuffix
 	devel:libexpat$secondaryArchSuffix
 	devel:libfontconfig$secondaryArchSuffix

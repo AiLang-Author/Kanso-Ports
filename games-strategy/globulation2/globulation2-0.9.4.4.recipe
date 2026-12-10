@@ -25,7 +25,7 @@ PROVIDES="
 	app:Globulation2
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libboost_thread$secondaryArchSuffix
 	lib:libfribidi$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -41,7 +41,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_filesystem$secondaryArchSuffix >= $boostMinimumVersion
 	devel:libfribidi$secondaryArchSuffix
 	devel:libglu$secondaryArchSuffix

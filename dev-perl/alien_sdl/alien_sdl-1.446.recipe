@@ -35,7 +35,7 @@ if [ -n "$secondaryArchSuffix" ]; then
 		"
 fi
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	capture_tiny
 	file_sharedir
 	file_which
@@ -43,7 +43,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	archive_extract
 	capture_tiny
 	file_sharedir

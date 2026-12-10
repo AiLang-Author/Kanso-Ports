@@ -39,7 +39,7 @@ PROVIDES="
 	lib:libeditorframework$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libGLEW$secondaryArchSuffix
@@ -67,7 +67,7 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	mygui$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libGLEW$secondaryArchSuffix
@@ -77,7 +77,7 @@ REQUIRES_tools="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libfreetype$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libGLEW$secondaryArchSuffix >= 2.2

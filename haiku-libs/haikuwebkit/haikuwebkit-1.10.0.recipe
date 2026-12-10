@@ -25,7 +25,7 @@ PROVIDES="
 	lib:libWebKitLegacy$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libatomic$secondaryArchSuffix
 	lib:libavif$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
@@ -56,7 +56,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	gcc${secondaryArchSuffix}_syslibs
 	gcc${secondaryArchSuffix}_syslibs_devel
 	devel:libavif$secondaryArchSuffix >= 16

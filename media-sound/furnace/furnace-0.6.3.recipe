@@ -119,7 +119,7 @@ PROVIDES="
 	app:Furnace = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libfftw3$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libfmt$secondaryArchSuffix
@@ -132,7 +132,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libfftw3$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix
 	devel:libfmt$secondaryArchSuffix

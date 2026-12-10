@@ -25,7 +25,7 @@ PROVIDES="
 	"
 
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgl$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix == $portVersion
 	lib:libQt5Gui$secondaryArchSuffix == $portVersion
@@ -39,14 +39,14 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	qt5_script$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix == $portVersion
 	devel:libQt5Gui$secondaryArchSuffix == $portVersion
 	devel:libQt5Widgets$secondaryArchSuffix == $portVersion
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libQt5Core$secondaryArchSuffix == $portVersion
 	devel:libQt5Gui$secondaryArchSuffix == $portVersion
 	devel:libQt5Widgets$secondaryArchSuffix == $portVersion

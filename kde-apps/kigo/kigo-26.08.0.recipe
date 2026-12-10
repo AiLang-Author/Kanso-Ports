@@ -21,7 +21,7 @@ PROVIDES="
 	app:Kigo = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:gnugo
 	lib:libGL$secondaryArchSuffix
 	lib:libKDEGames6$secondaryArchSuffix
@@ -57,7 +57,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libKDEGames6$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

@@ -18,7 +18,7 @@ PROVIDES="
 	app:54321 = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libpng16
 	lib:libSDL_1.2
 	lib:libSDL_image_1.2
@@ -26,7 +26,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libpng16
 	devel:libSDL_1.2
 	devel:libSDL_image_1.2

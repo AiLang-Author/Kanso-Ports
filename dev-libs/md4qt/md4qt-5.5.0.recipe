@@ -21,7 +21,7 @@ PROVIDES="
 	lib:libmd4qt$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
 	"
 
@@ -34,7 +34,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libQt6Core$secondaryArchSuffix
 	"

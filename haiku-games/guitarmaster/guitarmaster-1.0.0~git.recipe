@@ -20,12 +20,12 @@ PROVIDES="
 	app:GuitarMaster = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libGL
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libGL
 	"
 BUILD_PREREQUIRES="

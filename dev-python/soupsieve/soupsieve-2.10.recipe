@@ -14,7 +14,7 @@ CHECKSUM_SHA256="8596eb8967d744174820280fa62b4542a2e955bfaccca73ed8a13c6eb8e9b50
 ARCHITECTURES="any"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 
 PYTHON_VERSIONS=(3.10 3.14)
@@ -40,7 +40,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		haiku
+		kanso
 		cmd:python$pythonVersion
 		\""
 

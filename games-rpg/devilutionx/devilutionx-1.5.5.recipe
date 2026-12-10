@@ -29,7 +29,7 @@ PROVIDES="
 	app:DevilutionX = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libfmt$secondaryArchSuffix
 	lib:libSDL2_2.0$secondaryArchSuffix
@@ -41,7 +41,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libfmt$secondaryArchSuffix
 	devel:libgettextlib$secondaryArchSuffix
 	devel:libgtest$secondaryArchSuffix

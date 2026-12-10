@@ -71,7 +71,7 @@ PROVIDES="
 	app:LMMS
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libfftw3f$secondaryArchSuffix
 #	lib:libfltk$secondaryArchSuffix
 #	lib:libfltk_forms$secondaryArchSuffix
@@ -98,7 +98,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libfftw3f$secondaryArchSuffix
 	# Zyn sources not compatible with new fltk (known issue upstream)

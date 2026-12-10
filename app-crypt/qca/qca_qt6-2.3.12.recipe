@@ -28,7 +28,7 @@ PROVIDES="
 	lib:libqca_qt6$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	ca_root_certificates
 	lib:libcrypto$secondaryArchSuffix
 	lib:libnspr4$secondaryArchSuffix
@@ -62,12 +62,12 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	qca_qt6$secondaryArchSuffix == $portVersion
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libnss3$secondaryArchSuffix
 	devel:libQt6Core$secondaryArchSuffix

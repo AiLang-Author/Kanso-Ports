@@ -22,7 +22,7 @@ PROVIDES="
 	app:YouTubeDL_GUI$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:youtube_dl
 	lib:libcrypto$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
@@ -36,7 +36,7 @@ REQUIRES="
 	lib:libz$secondaryArchSuffix
 	"
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libQt5Core$secondaryArchSuffix

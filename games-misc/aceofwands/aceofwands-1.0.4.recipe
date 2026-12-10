@@ -17,13 +17,13 @@ PROVIDES="
 	app:aceofwands = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libjsoncpp$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcurl$secondaryArchSuffix
 	devel:libjsoncpp$secondaryArchSuffix
 	"

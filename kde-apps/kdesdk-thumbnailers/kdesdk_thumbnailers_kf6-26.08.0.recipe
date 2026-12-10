@@ -15,7 +15,7 @@ PROVIDES="
 	kdesdk_thumbnailers_kf6$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgettextpo$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
@@ -30,7 +30,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libgettextpo$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

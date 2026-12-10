@@ -15,12 +15,12 @@ PROVIDES="
 	cmd:ssh_askpass
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:ssh
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

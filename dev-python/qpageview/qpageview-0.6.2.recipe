@@ -16,7 +16,7 @@ PROVIDES="
 	qpageview = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 PROVIDES_python310="
 	qpageview_python310 = $portVersion
@@ -28,7 +28,7 @@ REQUIRES_python310="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	installer_python310
 	"
 BUILD_PREREQUIRES="

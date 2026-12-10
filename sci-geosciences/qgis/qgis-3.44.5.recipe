@@ -33,7 +33,7 @@ PROVIDES="
 	cmd:qgis = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
 	lib:libexiv2$secondaryArchSuffix
@@ -66,7 +66,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libexpat$secondaryArchSuffix
 	devel:libexiv2$secondaryArchSuffix

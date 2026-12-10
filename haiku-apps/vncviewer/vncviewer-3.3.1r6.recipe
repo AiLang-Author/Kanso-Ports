@@ -25,7 +25,7 @@ BUILD_REQUIRES="
 	devel:libz
 "
 BUILD_PREREQUIRES="
-	haiku_devel
+	kanso_devel
 	makefile_engine
 	cmd:gcc
 	cmd:make

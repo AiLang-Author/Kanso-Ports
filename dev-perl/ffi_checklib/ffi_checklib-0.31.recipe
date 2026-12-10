@@ -20,13 +20,13 @@ PROVIDES="
 	ffi_checklib = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	file_which
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

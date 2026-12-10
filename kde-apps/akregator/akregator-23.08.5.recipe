@@ -25,7 +25,7 @@ PROVIDES="
 	lib:libakregatorprivate$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libassuan$secondaryArchSuffix
 	lib:libdbus_1$secondaryArchSuffix
 	lib:libgpgmepp$secondaryArchSuffix
@@ -82,7 +82,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libGrantlee_Templates$secondaryArchSuffix
 	devel:libgpgmepp$secondaryArchSuffix
 	devel:libqgpgme$secondaryArchSuffix

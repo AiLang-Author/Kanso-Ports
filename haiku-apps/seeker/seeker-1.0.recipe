@@ -18,7 +18,7 @@ PROVIDES="
 	app:Seeker = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libsanta
 	"
 
@@ -26,7 +26,7 @@ BUILD_REQUIRES="
 	devel:libsanta
 	"
 BUILD_PREREQUIRES="
-	haiku_devel
+	kanso_devel
 	makefile_engine
 	cmd:gcc
 	cmd:ld

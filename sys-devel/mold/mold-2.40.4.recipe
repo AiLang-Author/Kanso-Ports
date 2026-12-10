@@ -30,7 +30,7 @@ PROVIDES="
 	cmd:mold$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libblake3$secondaryArchSuffix
 #	lib:libtbb$secondaryArchSuffix >= 12
 	lib:libzstd$secondaryArchSuffix
@@ -38,7 +38,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libblake3$secondaryArchSuffix
 #	devel:libtbb$secondaryArchSuffix >= 12 # let's use the bundled copy for now.
 	devel:libzstd$secondaryArchSuffix

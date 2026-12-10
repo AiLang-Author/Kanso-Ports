@@ -26,7 +26,7 @@ PROVIDES="
 	lib:libmaeparser$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libboost_iostreams$secondaryArchSuffix
 	lib:libboost_regex$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
@@ -41,7 +41,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_iostreams$secondaryArchSuffix >= $boostVersion
 	devel:libboost_regex$secondaryArchSuffix >= $boostVersion
 	devel:libz$secondaryArchSuffix

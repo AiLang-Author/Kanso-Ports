@@ -38,7 +38,7 @@ PROVIDES="
 	lib:libpoppler_cpp$secondaryArchSuffix = $libCppVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	poppler_data >= 0.4.12
 	lib:libcairo$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
@@ -91,7 +91,7 @@ PROVIDES_glib="
 	lib:libpoppler_glib$secondaryArchSuffix = $libGlibVersionCompat
 	"
 REQUIRES_glib="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	poppler25.12$secondaryArchSuffix == $portVersion base
 	lib:libcairo$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
@@ -135,7 +135,7 @@ PROVIDES_qt5="
 	lib:libpoppler_qt5$secondaryArchSuffix = $libQt5VersionCompat
 	"
 REQUIRES_qt5="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	poppler25.12$secondaryArchSuffix == $portVersion base
 	lib:libcurl$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
@@ -175,7 +175,7 @@ PROVIDES_qt6="
 	lib:libpoppler_qt6$secondaryArchSuffix = $libQt6VersionCompat
 	"
 REQUIRES_qt6="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	poppler25.12$secondaryArchSuffix == $portVersion base
 	lib:libcurl$secondaryArchSuffix
 	lib:libfontconfig$secondaryArchSuffix
@@ -225,7 +225,7 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	poppler25.12$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcairo$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
@@ -238,7 +238,7 @@ CONFLICTS_tools="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	poppler_data >= 0.4.12
 	devel:libboost_container$secondaryArchSuffix >= 1.90.0
 	devel:libcairo$secondaryArchSuffix

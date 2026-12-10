@@ -23,7 +23,7 @@ PROVIDES="
 	lib:libprimegen
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 PROVIDES_devel="
@@ -35,7 +35,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:gcc

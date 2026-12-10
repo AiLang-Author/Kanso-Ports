@@ -20,12 +20,12 @@ PROVIDES="
 	app:ponyexpress = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libcurl$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libcurl$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

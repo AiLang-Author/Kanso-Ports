@@ -51,7 +51,7 @@ PROVIDES="
 	lib:libOkteta3Gui$secondaryArchSuffix = 0.10.0 compat >= 0.10
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libKF5Attica$secondaryArchSuffix
 	lib:libKF5Auth$secondaryArchSuffix
 	lib:libKF5Bookmarks$secondaryArchSuffix
@@ -106,7 +106,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	shared_mime_info$secondaryArchSuffix
 	devel:libKF5Attica$secondaryArchSuffix

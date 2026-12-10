@@ -21,14 +21,14 @@ PROVIDES="
 	namespace_autoclean = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	b_hooks_endofscope
 	namespace_clean
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

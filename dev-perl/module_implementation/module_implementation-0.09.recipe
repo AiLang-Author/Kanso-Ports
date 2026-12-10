@@ -20,14 +20,14 @@ PROVIDES="
 	module_implementation = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	module_runtime
 	try_tiny
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

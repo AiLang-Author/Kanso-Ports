@@ -18,13 +18,13 @@ PROVIDES="
 	app:Abe= $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libSDL_1.2
 	lib:libSDL_mixer_1.2
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libSDL_1.2
 	devel:libSDL_mixer_1.2
 	"

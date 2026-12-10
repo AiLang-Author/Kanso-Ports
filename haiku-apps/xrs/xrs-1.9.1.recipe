@@ -24,14 +24,14 @@ PROVIDES="
 	app:XRS = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libfluidlite$secondaryArchSuffix
 	lib:libsamplerate$secondaryArchSuffix
 	lib:libsndfile$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libfluidlite$secondaryArchSuffix
 	devel:libsamplerate$secondaryArchSuffix
 	devel:libsndfile$secondaryArchSuffix

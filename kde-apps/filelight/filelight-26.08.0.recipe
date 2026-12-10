@@ -29,7 +29,7 @@ PROVIDES="
 	cmd:filelight = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
 	lib:libKF6ColorScheme$secondaryArchSuffix
@@ -58,7 +58,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	kquickcharts6$secondaryArchSuffix
 	devel:libqca_qt6$secondaryArchSuffix
 	# KF6

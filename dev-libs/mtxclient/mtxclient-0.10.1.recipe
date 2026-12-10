@@ -19,7 +19,7 @@ PROVIDES="
 	lib:libmatrix_client$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcoeurl$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
@@ -40,7 +40,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:nlohmann_json
 	devel:libcoeurl$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix

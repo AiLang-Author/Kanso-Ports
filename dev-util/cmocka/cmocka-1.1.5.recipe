@@ -23,7 +23,7 @@ PROVIDES="
 	lib:libcmocka$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_devel="
@@ -32,11 +32,11 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	cmocka$secondaryArchSuffix == $portVersion base
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

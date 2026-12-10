@@ -37,7 +37,7 @@ if [ -z "$secondaryArchSuffix" ]; then
 		"
 fi
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	ale${secondaryArchSuffix}_libs == $portVersion base
 	"
 
@@ -48,11 +48,11 @@ PROVIDES_libs="
 	lib:libale$secondaryArchSuffix = $portVersion
 	"
 REQUIRES_libs="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:cmake

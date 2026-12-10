@@ -34,7 +34,7 @@ if [ "$targetArchitecture" = x86_gcc2 ]; then
 fi
 
 REQUIRES="
-	haiku
+	kanso
 	numpy_$pythonPackage
 	pygame_$pythonPackage
 	cmd:python$pythonVersion

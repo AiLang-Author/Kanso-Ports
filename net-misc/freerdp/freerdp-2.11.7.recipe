@@ -29,7 +29,7 @@ PROVIDES="
 	lib:libwinpr_tools2$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libavformat$secondaryArchSuffix
 	lib:libavutil$secondaryArchSuffix
@@ -49,11 +49,11 @@ PROVIDES_devel="
 	"
 REQUIRES_devel="
 	freerdp$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libavcodec$secondaryArchSuffix >= 60
 	devel:libavformat$secondaryArchSuffix
 	devel:libavutil$secondaryArchSuffix

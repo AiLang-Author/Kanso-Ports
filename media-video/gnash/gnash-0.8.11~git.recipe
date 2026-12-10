@@ -50,7 +50,7 @@ PROVIDES="
 	lib:libgnashsound_$libVersion$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libagg$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
 	lib:libboost_program_options$secondaryArchSuffix
@@ -84,7 +84,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	ffmpeg${secondaryArchSuffix}_devel
 	devel:libagg$secondaryArchSuffix
 #	devel:libavcodec$secondaryArchSuffix

@@ -45,7 +45,7 @@ PROVIDES="
 	lib:libonlinetask_interfaces$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libalkimia6$secondaryArchSuffix
 	lib:libgpgmepp$secondaryArchSuffix
 	lib:libgmp$secondaryArchSuffix
@@ -111,7 +111,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libalkimia6$secondaryArchSuffix
 	devel:libgpgmepp$secondaryArchSuffix
 	devel:libqgpgmeqt6$secondaryArchSuffix

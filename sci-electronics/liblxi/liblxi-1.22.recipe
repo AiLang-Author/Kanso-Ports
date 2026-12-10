@@ -20,7 +20,7 @@ PROVIDES="
 	lib:liblxi$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 #	lib:libavahi_common$secondaryArchSuffix
 #	lib:libavahi_client$secondaryArchSuffix
 	lib:libxml2$secondaryArchSuffix
@@ -35,7 +35,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 #	devel:libavahi_common$secondaryArchSuffix
 #	devel:libavahi_client$secondaryArchSuffix
 	devel:libdns_sd$secondaryArchSuffix

@@ -18,7 +18,7 @@ PROVIDES="
 	test_file_sharedir = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	class_tiny
 	file_copy_recursive
 	file_sharedir
@@ -28,7 +28,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

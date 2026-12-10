@@ -16,14 +16,14 @@ PROVIDES="
 	data_compare = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	clone
 	file_find_rule
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

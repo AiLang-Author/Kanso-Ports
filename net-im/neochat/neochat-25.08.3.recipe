@@ -19,7 +19,7 @@ PROVIDES="
 	app:NeoChat = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	kquickimageeditor_kf6$secondaryArchSuffix
 	lib:libQuickChartsControls$secondaryArchSuffix
 	lib:libcmark$secondaryArchSuffix
@@ -71,7 +71,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	kquickimageeditor_kf6${secondaryArchSuffix}_devel
 	devel:libcmark$secondaryArchSuffix
 	devel:libicuuc$secondaryArchSuffix >= 74

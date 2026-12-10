@@ -22,13 +22,13 @@ PROVIDES="
 	app:BGhostview = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgs$secondaryArchSuffix >= 10
 	lib:libprefs$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libgs$secondaryArchSuffix >= 10
 	devel:libprefs$secondaryArchSuffix
 	"

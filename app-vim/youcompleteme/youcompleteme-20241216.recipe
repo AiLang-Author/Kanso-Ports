@@ -44,7 +44,7 @@ PROVIDES="
 	"
 
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:vim >= $VIM_VERSION
 	bottle_$pythonPackage
 	certifi_$pythonPackage
@@ -62,7 +62,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libabsl_base$secondaryArchSuffix
 	devel:libclang$secondaryArchSuffix >= $CLANG_VERSION
 	devel:libpython${PYTHON_VERSION}$secondaryArchSuffix

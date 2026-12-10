@@ -66,22 +66,22 @@ for p in $PROGS $SCRIPTS; do
 		"
 done
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libncurses$secondaryArchSuffix
 	"
 REQUIRES_devel="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	speech_tools$secondaryArchSuffix == $portVersion base
 	devel:libncurses$secondaryArchSuffix
 	"
 REQUIRES_tools="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	speech_tools$secondaryArchSuffix == $portVersion base
 	cmd:perl
 	lib:libncurses$secondaryArchSuffix
 	"
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libncurses$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

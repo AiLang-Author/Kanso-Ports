@@ -15,11 +15,11 @@ PROVIDES="
 	kdesdk_thumbnailers$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libgettextpo$secondaryArchSuffix
 	devel:libKF5Auth$secondaryArchSuffix

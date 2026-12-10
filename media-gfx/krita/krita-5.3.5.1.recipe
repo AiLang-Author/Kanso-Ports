@@ -59,7 +59,7 @@ PROVIDES="
 	lib:libkritawidgetutils$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libexiv2$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
 	lib:libfftw3$secondaryArchSuffix
@@ -115,7 +115,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 #	pyqt5${secondaryArchSuffix}_python310
 	devel:eigen$secondaryArchSuffix >= 5

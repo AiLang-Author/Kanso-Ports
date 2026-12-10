@@ -39,7 +39,7 @@ PROVIDES="
 	app:Sequitur = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libpng16
 	lib:libz
 	"
@@ -65,7 +65,7 @@ REQUIRES_devices="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libpng16
 	devel:libz
 	"

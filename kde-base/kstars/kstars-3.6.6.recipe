@@ -24,7 +24,7 @@ PROVIDES="
 	app:KStars$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libgsl$secondaryArchSuffix
 	lib:libgslcblas$secondaryArchSuffix
 	lib:libkdeinit5_kded5$secondaryArchSuffix
@@ -79,7 +79,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:eigen$secondaryArchSuffix
 	devel:libgsl$secondaryArchSuffix

@@ -18,11 +18,11 @@ PROVIDES="
 	cmd:qbe
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_PREREQUIRES="
-	haiku_devel
+	kanso_devel
 	cmd:gcc
 	cmd:make
 	"

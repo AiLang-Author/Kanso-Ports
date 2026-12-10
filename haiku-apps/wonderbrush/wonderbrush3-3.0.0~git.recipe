@@ -44,17 +44,17 @@ PROVIDES="
 	app:WonderBrush3 = $portVersion compat >= 3
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libfreetype
 	lib:libz
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libfreetype
 	"
 BUILD_PREREQUIRES="
-	haiku
+	kanso
 	cmd:gcc
 	cmd:jam
 	"

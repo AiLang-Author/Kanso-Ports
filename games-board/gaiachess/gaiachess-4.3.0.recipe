@@ -484,12 +484,12 @@ PROVIDES="
 	app:GaiaChess = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libzstd
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libzstd
 	"
 # rc, xres and mimeset ship with the base system in the build chroot and are

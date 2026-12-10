@@ -15,7 +15,7 @@ PROVIDES="
 	b_hooks_endofscope = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	module_implementation
 	sub_exporter_progressive
 	variable_magic
@@ -23,7 +23,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

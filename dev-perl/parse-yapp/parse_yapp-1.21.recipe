@@ -18,13 +18,13 @@ PROVIDES="
 	cmd:yapp
 	"
 REQUIRES="
-	haiku
+	kanso
 	vendor_perl
 	cmd:perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -18,14 +18,14 @@ PROVIDES="
 	list_someutils = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	list_someutils_xs
 	module_implementation
 	vendor_perl
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

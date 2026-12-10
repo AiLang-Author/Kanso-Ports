@@ -15,11 +15,11 @@ PROVIDES="
 	unrardll$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libunrar$secondaryArchSuffix
 	"
 
@@ -39,7 +39,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		haiku
+		kanso
 		cmd:python$pythonVersion
 		lib:libunrar$secondaryArchSuffix
 		\""

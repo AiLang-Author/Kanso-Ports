@@ -15,13 +15,13 @@ PROVIDES="
 	xml_libxml_simple = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	vendor_perl
 	xml_libxml
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

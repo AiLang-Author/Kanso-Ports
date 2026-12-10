@@ -33,7 +33,7 @@ PROVIDES="
 	"
 REQUIRES="
 	aspell_en
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libaspell$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libhunspell_1.7$secondaryArchSuffix
@@ -64,7 +64,7 @@ if $enableDocumentation; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libaspell$secondaryArchSuffix

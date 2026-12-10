@@ -45,7 +45,7 @@ PROVIDES="
 	lib:libopenbabel$secondaryArchSuffix = $openbabelLibVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcairo$secondaryArchSuffix
 	lib:libcoordgen$secondaryArchSuffix
 	lib:libmaeparser$secondaryArchSuffix
@@ -94,7 +94,7 @@ REQUIRES_tools="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	eigen3$secondaryArchSuffix
 	devel:libboost_iostreams$secondaryArchSuffix >= $boostVersion
 	devel:libboost_program_options$secondaryArchSuffix >= $boostVersion

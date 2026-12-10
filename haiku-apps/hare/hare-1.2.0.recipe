@@ -18,7 +18,7 @@ PROVIDES="
 	app:Hare = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:flac
 	cmd:gogo
 	cmd:lame
@@ -27,7 +27,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libtag
 	"
 BUILD_PREREQUIRES="

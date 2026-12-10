@@ -16,7 +16,7 @@ PROVIDES="
 	kio_gdrive$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	kaccounts_providers$secondaryArchSuffix
 	lib:libaccounts_qt5$secondaryArchSuffix
 	lib:libkaccounts$secondaryArchSuffix
@@ -47,7 +47,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	kaccounts_providers$secondaryArchSuffix
 	devel:libaccounts_qt5$secondaryArchSuffix
 	devel:libkaccounts$secondaryArchSuffix

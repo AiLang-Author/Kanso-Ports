@@ -16,7 +16,7 @@ PROVIDES="
 	cmd:package_stash_conflicts
 	"
 REQUIRES="
-	haiku
+	kanso
 	dist_checkconflicts
 	module_implementation
 	package_stash_xs
@@ -24,7 +24,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	cmd:make

@@ -16,13 +16,13 @@ PROVIDES="
 	app:WaveView = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libpcre
 	lib:libpcreposix
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libpcre
 	devel:libpcreposix
 	"

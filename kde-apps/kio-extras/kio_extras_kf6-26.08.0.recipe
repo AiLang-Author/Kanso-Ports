@@ -28,7 +28,7 @@ PROVIDES="
 	lib:libkioarchive6$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libIex_3_2$secondaryArchSuffix
 	lib:libIlmThread_3_2$secondaryArchSuffix
@@ -78,7 +78,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libIex_3_2$secondaryArchSuffix
 	devel:libIlmThread_3_2$secondaryArchSuffix
 	devel:libImath_3_1$secondaryArchSuffix

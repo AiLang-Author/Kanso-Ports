@@ -28,7 +28,7 @@ PROVIDES="
 	cmd:haikuporter = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:git
 	cmd:python$pythonVersion
 	"

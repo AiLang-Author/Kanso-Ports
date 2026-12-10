@@ -31,7 +31,7 @@ PROVIDES="
 	app:KolourPaint$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:kbuildsycoca5$secondaryArchSuffix
 	lib:libkdeinit5_kded5$secondaryArchSuffix
 	lib:libkdeinit5_klauncher$secondaryArchSuffix
@@ -79,7 +79,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libkdeinit5_kded5$secondaryArchSuffix
 	devel:libkdeinit5_klauncher$secondaryArchSuffix

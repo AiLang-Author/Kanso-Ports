@@ -20,7 +20,7 @@ PROVIDES="
 	app:NumptyPhysics
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libBox2D$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libSDL_1.2$secondaryArchSuffix
@@ -30,7 +30,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libBox2D$secondaryArchSuffix
 	devel:libGL$secondaryArchSuffix
 	devel:libSDL$secondaryArchSuffix

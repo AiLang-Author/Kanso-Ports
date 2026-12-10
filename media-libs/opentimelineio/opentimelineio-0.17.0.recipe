@@ -31,7 +31,7 @@ PROVIDES="
 	lib:libopentimelineio$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libImath_3_1$secondaryArchSuffix
 	"
 
@@ -45,7 +45,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libImath_3_1$secondaryArchSuffix
 	devel:librapidjson$secondaryArchSuffix
 	"

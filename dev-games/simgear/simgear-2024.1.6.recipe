@@ -19,7 +19,7 @@ PROVIDES="
 	lib:libSimGearScene$secondaryArchSuffix = $libVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcares$secondaryArchSuffix
 	lib:libcurl$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
@@ -40,7 +40,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	boost1.90${secondaryArchSuffix}_devel
 	devel:libcares$secondaryArchSuffix
 	devel:libcurl$secondaryArchSuffix

@@ -22,13 +22,13 @@ PROVIDES="
 	addon:craft_libretro$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	retroarch$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	mesa${secondaryArchSuffix}_devel
 	"
 BUILD_PREREQUIRES="

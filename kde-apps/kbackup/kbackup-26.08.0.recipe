@@ -26,7 +26,7 @@ PROVIDES="
 	cmd:kbackup = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libarchive$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	# KF6
@@ -60,7 +60,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libarchive$secondaryArchSuffix
 	# KF6
 	extra_cmake_modules$secondaryArchSuffix

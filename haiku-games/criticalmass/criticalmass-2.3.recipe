@@ -22,13 +22,13 @@ PROVIDES="
 	app:criticalmass = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libGL
 	lib:libGLU
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libGL
 	devel:libGLU
 	"

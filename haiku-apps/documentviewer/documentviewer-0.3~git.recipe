@@ -17,7 +17,7 @@ PROVIDES="
 	app:DocumentViewer = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libdjvulibre$secondaryArchSuffix
 	lib:libfreetype$secondaryArchSuffix
 	lib:libjbig2dec$secondaryArchSuffix
@@ -28,7 +28,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libdjvulibre$secondaryArchSuffix
 	devel:libfreetype$secondaryArchSuffix
 	devel:libjbig2dec$secondaryArchSuffix

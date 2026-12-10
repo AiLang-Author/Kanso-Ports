@@ -19,11 +19,11 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	sqlite${secondaryArchSuffix}_devel >= 3.36
 	"
 
@@ -44,7 +44,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 	fi
 
 	eval "REQUIRES_$pythonPackage=\"
-		haiku$secondaryArchSuffix
+		kanso$secondaryArchSuffix
 		lib:libsqlite3$secondaryArchSuffix
 		cmd:python$pythonVersion
 		\""

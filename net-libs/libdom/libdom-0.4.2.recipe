@@ -18,7 +18,7 @@ PROVIDES="
 	lib:libdom$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libexpat$secondaryArchSuffix
 	lib:libhubbub$secondaryArchSuffix
 	lib:libparserutils$secondaryArchSuffix
@@ -34,7 +34,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libexpat$secondaryArchSuffix
 	devel:libhubbub$secondaryArchSuffix >= 0.3.8
 	devel:libparserutils$secondaryArchSuffix >= 0.2.5

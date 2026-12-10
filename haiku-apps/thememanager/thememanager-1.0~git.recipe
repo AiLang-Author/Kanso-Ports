@@ -19,13 +19,13 @@ PROVIDES="
 	app:ThemeManager = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	"
 
 #XXX: suggests?
 #thememanager_themes
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	"
 BUILD_PREREQUIRES="
 	makefile_engine

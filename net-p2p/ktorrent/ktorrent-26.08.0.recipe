@@ -48,7 +48,7 @@ PROVIDES="
 	lib:libktcore$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	geoip$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -100,7 +100,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_thread$secondaryArchSuffix >= 1.90.0
 	devel:libgmp$secondaryArchSuffix
 	devel:libKTorrent6$secondaryArchSuffix

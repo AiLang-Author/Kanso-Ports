@@ -18,7 +18,7 @@ PROVIDES="
 	lib:libfdldr$secondaryArchSuffix = 35
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libelf$secondaryArchSuffix
 	"
 
@@ -33,7 +33,7 @@ REQUIRES_devel="
 "
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libelf$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="

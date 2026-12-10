@@ -49,7 +49,7 @@ PROVIDES="
 	cmd:qemu_storage_daemon$commandSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:iasl
 	cmd:smbd$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
@@ -162,7 +162,7 @@ BUILD_REQUIRES="
 	devel:libz$secondaryArchSuffix
 	"
 BUILD_PREREQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	cmd:awk
 	cmd:cmp
 	cmd:git

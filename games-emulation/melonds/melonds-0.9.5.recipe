@@ -18,7 +18,7 @@ PROVIDES="
 	app:melonDS = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libarchive$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libegl$secondaryArchSuffix
@@ -31,7 +31,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	xlibe${secondaryArchSuffix}_devel
 	devel:libarchive$secondaryArchSuffix
 	devel:libcrypto$secondaryArchSuffix >= 3

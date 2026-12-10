@@ -18,7 +18,7 @@ PROVIDES="
 	app:0ad$secondaryArchSuffix = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libboost_filesystem$secondaryArchSuffix
 	lib:libboost_system$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -43,7 +43,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libboost_system$secondaryArchSuffix >= 1.69.0
 	devel:libcurl$secondaryArchSuffix
 	devel:libsdl2$secondaryArchSuffix

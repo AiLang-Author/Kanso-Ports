@@ -32,7 +32,7 @@ PROVIDES="
 	app:Telegram
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libabsl_strings$secondaryArchSuffix
 	lib:libatomic$secondaryArchSuffix
 	lib:libavcodec$secondaryArchSuffix
@@ -84,7 +84,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	ffmpeg6${secondaryArchSuffix}_devel
 	qt6_tools${secondaryArchSuffix}_devel
 	devel:libabsl_strings$secondaryArchSuffix >= 2301.0.0

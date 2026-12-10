@@ -20,7 +20,7 @@ PROVIDES="
 	app:NeoChat = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	kirigami_addons$secondaryArchSuffix
 	kquickcharts$secondaryArchSuffix
 	kquickimageeditor$secondaryArchSuffix
@@ -74,7 +74,7 @@ CONFLICTS="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	kirigami_addons$secondaryArchSuffix
 	qqc2_desktop_style${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix

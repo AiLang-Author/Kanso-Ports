@@ -38,7 +38,7 @@ PROVIDES="
 	cmd:Maelstrom_netd$secondaryArchSuffix
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libSDL_1.2
 	lib:libSDL_net_1.2
 	"
@@ -48,7 +48,7 @@ BUILD_REQUIRES="
 	devel:libSDL_net
 	"
 BUILD_PREREQUIRES="
-	haiku_devel
+	kanso_devel
 	cmd:autom4te
 	cmd:gcc
 	cmd:ld

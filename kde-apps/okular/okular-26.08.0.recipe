@@ -29,7 +29,7 @@ PROVIDES="
 	lib:libOkular6Core$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libdjvulibre$secondaryArchSuffix
 	lib:libepub$secondaryArchSuffix
 	lib:libKExiv2Qt6$secondaryArchSuffix
@@ -93,7 +93,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libdjvulibre$secondaryArchSuffix
 	devel:libepub$secondaryArchSuffix
 	devel:libKExiv2Qt6$secondaryArchSuffix

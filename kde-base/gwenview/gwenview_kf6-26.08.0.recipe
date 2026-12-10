@@ -32,7 +32,7 @@ PROVIDES="
 	"
 REQUIRES="
 #	dbus$secondaryArchSuffix
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcfitsio$secondaryArchSuffix
 	lib:libexiv2$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
@@ -88,7 +88,7 @@ CONFLICTS="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcfitsio$secondaryArchSuffix
 	devel:libexiv2$secondaryArchSuffix
 	devel:libjpeg$secondaryArchSuffix

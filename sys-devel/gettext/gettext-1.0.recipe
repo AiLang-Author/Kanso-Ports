@@ -67,7 +67,7 @@ PROVIDES="
 	lib:libtextstyle$secondaryArchSuffix = $libtextstyleVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix == $libintlVersion
 	lib:libncurses$secondaryArchSuffix
@@ -86,7 +86,7 @@ PROVIDES_libintl="
 	lib:libintl$secondaryArchSuffix = $libintlVersionCompat
 	"
 REQUIRES_libintl="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libiconv$secondaryArchSuffix
 	"
 SUMMARY_libintl_devel="The gettext internationalization library (development files)"
@@ -118,7 +118,7 @@ PROVIDES_doc="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libiconv$secondaryArchSuffix
 	devel:libncurses$secondaryArchSuffix
 	"

@@ -32,7 +32,7 @@ REQUIRES="
 	objfw${secondaryArchSuffix}_devel == $portVersion
 	"
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libssl$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"
@@ -49,7 +49,7 @@ PROVIDES_libs="
 	lib:libobjfwrt$secondaryArchSuffix = $libobjfwrtVersionCompat
 	"
 REQUIRES_libs="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 PROVIDES_tls="
@@ -57,7 +57,7 @@ PROVIDES_tls="
 	lib:libobjfwtls$secondaryArchSuffix = $libobjfwtlsVersionCompat
 	"
 REQUIRES_tls="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libobjfw$secondaryArchSuffix == $libobjfwVersionCompat
 	lib:libobjfwrt$secondaryArchSuffix == $libobjfwrtVersionCompat
 	lib:libcrypto$secondaryArchSuffix
@@ -70,7 +70,7 @@ PROVIDES_hid="
 	lib:libobjfwhid$secondaryArchSuffix = $libobjfwhidVersionCompat
 	"
 REQUIRES_hid="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libobjfw$secondaryArchSuffix == $libobjfwVersionCompat
 	lib:libobjfwrt$secondaryArchSuffix == $libobjfwrtVersionCompat
 	"
@@ -83,7 +83,7 @@ PROVIDES_utils="
 	cmd:ofhttp = $portVersion compat >= 1.0
 	"
 REQUIRES_utils="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libobjfw$secondaryArchSuffix == $libobjfwVersionCompat
 	lib:libobjfwrt$secondaryArchSuffix == $libobjfwrtVersionCompat
 	lib:libobjfwtls$secondaryArchSuffix == $libobjfwtlsVersionCompat
@@ -104,7 +104,7 @@ PROVIDES_devel="
 	devel:libobjfwhid$secondaryArchSuffix = $libobjfwhidVersionCompat
 	"
 REQUIRES_devel="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libobjfw$secondaryArchSuffix == $libobjfwVersionCompat
 	lib:libobjfwhid$secondaryArchSuffix == $libobjfwhidVersionCompat
 	lib:libobjfwrt$secondaryArchSuffix == $libobjfwrtVersionCompat

@@ -26,7 +26,7 @@ PROVIDES="
 	lib:libKF5PrisonScanner$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libdmtx$secondaryArchSuffix
 	lib:libqrencode$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -44,7 +44,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	devel:libdmtx$secondaryArchSuffix
 	devel:libqrencode$secondaryArchSuffix

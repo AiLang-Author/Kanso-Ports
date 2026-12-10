@@ -28,7 +28,7 @@ PROVIDES="
 	lib:libxo$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku${secondaryArchSuffix}
+	kanso${secondaryArchSuffix}
 	lib:libcrypto$secondaryArchSuffix
 	lib:libintl$secondaryArchSuffix
 	"
@@ -53,12 +53,12 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	libxo$secondaryArchSuffix == $portVersion base
-	haiku${secondaryArchSuffix}
+	kanso${secondaryArchSuffix}
 	lib:libintl$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcrypto$secondaryArchSuffix >= 3
 	devel:libintl$secondaryArchSuffix
 	"

@@ -23,7 +23,7 @@ PROVIDES="
 	cmd:Indexer = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:liblayout$secondaryArchSuffix
 	lib:libsqlite3$secondaryArchSuffix
 	"
@@ -33,7 +33,7 @@ if [ "$targetArchitecture" = x86_gcc2 ]; then
 fi
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:liblayout$secondaryArchSuffix
 	devel:libsqlite3$secondaryArchSuffix
 	"

@@ -33,7 +33,7 @@ for pythonVersion in ${PYTHON_VERSIONS[@]}; do
 		\""
 
 	eval "REQUIRES_$pythonPackage=\"
-		haiku
+		kanso
 		six_$pythonPackage
 		webencodings_$pythonPackage
 		cmd:python$pythonVersion

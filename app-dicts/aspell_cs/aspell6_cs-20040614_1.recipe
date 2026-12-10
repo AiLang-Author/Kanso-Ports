@@ -15,7 +15,7 @@ PROVIDES="
 	aspell6_cs = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	aspell >= 0.60
 	"
 
@@ -23,7 +23,7 @@ BUILD_REQUIRES="
 	devel:libaspell
 	"
 BUILD_PREREQUIRES="
-	haiku_devel
+	kanso_devel
 	cmd:basename
 	cmd:make
 	cmd:prezip_bin

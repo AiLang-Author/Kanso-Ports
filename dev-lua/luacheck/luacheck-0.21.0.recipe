@@ -22,12 +22,12 @@ PROVIDES="
 	cmd:luacheck.lua
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:liblua >= 5.3
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:liblua >= 5.3
 	"
 BUILD_PREREQUIRES="

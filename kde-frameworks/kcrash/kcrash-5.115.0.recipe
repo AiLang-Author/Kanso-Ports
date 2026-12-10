@@ -17,7 +17,7 @@ PROVIDES="
 	lib:libKF5Crash$secondaryArchSuffix = $portVersion compat >= 5
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libKF5CoreAddons$secondaryArchSuffix
 	lib:libKF5WindowSystem$secondaryArchSuffix
 	lib:libQt5Core$secondaryArchSuffix
@@ -34,7 +34,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix >= $portVersion
 	devel:libKF5CoreAddons$secondaryArchSuffix == $portVersion
 	devel:libKF5WindowSystem$secondaryArchSuffix == $portVersion

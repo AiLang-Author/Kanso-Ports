@@ -32,7 +32,7 @@ PROVIDES="
 	lib:libwcs$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcfitsio$secondaryArchSuffix
 	lib:libgfortran$secondaryArchSuffix
 	"
@@ -55,7 +55,7 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	wcslib$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcfitsio$secondaryArchSuffix
 	lib:libgfortran$secondaryArchSuffix
 	lib:libquadmath$secondaryArchSuffix
@@ -65,7 +65,7 @@ REPLACES_tools="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libcfitsio$secondaryArchSuffix
 	devel:libgfortran$secondaryArchSuffix
 	"

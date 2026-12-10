@@ -34,7 +34,7 @@ PROVIDES="
 	lib:libjte$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libbz2$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
@@ -61,7 +61,7 @@ PROVIDES_tools="
 	"
 REQUIRES_tools="
 	jigit$secondaryArchSuffix == $portVersion base
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	cmd:awk
 	cmd:bash
 	cmd:wc
@@ -72,7 +72,7 @@ REQUIRES_tools="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libbz2$secondaryArchSuffix
 	devel:libz$secondaryArchSuffix
 	"

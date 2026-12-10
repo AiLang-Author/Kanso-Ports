@@ -18,12 +18,12 @@ PROVIDES="
 	cmd:searchapp
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libclucene_core
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libclucene_core
 	"
 BUILD_PREREQUIRES="

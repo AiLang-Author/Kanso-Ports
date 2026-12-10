@@ -26,7 +26,7 @@ PROVIDES="
 	lib:libQt6DataVisualizationQml$secondaryArchSuffix = $libVersionCompat
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libQt6Core$secondaryArchSuffix == $libVersion
 	lib:libQt6Gui$secondaryArchSuffix == $libVersion
@@ -48,7 +48,7 @@ REQUIRES_devel="
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libGL$secondaryArchSuffix
 	devel:libQt6Core$secondaryArchSuffix == $libVersion
 	devel:libQt6DBus$secondaryArchSuffix == $libVersion

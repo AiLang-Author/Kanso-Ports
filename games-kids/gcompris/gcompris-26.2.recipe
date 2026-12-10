@@ -31,7 +31,7 @@ PROVIDES="
 	cmd:gcompris = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	lib:libcrypto$secondaryArchSuffix
 	lib:libGL$secondaryArchSuffix
 	lib:libopenal$secondaryArchSuffix
@@ -69,7 +69,7 @@ REQUIRES_teachers="
 #	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	extra_cmake_modules$secondaryArchSuffix
 	qml_box2d_qt6$secondaryArchSuffix
 	qt6_tools${secondaryArchSuffix}_devel

@@ -27,7 +27,7 @@ PROVIDES="
 	cmd:to_erl = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	cmd:gcc
 	cmd:libtool
 	cmd:perl
@@ -41,7 +41,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libcrypto >= 3
 	devel:libGL
 	devel:libGLU

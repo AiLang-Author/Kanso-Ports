@@ -15,7 +15,7 @@ PROVIDES="
 	$portName = $portVersion
 	"
 REQUIRES="
-	haiku
+	kanso
 	lib:libcurl
 	lib:libGLU
 	lib:libnghttp2
@@ -28,7 +28,7 @@ REQUIRES="
 	"
 
 BUILD_REQUIRES="
-	haiku_devel
+	kanso_devel
 	devel:libcurl
 	devel:libGLU
 	devel:libnghttp2

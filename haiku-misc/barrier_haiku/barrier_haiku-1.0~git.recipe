@@ -45,11 +45,11 @@ PROVIDES="
 	add_on:barrier_client = $portVersion
 	"
 REQUIRES="
-	haiku$secondaryArchSuffix
+	kanso$secondaryArchSuffix
 	"
 
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	makefile_engine
 	"
 BUILD_PREREQUIRES="

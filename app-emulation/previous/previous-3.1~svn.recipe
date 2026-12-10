@@ -28,14 +28,14 @@ PROVIDES="
 	cmd:previous$commandSuffix = $portVersion
 	"
 REQUIRES="
-	haiku${secondaryArchSuffix}
+	kanso${secondaryArchSuffix}
 	lib:libpng16$secondaryArchSuffix
 	lib:libreadline$secondaryArchSuffix
 	lib:libsdl2_2.0$secondaryArchSuffix
 	lib:libz$secondaryArchSuffix
 	"
 BUILD_REQUIRES="
-	haiku${secondaryArchSuffix}_devel
+	kanso${secondaryArchSuffix}_devel
 	devel:libpng16$secondaryArchSuffix
 	devel:libreadline$secondaryArchSuffix
 	devel:libsdl2_2.0$secondaryArchSuffix
