@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 100 green, 6 yellow, 15 red, 15 not started.
+Counts: 102 green, 6 yellow, 15 red, 13 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -52,6 +52,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | batchrename | green | haiku-apps | 1000 | An application and Tracker add-on to rename multiple files at once | The source group list owns its items, `BObjectList<Group, true>`. The rename-group list does not. `localtime_r` needs `<ctime>`. Sources are in `src/renku/apps/batchrename`, output name `batchrename`. |
 | bdirectconnect | green | haiku-apps | 1000 | A P2P file sharing client for the Direct Connect Protocol | `private/interface/ColumnListView.h` and `ColumnTypes.h` are the public headers. `BONE_BUILD` selects the POSIX sockets. Sources are in `src/renku/apps/bdirectconnect`, output name `BDirectConnect`. |
 | bebattle | green | haiku-games | 1000 | A fun strategy board game | No source change. Sources are in `src/renku/apps/bebattle`. |
+| bebuilder | green | haiku-apps | 1000 | GUI designer for BeOS | Local `StringList.h` is included by path so it is not the kit header. A NUL byte is written with `Write("", 1)`. Debug output prints `ostrstream::str()`. Sources are in `src/renku/apps/bebuilder`, output name `BeBuilder`. |
 | befar | green | haiku-apps | 1000 | A two-panel filemanager | `<Be.h>` is the public file, entry, directory, and string headers. `<NetworkKit.h>` is `<NetAddress.h>` and `<NetEndpoint.h>`. Digit grouping writes through `LockBuffer`. Node-monitor `device` and `node` are read as `int32` and `int64`. `B_NOT_ALLOWED` is the same value as `B_ERROR`. The CD engine is not in the makefile. Sources are in `src/renku/apps/befar`, output name `BeFAR`. |
 | belife | green | haiku-apps | 1000 | Conway's Game of Life | `map.h` is `<map>`. The debug print uses `std::cout`. Sources are in `src/renku/apps/belife`. |
 | benettris | green | haiku-games | 1000 | Tetris client and server | Default arguments stay on the declarations. `accept` takes `socklen_t`. The receiver thread is `thread_func`. The player-number case is a signed byte. Sources are in `src/renku/apps/benettris`, output name `BeNetTris`. |
@@ -97,6 +98,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | microbe | green | haiku-apps | 1000 | Source code editor | The makefile builds the editor. The Python and LLVM plugins are not in it. Sources are in `src/renku/apps/microbe`, output name `Microbe`. |
 | mrpeeps | green | haiku-apps | 1000 | A simple, powerful contact manager | `LocaleRoster.h` is included by path so it is not the kit header. `B_NOT_ALLOWED` is `B_ERROR`, so the debug printer keeps the `B_ERROR` case. `time` and `localtime` need `<ctime>`. Sources are in `src/renku/apps/mrpeeps`, output name `MrPeeps`. |
 | netpulse | green | haiku-apps | 1000 | A replicant showing the network status | No source change. Sources are in `src/renku/apps/netpulse`. |
+| niue | green | haiku-apps | 1000 | An easy to use but powerful development environment | Old `be/` prefixes are the public headers. `fstream.h` is `<fstream>`. Cursor bytes are `unsigned char`. `WIFCORED` is `WCOREDUMP`. Draw and scroll types are `int32` and `uint32`. Sources are in `src/renku/apps/niue`, output name `Niue`. |
 | openoriginpackage | green | haiku-apps | 1000 | A Tracker add-on to find the package a file originates from | No source change. The binary name is `Open Origin Package`. Sources are in `src/renku/apps/openoriginpackage`. |
 | pad | green | app-text | 1000 | A freeware notepad program, similar to Apple's Notepad app | The headers lived beside `code/`, so both directories are flattened into the app directory. Sources are in `src/renku/apps/pad`. |
 | peek | green | haiku-apps | 1000 | Free image browser and viewer | `time` needs `<ctime>`. The mouse actions are `long` and are passed to `Set` as `int32`. `B_BACKGROUND_ERASE_TEXT` is `B_BACKGROUND_TEXT_OUTLINE`. `FindData` writes the byte count as `ssize_t`. `ViewImage.cpp` is not in the Makefile. Sources are in `src/renku/apps/peek`, output name `Peek`. |
@@ -159,14 +161,12 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | wakeup | red | haiku-apps | 1000 | An application that plays a sound after a given time | `FileGameSound.h`. The game kit is not ported. |
 | amc | not started | media-sound | 1000 | A'dam Music Composer |  |
 | beae | not started | haiku-apps | 300 | A well featured audio editor |  |
-| bebuilder | not started | haiku-apps | 1000 | GUI designer for BeOS |  |
 | bic | not started | haiku-apps | 1000 | WYSIWYG GUI designer |  |
 | gloom3d | not started | haiku-games | 1000 | Port of the Boom3D Quake-like engine to Haiku |  |
 | internalmidi | not started | haiku-apps | 1000 | A MIDI node creator |  |
 | mev | not started | haiku-apps | 1000 | A MIDI/music sequencer |  |
 | midikeyboard | not started | haiku-apps | 1000 | An on-screen MIDI Keyboard |  |
 | nanodot | not started | haiku-apps | 1000 | A minimal pattern-based MIDI sequencer |  |
-| niue | not started | haiku-apps | 1000 | An easy to use but powerful development environment |  |
 | q | not started | haiku-apps | 1000 | An interactive 'analogue' synth sequencer |  |
 | qscope | not started | haiku-apps | 1000 | A triggered oscilloscope application |  |
 | samedi | not started | haiku-apps | 1000 | Play back audio samples via MIDI |  |
