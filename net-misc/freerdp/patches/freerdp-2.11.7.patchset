@@ -1,25 +1,91 @@
-From 06019703b0cb76e612006d14d31a7d366a93849c Mon Sep 17 00:00:00 2001
-From: Gerasim Troeglazov <3dEyes@gmail.com>
-Date: Sat, 24 Dec 2022 21:11:16 +1000
-Subject: Add Haiku support
+From aaab2203d1d3a69a44be4da674d8abb22c801fc5 Mon Sep 17 00:00:00 2001
+From: Ailang-author <bob@pop-os.lan>
+Date: Thu, 10 Dec 2026 18:02:11 -0500
+Subject: [PATCH] Keep the FreeRDP Haiku window and drop the kernel semaphore.
 
+---
+ CMakeLists.txt                                |  19 +-
+ channels/rdpsnd/client/CMakeLists.txt         |   4 +
+ channels/rdpsnd/client/haiku/CMakeLists.txt   |  43 ++
+ channels/rdpsnd/client/haiku/rdpsnd_haiku.cpp | 220 +++++++++
+ channels/rdpsnd/client/haiku/ring_buffer.cpp  | 132 ++++++
+ channels/rdpsnd/client/haiku/ring_buffer.h    |  51 +++
+ channels/rdpsnd/client/rdpsnd_main.c          |   3 +
+ client/CMakeLists.txt                         |   5 +
+ client/Haiku/CMakeLists.txt                   |  36 ++
+ client/Haiku/ModuleOptions.cmake              |   4 +
+ client/Haiku/haiku_clipboard.cpp              | 433 ++++++++++++++++++
+ client/Haiku/haiku_clipboard.h                |  28 ++
+ client/Haiku/haiku_freerdp.cpp                | 392 ++++++++++++++++
+ client/Haiku/haiku_freerdp.h                  |  60 +++
+ client/Haiku/haiku_resources.rdef             |  48 ++
+ client/Haiku/haiku_view.cpp                   | 228 +++++++++
+ client/Haiku/haiku_view.h                     |  75 +++
+ client/Haiku/haiku_window.cpp                 | 181 ++++++++
+ client/Haiku/haiku_window.h                   |  50 ++
+ config.h.in                                   |   1 +
+ include/CMakeLists.txt                        |   2 +-
+ libfreerdp/locale/keyboard.c                  |   4 +-
+ winpr/CMakeLists.txt                          |   2 +-
+ winpr/include/CMakeLists.txt                  |   2 +-
+ winpr/include/winpr/winsock.h                 |   5 +
+ winpr/libwinpr/CMakeLists.txt                 |   4 +-
+ winpr/libwinpr/path/shell.c                   |  16 +-
+ winpr/libwinpr/synch/timer.c                  |   2 +
+ winpr/libwinpr/sysinfo/CMakeLists.txt         |   2 +-
+ winpr/libwinpr/utils/CMakeLists.txt           |   2 +-
+ winpr/libwinpr/winsock/CMakeLists.txt         |   4 +
+ winpr/libwinpr/winsock/winsock.c              |  23 +-
+ winpr/winpr.pc.in                             |   2 +-
+ 33 files changed, 2067 insertions(+), 16 deletions(-)
+ create mode 100644 channels/rdpsnd/client/haiku/CMakeLists.txt
+ create mode 100644 channels/rdpsnd/client/haiku/rdpsnd_haiku.cpp
+ create mode 100644 channels/rdpsnd/client/haiku/ring_buffer.cpp
+ create mode 100644 channels/rdpsnd/client/haiku/ring_buffer.h
+ create mode 100644 client/Haiku/CMakeLists.txt
+ create mode 100644 client/Haiku/ModuleOptions.cmake
+ create mode 100644 client/Haiku/haiku_clipboard.cpp
+ create mode 100644 client/Haiku/haiku_clipboard.h
+ create mode 100644 client/Haiku/haiku_freerdp.cpp
+ create mode 100644 client/Haiku/haiku_freerdp.h
+ create mode 100644 client/Haiku/haiku_resources.rdef
+ create mode 100644 client/Haiku/haiku_view.cpp
+ create mode 100644 client/Haiku/haiku_view.h
+ create mode 100644 client/Haiku/haiku_window.cpp
+ create mode 100644 client/Haiku/haiku_window.h
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 67f3437..a48a4b2 100644
+index 67f3437..86d489a 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -599,6 +599,16 @@ if(OPENBSD)
+@@ -129,7 +129,7 @@ endif()
+ 
+ message(STATUS "Git Revision ${GIT_REVISION}")
+ 
+-set(FREERDP_INCLUDE_DIR "include/freerdp${FREERDP_VERSION_MAJOR}/")
++set(FREERDP_INCLUDE_DIR "${CMAKE_INSTALL_INCLUDEDIR}/freerdp${FREERDP_VERSION_MAJOR}/")
+ 
+ # Compatibility options
+ if(DEFINED STATIC_CHANNELS)
+@@ -599,6 +599,23 @@ if(OPENBSD)
  	set(WITH_WAYLAND "OFF")
  endif()
  
-+# Haiku
++# The window and the media-kit player need the app kit.
++# This does not test the Haiku kernel.
++include(CheckIncludeFileCXX)
++check_include_file_cxx(Application.h FREERDP_HAVE_APPKIT)
++
 +if(HAIKU)
 +	set(WITH_MANPAGES "ON")
++	set(WITH_WAYLAND "OFF")
++endif()
++
++if(HAIKU OR FREERDP_HAVE_APPKIT)
 +	set(WITH_ALSA "OFF")
 +	set(WITH_PULSE "OFF")
 +	set(WITH_OSS "OFF")
 +	set(WITH_MEDIA_KIT "ON")
-+	set(WITH_WAYLAND "OFF")
 +endif()
 +
  # Android
@@ -91,10 +157,10 @@ index 0000000..b8eec21
 +set_property(TARGET ${MODULE_NAME} PROPERTY FOLDER "Channels/${CHANNEL_NAME}/Client/haiku")
 diff --git a/channels/rdpsnd/client/haiku/rdpsnd_haiku.cpp b/channels/rdpsnd/client/haiku/rdpsnd_haiku.cpp
 new file mode 100644
-index 0000000..3925eb3
+index 0000000..7995f14
 --- /dev/null
 +++ b/channels/rdpsnd/client/haiku/rdpsnd_haiku.cpp
-@@ -0,0 +1,218 @@
+@@ -0,0 +1,220 @@
 +/**
 + * FreeRDP: A Remote Desktop Protocol Implementation
 + *
@@ -121,6 +187,8 @@ index 0000000..3925eb3
 +
 +#include <freerdp/types.h>
 +#include <freerdp/codec/dsp.h>
++
++#include <unistd.h>
 +
 +#include <SoundPlayer.h>
 +
@@ -152,7 +220,7 @@ index 0000000..3925eb3
 +		memset(ptr + readed, 0, len - readed);
 +}
 +
-+static BOOL rdpsnd_haiku_format_supported(rdpsndDevicePlugin* __unused device, const AUDIO_FORMAT* format)
++static BOOL rdpsnd_haiku_format_supported(rdpsndDevicePlugin*, const AUDIO_FORMAT* format)
 +{
 +	if (format->wFormatTag == WAVE_FORMAT_PCM)
 +	{
@@ -162,7 +230,7 @@ index 0000000..3925eb3
 +	return 0;
 +}
 +
-+static BOOL rdpsnd_haiku_set_volume(rdpsndDevicePlugin* __unused device, UINT32 __unused value)
++static BOOL rdpsnd_haiku_set_volume(rdpsndDevicePlugin*, UINT32)
 +{
 +	return TRUE;
 +}
@@ -219,7 +287,7 @@ index 0000000..3925eb3
 +        len -= writed;
 +        src_ptr += writed;
 +
-+        snooze(100);
++        usleep(100);
 +    }
 +    
 +	rdpsnd_haiku_start(device);
@@ -227,7 +295,7 @@ index 0000000..3925eb3
 +	return 10;
 +}
 +
-+static int rdpsnd_haiku_open(rdpsndDevicePlugin* device, const AUDIO_FORMAT* format, unsigned int __unused latency)
++static int rdpsnd_haiku_open(rdpsndDevicePlugin* device, const AUDIO_FORMAT* format, unsigned int)
 +{
 +	rdpsndHaikuPlugin* p = THIS(device);
 +
@@ -315,7 +383,7 @@ index 0000000..3925eb3
 +}
 diff --git a/channels/rdpsnd/client/haiku/ring_buffer.cpp b/channels/rdpsnd/client/haiku/ring_buffer.cpp
 new file mode 100644
-index 0000000..aed0929
+index 0000000..686725f
 --- /dev/null
 +++ b/channels/rdpsnd/client/haiku/ring_buffer.cpp
 @@ -0,0 +1,132 @@
@@ -362,7 +430,7 @@ index 0000000..aed0929
 +        BufferSize = 0;
 +    }
 +
-+    if((locker=create_sem(1,"locker")) >= B_OK)
++    if (pthread_mutex_init(&locker, NULL) == 0)
 +        initialized = true;
 +    else
 +        delete[] Buffer;
@@ -373,7 +441,7 @@ index 0000000..aed0929
 +    if (initialized)
 +    {
 +        delete[] Buffer;
-+        delete_sem(locker);
++        pthread_mutex_destroy(&locker);
 +    }
 +}
 +
@@ -390,11 +458,11 @@ index 0000000..aed0929
 +int
 +RingBuffer::Read(unsigned char *data, int size)
 +{
-+    acquire_sem(locker);
++    pthread_mutex_lock(&locker);
 +
 +    if (data == 0 || size <= 0 || writeBytesAvailable == BufferSize)
 +    {
-+        release_sem(locker);
++        pthread_mutex_unlock(&locker);
 +        return 0;
 +    }
 +
@@ -417,17 +485,17 @@ index 0000000..aed0929
 +    reader = (reader + size) % BufferSize;
 +    writeBytesAvailable += size;
 +
-+    release_sem(locker);
++    pthread_mutex_unlock(&locker);
 +    return size;
 +}
 +
 +int
 +RingBuffer::Write(unsigned char *data, int size)
 +{
-+    acquire_sem(locker);
++    pthread_mutex_lock(&locker);
 +
 +    if( data == 0 || size <= 0 || writeBytesAvailable == 0 ) {
-+        release_sem(locker);
++        pthread_mutex_unlock(&locker);
 +        return 0;
 +    }
 +
@@ -448,15 +516,15 @@ index 0000000..aed0929
 +    writer = (writer + size) % BufferSize;
 +    writeBytesAvailable -= size;
 +
-+    release_sem(locker);
++    pthread_mutex_unlock(&locker);
 +    return size;
 +}
 diff --git a/channels/rdpsnd/client/haiku/ring_buffer.h b/channels/rdpsnd/client/haiku/ring_buffer.h
 new file mode 100644
-index 0000000..f286916
+index 0000000..3f44291
 --- /dev/null
 +++ b/channels/rdpsnd/client/haiku/ring_buffer.h
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,51 @@
 +/**
 + * FreeRDP: A Remote Desktop Protocol Implementation
 + *
@@ -478,7 +546,8 @@ index 0000000..f286916
 +#ifndef FREERDP_RDPSND_MEDIAKIT_RINGBUFFER_H
 +#define FREERDP_RDPSND_MEDIAKIT_RINGBUFFER_H
 +
-+#include <OS.h>
++#include <pthread.h>
++#include <SupportDefs.h>
 +
 +class RingBuffer {
 +
@@ -501,7 +570,7 @@ index 0000000..f286916
 +    int writer;
 +    int writeBytesAvailable;
 +
-+    sem_id locker;
++    pthread_mutex_t locker;
 +
 +    bool initialized;
 +};
@@ -521,20 +590,8 @@ index 3de4cbc..1024841 100644
  #if defined(WITH_OSS)
  		{ "oss", "" },
  #endif
-diff --git a/client/.gitignore b/client/.gitignore
-index 7c1ea95..ee0bf56 100644
---- a/client/.gitignore
-+++ b/client/.gitignore
-@@ -4,6 +4,7 @@
- !/iOS
- !/Mac
- !/Sample
-+!/Haiku
- !/Windows
- !/X11
- !/Wayland
 diff --git a/client/CMakeLists.txt b/client/CMakeLists.txt
-index af7606b..ec26961 100644
+index af7606b..11eaf75 100644
 --- a/client/CMakeLists.txt
 +++ b/client/CMakeLists.txt
 @@ -54,6 +54,11 @@ if(FREERDP_VENDOR AND WITH_CLIENT)
@@ -542,7 +599,7 @@ index af7606b..ec26961 100644
  		add_subdirectory(Android)
  	endif()
 +
-+	if(HAIKU)
++	if(HAIKU OR FREERDP_HAVE_APPKIT)
 +		message(STATUS "Adding Haiku client")
 +		add_subdirectory(Haiku)
 +	endif()
@@ -2096,10 +2153,10 @@ index 0000000..1c9f7a6
 +}
 diff --git a/client/Haiku/haiku_window.h b/client/Haiku/haiku_window.h
 new file mode 100644
-index 0000000..00e0c83
+index 0000000..5689542
 --- /dev/null
 +++ b/client/Haiku/haiku_window.h
-@@ -0,0 +1,51 @@
+@@ -0,0 +1,50 @@
 +/**
 + * FreeRDP: A Remote Desktop Protocol Implementation
 + *
@@ -2128,7 +2185,6 @@ index 0000000..00e0c83
 +#include <Application.h>
 +#include <Window.h>
 +#include <View.h>
-+#include <OS.h>
 +
 +#include "haiku_freerdp.h"
 +#include "haiku_view.h"
@@ -2163,6 +2219,19 @@ index 9644ab9..2140e2e 100644
  
  #cmakedefine WITH_VAAPI
  
+diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
+index a020dc5..4f9f35a 100644
+--- a/include/CMakeLists.txt
++++ b/include/CMakeLists.txt
+@@ -19,7 +19,7 @@
+ 
+ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/freerdp/version.h.in ${CMAKE_CURRENT_BINARY_DIR}/freerdp/version.h)
+ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/freerdp/build-config.h.in ${CMAKE_CURRENT_BINARY_DIR}/freerdp/build-config.h)
+-set(FREERDP_INSTALL_INCLUDE_DIR include/freerdp${FREERDP_VERSION_MAJOR}/freerdp)
++set(FREERDP_INSTALL_INCLUDE_DIR ${CMAKE_INSTALL_INCLUDEDIR}/freerdp${FREERDP_VERSION_MAJOR}/freerdp)
+ 
+ file(GLOB FREERDP_HEADERS "freerdp/*.h")
+ install(FILES ${FREERDP_HEADERS} DESTINATION ${FREERDP_INSTALL_INCLUDE_DIR} COMPONENT headers)
 diff --git a/libfreerdp/locale/keyboard.c b/libfreerdp/locale/keyboard.c
 index 4c5ae03..bed3980 100644
 --- a/libfreerdp/locale/keyboard.c
@@ -2185,6 +2254,32 @@ index 4c5ae03..bed3980 100644
  
  #ifdef WITH_XKBFILE
  	if (status < 0)
+diff --git a/winpr/CMakeLists.txt b/winpr/CMakeLists.txt
+index 748582b..5f85a04 100644
+--- a/winpr/CMakeLists.txt
++++ b/winpr/CMakeLists.txt
+@@ -238,7 +238,7 @@ if(${CMAKE_VERSION} VERSION_GREATER "2.8.10")
+ 
+ 	SetFreeRDPCMakeInstallDir(WINPR_CMAKE_INSTALL_DIR "WinPR${WINPR_VERSION_MAJOR}")
+ 
+-	set(WINPR_INCLUDE_DIR "include/winpr${WINPR_VERSION_MAJOR}")
++	set(WINPR_INCLUDE_DIR "${CMAKE_INSTALL_INCLUDEDIR}/winpr${WINPR_VERSION_MAJOR}")
+ 
+ 	configure_package_config_file(WinPRConfig.cmake.in ${CMAKE_CURRENT_BINARY_DIR}/WinPRConfig.cmake
+ 		INSTALL_DESTINATION ${WINPR_CMAKE_INSTALL_DIR}
+diff --git a/winpr/include/CMakeLists.txt b/winpr/include/CMakeLists.txt
+index 452383d..577f604 100644
+--- a/winpr/include/CMakeLists.txt
++++ b/winpr/include/CMakeLists.txt
+@@ -17,7 +17,7 @@
+ 
+ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/winpr/version.h.in ${CMAKE_CURRENT_BINARY_DIR}/winpr/version.h)
+ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/winpr/wtypes.h.in ${CMAKE_CURRENT_BINARY_DIR}/winpr/wtypes.h)
+-set(WINPR_INSTALL_INCLUDE_DIR include/winpr${WINPR_VERSION_MAJOR}/winpr)
++set(WINPR_INSTALL_INCLUDE_DIR ${CMAKE_INSTALL_INCLUDEDIR}/winpr${WINPR_VERSION_MAJOR}/winpr)
+ 
+ file(GLOB WINPR_HEADERS "winpr/*.h")
+ install(FILES ${WINPR_HEADERS} DESTINATION ${WINPR_INSTALL_INCLUDE_DIR} COMPONENT headers)
 diff --git a/winpr/include/winpr/winsock.h b/winpr/include/winpr/winsock.h
 index 1677609..7912ee5 100644
 --- a/winpr/include/winpr/winsock.h
@@ -2443,68 +2538,5 @@ index 6b0c950..f94f8f9 100644
 +Libs.private: -ldl -lnetwork -lm -lpthread
  Cflags: -I${includedir}
 -- 
-2.43.2
-
-
-From a48b688eb7b7e40b50d598f7ee6c44e1f99d78be Mon Sep 17 00:00:00 2001
-From: Schrijvers Luc <begasus@gmail.com>
-Date: Sat, 20 Apr 2024 11:53:38 +0200
-Subject: Fix headers installation paths, fix cmake configuration paths for
- includeDir
-
-
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index a48a4b2..40c705f 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -129,7 +129,7 @@ endif()
- 
- message(STATUS "Git Revision ${GIT_REVISION}")
- 
--set(FREERDP_INCLUDE_DIR "include/freerdp${FREERDP_VERSION_MAJOR}/")
-+set(FREERDP_INCLUDE_DIR "${CMAKE_INSTALL_INCLUDEDIR}/freerdp${FREERDP_VERSION_MAJOR}/")
- 
- # Compatibility options
- if(DEFINED STATIC_CHANNELS)
-diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
-index a020dc5..4f9f35a 100644
---- a/include/CMakeLists.txt
-+++ b/include/CMakeLists.txt
-@@ -19,7 +19,7 @@
- 
- configure_file(${CMAKE_CURRENT_SOURCE_DIR}/freerdp/version.h.in ${CMAKE_CURRENT_BINARY_DIR}/freerdp/version.h)
- configure_file(${CMAKE_CURRENT_SOURCE_DIR}/freerdp/build-config.h.in ${CMAKE_CURRENT_BINARY_DIR}/freerdp/build-config.h)
--set(FREERDP_INSTALL_INCLUDE_DIR include/freerdp${FREERDP_VERSION_MAJOR}/freerdp)
-+set(FREERDP_INSTALL_INCLUDE_DIR ${CMAKE_INSTALL_INCLUDEDIR}/freerdp${FREERDP_VERSION_MAJOR}/freerdp)
- 
- file(GLOB FREERDP_HEADERS "freerdp/*.h")
- install(FILES ${FREERDP_HEADERS} DESTINATION ${FREERDP_INSTALL_INCLUDE_DIR} COMPONENT headers)
-diff --git a/winpr/CMakeLists.txt b/winpr/CMakeLists.txt
-index 748582b..5f85a04 100644
---- a/winpr/CMakeLists.txt
-+++ b/winpr/CMakeLists.txt
-@@ -238,7 +238,7 @@ if(${CMAKE_VERSION} VERSION_GREATER "2.8.10")
- 
- 	SetFreeRDPCMakeInstallDir(WINPR_CMAKE_INSTALL_DIR "WinPR${WINPR_VERSION_MAJOR}")
- 
--	set(WINPR_INCLUDE_DIR "include/winpr${WINPR_VERSION_MAJOR}")
-+	set(WINPR_INCLUDE_DIR "${CMAKE_INSTALL_INCLUDEDIR}/winpr${WINPR_VERSION_MAJOR}")
- 
- 	configure_package_config_file(WinPRConfig.cmake.in ${CMAKE_CURRENT_BINARY_DIR}/WinPRConfig.cmake
- 		INSTALL_DESTINATION ${WINPR_CMAKE_INSTALL_DIR}
-diff --git a/winpr/include/CMakeLists.txt b/winpr/include/CMakeLists.txt
-index 452383d..577f604 100644
---- a/winpr/include/CMakeLists.txt
-+++ b/winpr/include/CMakeLists.txt
-@@ -17,7 +17,7 @@
- 
- configure_file(${CMAKE_CURRENT_SOURCE_DIR}/winpr/version.h.in ${CMAKE_CURRENT_BINARY_DIR}/winpr/version.h)
- configure_file(${CMAKE_CURRENT_SOURCE_DIR}/winpr/wtypes.h.in ${CMAKE_CURRENT_BINARY_DIR}/winpr/wtypes.h)
--set(WINPR_INSTALL_INCLUDE_DIR include/winpr${WINPR_VERSION_MAJOR}/winpr)
-+set(WINPR_INSTALL_INCLUDE_DIR ${CMAKE_INSTALL_INCLUDEDIR}/winpr${WINPR_VERSION_MAJOR}/winpr)
- 
- file(GLOB WINPR_HEADERS "winpr/*.h")
- install(FILES ${WINPR_HEADERS} DESTINATION ${WINPR_INSTALL_INCLUDE_DIR} COMPONENT headers)
--- 
-2.43.2
+2.43.0
 
