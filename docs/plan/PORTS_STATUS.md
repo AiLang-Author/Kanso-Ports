@@ -1,9 +1,9 @@
 # RenkuPorts status
 
-Living list for the easy Haiku-native ports: a recipe whose
-`REQUIRES` is only `haiku`, that builds with `makefile_engine`,
-and that ships with no patches. 136 ports. The VFS work is
-handed off and is not tracked here.
+Living list for the easy Haiku-native ports. 149 ports.
+The opening set required only `haiku`, `makefile_engine`, and no patches.
+The later rows are other apps that require only `haiku`.
+The VFS work is handed off and is not tracked here.
 
 Checked 2026-12-09 against the kit headers with host g++.
 Green means every translation unit compiles. The application
@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 105 green, 6 yellow, 15 red, 10 not started.
+Counts: 118 green, 6 yellow, 15 red, 10 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -45,6 +45,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | alivejournal | green | haiku-apps | 100 | A client for the LiveJournal online journalling community | `<NetworkKit.h>` is `<NetEndpoint.h>`. Sources are in `src/renku/apps/alivejournal`, output name `AliveJournal`. |
 | animator | green | haiku-apps | 1000 | A small stop-motion tool | `list` and its iterator are `std::list`. Sources are in `src/renku/apps/animator`. |
 | app2png | green | dev-util | 1000 | Turn legacy BeOS application icons into PNGs | No source change. Sources are in `src/renku/apps/app2png`, output name `app2png`. |
+| attrify | green | haiku-apps | 1000 | A powerful attribute editor for Haiku | `kernel/fs_attr.h` is `<fs_attr.h>`. Sources are in `src/renku/apps/attrify`, output name `Attrify`. |
 | auralillusion | green | media-sound | 1000 | An audio sample editor | `LOAD.h` includes `FilePanel.h`. The two `MessageReceived` handlers call `BWindow`. Sources are in `src/renku/apps/auralillusion`, output name `Ai4`. |
 | backup | green | haiku-apps | 1000 | A backup application for Haiku | No source change. Sources are in `src/renku/apps/backup`. |
 | bafx | green | haiku-apps | 1000 | A file manager for Haiku | `kernel/fs_attr.h` is the flat `<fs_attr.h>`. `struct tm` needs `<ctime>`. A missing file reports `B_ENTRY_NOT_FOUND`. Sources are in `src/renku/apps/bafx`. |
@@ -53,6 +54,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | bdirectconnect | green | haiku-apps | 1000 | A P2P file sharing client for the Direct Connect Protocol | `private/interface/ColumnListView.h` and `ColumnTypes.h` are the public headers. `BONE_BUILD` selects the POSIX sockets. Sources are in `src/renku/apps/bdirectconnect`, output name `BDirectConnect`. |
 | bebattle | green | haiku-games | 1000 | A fun strategy board game | No source change. Sources are in `src/renku/apps/bebattle`. |
 | bebuilder | green | haiku-apps | 1000 | GUI designer for BeOS | Local `StringList.h` is included by path so it is not the kit header. A NUL byte is written with `Write("", 1)`. Debug output prints `ostrstream::str()`. Sources are in `src/renku/apps/bebuilder`, output name `BeBuilder`. |
+| becheckers | green | haiku-games | 1000 | A simple checkers game for two players | No source change. Sources are in `src/renku/apps/becheckers`, output name `BeCheckers`. |
 | befar | green | haiku-apps | 1000 | A two-panel filemanager | `<Be.h>` is the public file, entry, directory, and string headers. `<NetworkKit.h>` is `<NetAddress.h>` and `<NetEndpoint.h>`. Digit grouping writes through `LockBuffer`. Node-monitor `device` and `node` are read as `int32` and `int64`. `B_NOT_ALLOWED` is the same value as `B_ERROR`. The CD engine is not in the makefile. Sources are in `src/renku/apps/befar`, output name `BeFAR`. |
 | belife | green | haiku-apps | 1000 | Conway's Game of Life | `map.h` is `<map>`. The debug print uses `std::cout`. Sources are in `src/renku/apps/belife`. |
 | benettris | green | haiku-games | 1000 | Tetris client and server | Default arguments stay on the declarations. `accept` takes `socklen_t`. The receiver thread is `thread_func`. The player-number case is a signed byte. Sources are in `src/renku/apps/benettris`, output name `BeNetTris`. |
@@ -76,15 +78,22 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | copynametoclipboard | green | haiku-apps | 1000 | A Tracker add-on to get the path to a file quick and easy | No source change. Sources are in `src/renku/apps/copynametoclipboard`. |
 | debugmonitor | green | haiku-apps | 1000 | A tiny but useful software for debugging | Scribble is a separate sample and DebugClient is a static library. Neither is in the build. Sources are in `src/renku/apps/debugmonitor`. |
 | deeperpeople | green | haiku-apps | 1000 | A contacts application | Default arguments stay on the declarations. Node-monitor `device`, `node`, and `directory` are read as `int32` and `int64`. Sources are in `src/renku/apps/deeperpeople`. |
+| deskbareyes | green | haiku-apps | 1000 | Deskbar is watching you! | No source change. Sources are in `src/renku/apps/deskbareyes`, output name `DeskbarEyes`. |
 | desknotes | green | haiku-apps | 1000 | A tool to put simple sticky notes on the Desktop | No source change. Sources are in `src/renku/apps/desknotes`. |
+| dockbert | green | haiku-apps | 1000 | A dock-like Deskbar alternative | `locale/Locale.h` is `<Locale.h>`. Node-monitor `device` and `node` are read as `int32` and `int64`. Team ids stored in a `BList` are read back through `intptr_t`. Sources are in `src/renku/apps/dockbert`, output name `Dockbert`. |
+| emailviews | green | haiku-apps | 1000 | Native query-based email client | `mail/` and `private/` prefixes are the public headers. Node-monitor `device` and `node` are read as `int32` and `int64`. Sources are in `src/renku/apps/emailviews`, output name `EmailViews`. |
+| filecropper | green | haiku-apps | 1000 | A tool to truncate files of any kind | No source change. Sources are in `src/renku/apps/filecropper`, output name `FileCropper`. |
 | filwip | green | haiku-apps | 1000 | A tool to clean temporary and unwanted files | Node-monitor `device`, `node`, and directory ids are read as `int32` and `int64`. `RLIMIT_NOVMON` has no Linux equivalent, so that call returns without setting a limit. Sources are in `src/renku/apps/filwip`. |
 | flyingtroll | green | haiku-apps | 300 | A simple app for browsing local documentation | No source change. Sources are in `src/renku/apps/flyingtroll`. |
 | foldershaper | green | haiku-apps | 1000 | A tool to retro-fit looks and layout of existing folders | No source change. Sources are in `src/renku/apps/foldershaper`. |
 | fontboy | green | haiku-apps | 1000 | A small application to show your installed fonts | The app's `ColorItem.h` and `ColorPreview.h` are included by path, so they are not the kit headers of the same name. `os/support/ByteOrder.h` is `<ByteOrder.h>`, and `htonl` needs `<arpa/inet.h>`. `TestFFont.cpp` and the SplitPane demo are separate programs and are not in the Makefile. Sources are in `src/renku/apps/fontboy`, output name `FontBoy`. |
+| fortuna | green | haiku-apps | 1000 | A small GUI for showing the well known fortunes | No source change. Sources are in `src/renku/apps/fortuna`, output name `Fortuna`. |
 | ftppositive | green | haiku-apps | 1000 | A simple graphical FTP client | Linux sockets replace `sin_len` and `SO_NONBLOCK`. The EUC-JP and Shift-JIS encoder add-ons compile and are not in the application. Also provides an add-on. Sources are in `src/renku/apps/ftppositive`. |
 | functionplotter | green | haiku-apps | 1000 | Plots an abitrary number of functions in parameter form | `be/support/List.h` is `<List.h>`. `cout` is `std::cout`. Sources are in `src/renku/apps/functionplotter`. |
+| genesis_commander | green | haiku-apps | 1000 | A traditional two pane filemanager | Node-monitor `device` and `node` are read as `int32` and `int64`. Sources are in `src/renku/apps/genesis_commander`, output name `GenesisCommander`. |
 | globe | green | haiku-apps | 100 | A web editor | The app's `ToolBar.h` is included by path, so it is not the kit `BToolBar`. Sources are in `src/renku/apps/globe`, output name `Globe`. |
 | gloom3d | green | haiku-games | 1000 | Port of the Boom3D Quake-like engine to Haiku | No source change. The frame is a `BDirectWindow`. The makefile names the game kit, and no game-kit header is included. Sources are in `src/renku/apps/gloom3d`, output name `Gloom3D`. |
+| goingdown | green | haiku-apps | 1000 | A Gopher Client for Haiku | No source change. Sources are in `src/renku/apps/goingdown`, output name `GoingDown`. |
 | haikuwebsearch | green | haiku-apps | 1000 | A search application | The search button runs `xdg-open` on the query URL. Sources are in `src/renku/apps/haikuwebsearch`. |
 | hdialog | green | haiku-apps | 1000 | Create GUI dialogs from shell scripts | No source change. Sources are in `src/renku/apps/hdialog`, output name `hdialog`. |
 | hexvexed | green | haiku-games | 1000 | A tile puzzle game for Haiku | No source change. Sources are in `src/renku/apps/hexvexed`. |
@@ -99,10 +108,13 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | microbe | green | haiku-apps | 1000 | Source code editor | The makefile builds the editor. The Python and LLVM plugins are not in it. Sources are in `src/renku/apps/microbe`, output name `Microbe`. |
 | mrpeeps | green | haiku-apps | 1000 | A simple, powerful contact manager | `LocaleRoster.h` is included by path so it is not the kit header. `B_NOT_ALLOWED` is `B_ERROR`, so the debug printer keeps the `B_ERROR` case. `time` and `localtime` need `<ctime>`. Sources are in `src/renku/apps/mrpeeps`, output name `MrPeeps`. |
 | netpulse | green | haiku-apps | 1000 | A replicant showing the network status | No source change. Sources are in `src/renku/apps/netpulse`. |
+| nightandday | green | haiku-apps | 1000 | Automatic desktop color changer | `time` and `localtime` need `<ctime>`. Sources are in `src/renku/apps/nightandday`, output name `NightAndDay`. |
 | niue | green | haiku-apps | 1000 | An easy to use but powerful development environment | Old `be/` prefixes are the public headers. `fstream.h` is `<fstream>`. Cursor bytes are `unsigned char`. `WIFCORED` is `WCOREDUMP`. Draw and scroll types are `int32` and `uint32`. Sources are in `src/renku/apps/niue`, output name `Niue`. |
 | openoriginpackage | green | haiku-apps | 1000 | A Tracker add-on to find the package a file originates from | No source change. The binary name is `Open Origin Package`. Sources are in `src/renku/apps/openoriginpackage`. |
 | pad | green | app-text | 1000 | A freeware notepad program, similar to Apple's Notepad app | The headers lived beside `code/`, so both directories are flattened into the app directory. Sources are in `src/renku/apps/pad`. |
 | peek | green | haiku-apps | 1000 | Free image browser and viewer | `time` needs `<ctime>`. The mouse actions are `long` and are passed to `Set` as `int32`. `B_BACKGROUND_ERASE_TEXT` is `B_BACKGROUND_TEXT_OUTLINE`. `FindData` writes the byte count as `ssize_t`. `ViewImage.cpp` is not in the Makefile. Sources are in `src/renku/apps/peek`, output name `Peek`. |
+| peggy | green | haiku-games | 1000 | A board game inspired by Mastermind(tm) | No source change. Sources are in `src/renku/apps/peggy`, output name `Peggy`. |
+| phantomlimb | green | haiku-apps | 1000 | Generate tones and test your discrimination of frequency deltas | `kernel/OS.h` is `<OS.h>`. `media/SoundPlayer.h` is `<SoundPlayer.h>`. `PI` is the build define. `LRUEntry.cpp` is not in the build. Sources are in `src/renku/apps/phantomlimb`, output name `PhantomLimb`. |
 | ponpokodiff | green | haiku-apps | 1000 | A tool to compare text files | Node-monitor `device` and `node` are read as `int32` and `int64`. `DiffData.h` includes `Path.h`. `TextFileFilter.cpp` includes `string.h`. `DirectoryData.cpp` is not in the upstream Makefile and is excluded. Sources are in `src/renku/apps/ponpokodiff`. |
 | ppviewer | green | haiku-apps | 1000 | Decrypts your PowerPacker encrypted files | `ppcrack.c` is a separate program and is not in the build. Sources are in `src/renku/apps/ppviewer`, output name `ppviewer`. |
 | qscope | green | haiku-apps | 1000 | A triggered oscilloscope application | `<MediaKit.h>` is `<MediaDefs.h>`. The subscriber, the DAC stream, and the ADC stream are in the sources. `FindMessage` uses the index overload. Sources are in `src/renku/apps/qscope`, output name `QScope`. |
@@ -113,6 +125,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | remotecontrol | green | haiku-apps | 1000 | Remote control your Haiku machines with ease! | The client, the server, the input filter, and the input device compile. Also provides an add-on. Sources are in `src/renku/apps/remotecontrol`. |
 | rename | green | haiku-apps | 1000 | A Tracker add-on to rename multiple files at once | The `be/` include prefix is dropped. The binary name is `ReName`. Sources are in `src/renku/apps/rename`. |
 | resourceedit | green | haiku-apps | 1000 | Graphical RSRC resource editor | The separator row uses `~0u` so the size is a `uint32`. `AboutWindow.cpp` is a vendored copy of the kit class and is not in the build. Sources are in `src/renku/apps/resourceedit`. |
+| romannumbers | green | haiku-apps | 1000 | A long-range bidirectional roman-to-decimal numbers converter | `time` needs `<ctime>`. Sources are in `src/renku/apps/romannumbers`, output name `RomanNumbers`. |
 | runprogram | green | haiku-apps | 1000 | A simple program for running a quick terminal command | `BObjectList` takes ownership as a template argument, `BObjectList<entry_ref, true>`. Sources are in `src/renku/apps/runprogram`. |
 | screenkeyboard | green | haiku-misc | 1000 | An onscreen virtual keyboard | The input device add-on compiles. The makefile output name is `screen_keyboard`. Sources are in `src/renku/apps/screenkeyboard`. |
 | serviceswatcher | green | haiku-apps | 1000 | Monitor the status of the system servers, Deskbar and Tracker | The `DrawItem` default argument stays on the declaration. Sources are in `src/renku/apps/serviceswatcher`. |
