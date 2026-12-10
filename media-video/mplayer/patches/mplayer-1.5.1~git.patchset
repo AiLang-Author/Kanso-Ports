@@ -1,8 +1,24 @@
-From 25eabeaba10ccba7f6e558b060e60136a8af93ff Mon Sep 17 00:00:00 2001
-From: Zoltan Mizsei <zmizsei@extrowerk.com>
-Date: Mon, 22 Apr 2019 11:38:50 +0200
-Subject: Haiku implementation
+From a30d864c65fca757f4203961727fb65ad341f3dd Mon Sep 17 00:00:00 2001
+From: Ailang-author <bob@pop-os.lan>
+Date: Thu, 10 Dec 2026 16:22:21 -0500
+Subject: [PATCH] Keep the MPlayer Haiku window and drop the kernel port
 
+---
+ Makefile               |   3 +
+ configure              |  39 +++++-
+ libao2/ao_haiku.cpp    | 269 ++++++++++++++++++++++++++++++++++++
+ libao2/audio_out.c     |   4 +
+ libvo/haiku_common.cpp | 307 +++++++++++++++++++++++++++++++++++++++++
+ libvo/haiku_common.h   |  69 +++++++++
+ libvo/video_out.c      |   4 +
+ libvo/vo_haiku.cpp     | 187 +++++++++++++++++++++++++
+ path.c                 |  18 +++
+ stream/stream_smb.c    |   2 +-
+ 10 files changed, 898 insertions(+), 4 deletions(-)
+ create mode 100644 libao2/ao_haiku.cpp
+ create mode 100644 libvo/haiku_common.cpp
+ create mode 100644 libvo/haiku_common.h
+ create mode 100644 libvo/vo_haiku.cpp
 
 diff --git a/Makefile b/Makefile
 index b6c6039..1d199c7 100644
@@ -19,7 +35,7 @@ index b6c6039..1d199c7 100644
  SRCS_MPLAYER-$(SNDIO)         += libao2/ao_sndio.c
  SRCS_MPLAYER-$(SUNAUDIO)      += libao2/ao_sun.c
 diff --git a/configure b/configure
-index 1fb9a4d..c6dea88 100755
+index 1fb9a4d..16eda5b 100755
 --- a/configure
 +++ b/configure
 @@ -233,12 +233,13 @@ sunos()     { issystem "SunOS"; }
@@ -91,21 +107,18 @@ index 1fb9a4d..c6dea88 100755
  if darwin; then
    extra_cflags="-mdynamic-no-pic $extra_cflags"
    _timer=timer-darwin.c
-@@ -6097,6 +6108,29 @@ fi
+@@ -6097,6 +6108,26 @@ fi
  echores "$_v4l2"
  
  
 +echocheck "Haiku"
 +if test "$_haiku" = auto || test "$_haiku" = yes ; then
-+  cat > $TMPC << EOF
-+int main(void) {
-+#ifdef __HAIKU__
-+  return 0;
-+#endif
-+}
++  cat > $TMPCPP << EOF
++#include <Application.h>
++int main(void) { return 0; }
 +EOF
 +   _haiku=no
-+   cc_check && _haiku=yes
++   cxx_check && _haiku=yes
 +fi
 +if test "$_haiku" = yes ; then
 +  def_haiku='#define CONFIG_HAIKU 1'
@@ -121,7 +134,7 @@ index 1fb9a4d..c6dea88 100755
  
  #########
  # AUDIO #
-@@ -8312,7 +8346,7 @@ fi
+@@ -8312,7 +8343,7 @@ fi
  # (FIXME: 'echocheck "dynamic linking"' above and modify here accordingly)
  ld_dl_dynamic=''
  freebsd || netbsd || openbsd || dragonfly || bsdos && ld_dl_dynamic='-rdynamic'
@@ -130,7 +143,7 @@ index 1fb9a4d..c6dea88 100755
    ld_dl_dynamic='-rdynamic'
  fi
  
-@@ -8815,6 +8849,7 @@ RADIO_CAPTURE=$_radio_capture
+@@ -8815,6 +8846,7 @@ RADIO_CAPTURE=$_radio_capture
  REAL_CODECS = $_real
  S3FB = $_s3fb
  SDL = $_sdl
@@ -138,7 +151,7 @@ index 1fb9a4d..c6dea88 100755
  SDL_IMAGE = $sdl_image
  SPEEX = $_speex
  STREAM_CACHE = $_stream_cache
-@@ -9424,6 +9459,7 @@ $def_quartz
+@@ -9424,6 +9456,7 @@ $def_quartz
  $def_s3fb
  $def_sdl
  $def_sdl_sdl_h
@@ -148,13 +161,16 @@ index 1fb9a4d..c6dea88 100755
  $def_tdfxvid
 diff --git a/libao2/ao_haiku.cpp b/libao2/ao_haiku.cpp
 new file mode 100644
-index 0000000..e50f1dc
+index 0000000..ab54981
 --- /dev/null
 +++ b/libao2/ao_haiku.cpp
-@@ -0,0 +1,195 @@
+@@ -0,0 +1,269 @@
 +/*
 + * Haiku audio output driver for MPlayer
 + * (c) 2011 3dEyes**
++ *
++ * The player is BSoundPlayer. There is no game-kit stream and no
++ * process-global BApplication constructed at load time.
 + */
 +
 +#include <stdio.h>
@@ -162,10 +178,7 @@ index 0000000..e50f1dc
 +#include <string.h>
 +#include <sys/time.h>
 +#include <Application.h>
-+#include <PushGameSound.h>
 +#include <SoundPlayer.h>
-+
-+#include "config.h"
 +
 +extern "C" {
 +#include "config.h"
@@ -175,7 +188,6 @@ index 0000000..e50f1dc
 +#include "mp_msg.h"
 +#include "help_mp.h"
 +#include "osdep/timer.h"
-+#include "libavutil/fifo.h"
 +}
 +
 +static const ao_info_t info =
@@ -185,6 +197,16 @@ index 0000000..e50f1dc
 +	"3dEyes** (3dEyes@gmail.com)",
 +	""
 +};
++
++static int control(int cmd, void *arg);
++static int init(int rate, int channels, int format, int flags);
++static void uninit(int immed);
++static void reset(void);
++static int get_space(void);
++static int play(void *data, int len, int flags);
++static float get_delay(void);
++static void audio_pause(void);
++static void audio_resume(void);
 +
 +extern "C" {
 +ao_functions_t audio_out_haiku =
@@ -202,47 +224,96 @@ index 0000000..e50f1dc
 +	};
 +}
 +
-+
-+
-+#define SAMPLESIZE 1024
 +#define CHUNK_SIZE 4096
 +#define NUM_CHUNKS 10
 +#define BUFFSIZE (NUM_CHUNKS * CHUNK_SIZE)
 +
-+static AVFifoBuffer *buffer;
++static unsigned char *pcm_buf = NULL;
++static int pcm_cap = 0;
++static int pcm_r = 0;
++static int pcm_w = 0;
++static int pcm_count = 0;
++static unsigned char silence = 0;
 +
-+BApplication app("application/x-vnd.mplayer");
++static BApplication *player_app = NULL;
 +static BSoundPlayer *player = NULL;
 +
-+static int write_buffer(unsigned char* data,int len){
-+	int free = av_fifo_space(buffer);
-+	if (len > free) len = free;
-+	return av_fifo_generic_write(buffer, data, len, NULL);
-+}
++static int write_buffer(unsigned char *data, int len)
++{
++	int free_bytes = pcm_cap - pcm_count;
++	int first;
 +
-+
-+static int read_buffer(unsigned char* data,int len){
-+	int buffered = av_fifo_size(buffer);
-+	if (len > buffered) len = buffered;
-+	av_fifo_generic_read(buffer, data, len, NULL);
++	if (pcm_buf == NULL)
++		return 0;
++	if (len > free_bytes)
++		len = free_bytes;
++	first = pcm_cap - pcm_w;
++	if (first > len)
++		first = len;
++	memcpy(pcm_buf + pcm_w, data, first);
++	if (len > first)
++		memcpy(pcm_buf, data + first, len - first);
++	pcm_w += len;
++	if (pcm_w >= pcm_cap)
++		pcm_w -= pcm_cap;
++	pcm_count += len;
 +	return len;
 +}
 +
-+//BSoundPlayer proc func
-+static void proc(void *cookie, void *buffer, size_t len, const media_raw_audio_format &format)
++static void read_buffer(unsigned char *data, int len)
 +{
-+	read_buffer((unsigned char*)buffer, len);
++	int n = pcm_count;
++	int first;
++
++	if (n > len)
++		n = len;
++	if (pcm_buf != NULL && n > 0) {
++		first = pcm_cap - pcm_r;
++		if (first > n)
++			first = n;
++		memcpy(data, pcm_buf + pcm_r, first);
++		if (n > first)
++			memcpy(data + first, pcm_buf, n - first);
++		pcm_r += n;
++		if (pcm_r >= pcm_cap)
++			pcm_r -= pcm_cap;
++		pcm_count -= n;
++	}
++	if (n < len)
++		memset(data + n, silence, len - n);
 +}
 +
-+// to set/get/query special features/parameters
-+static int control(int cmd,void *arg){
++static void proc(void *cookie, void *buffer, size_t len,
++	const media_raw_audio_format &format)
++{
++	(void)cookie;
++	(void)format;
++	read_buffer((unsigned char *)buffer, (int)len);
++}
++
++static int control(int cmd, void *arg)
++{
++	(void)cmd;
++	(void)arg;
 +	return CONTROL_UNKNOWN;
 +}
 +
-+// open & setup audio device
-+// return: 1=success 0=fail
-+static int init(int rate,int channels,int format,int flags){
-+	buffer = av_fifo_alloc(BUFFSIZE);
++static int init(int rate, int channels, int format, int flags)
++{
++	media_raw_audio_format hspec;
++	int bits;
++
++	(void)flags;
++	if (be_app == NULL)
++		player_app = new BApplication("application/x-vnd.mplayer");
++
++	pcm_buf = (unsigned char *)malloc(BUFFSIZE);
++	if (pcm_buf == NULL)
++		return 0;
++	pcm_cap = BUFFSIZE;
++	pcm_r = 0;
++	pcm_w = 0;
++	pcm_count = 0;
 +
 +	ao_data.channels = channels;
 +	ao_data.samplerate = rate;
@@ -250,105 +321,121 @@ index 0000000..e50f1dc
 +	ao_data.outburst = CHUNK_SIZE;
 +	ao_data.format = format;
 +
-+	media_raw_audio_format hspec = {
-+		rate,
-+		channels,
-+		media_raw_audio_format::B_AUDIO_SHORT,
-+		B_MEDIA_LITTLE_ENDIAN,
-+		CHUNK_SIZE /  2
-+	};
++	hspec.frame_rate = rate;
++	hspec.channel_count = channels;
++	hspec.format = media_raw_audio_format::B_AUDIO_SHORT;
++	hspec.byte_order = B_MEDIA_LITTLE_ENDIAN;
++	hspec.buffer_size = CHUNK_SIZE;
++	silence = 0;
 +
-+	switch(format) {
-+		case AF_FORMAT_U8:
-+			hspec.format = media_raw_audio_format::B_AUDIO_UCHAR;
-+			break;
-+		case AF_FORMAT_S8:
-+			hspec.format = media_raw_audio_format::B_AUDIO_CHAR;;
-+			break;
-+		case AF_FORMAT_S16_LE:
-+			hspec.format = media_raw_audio_format::B_AUDIO_SHORT;
-+			hspec.byte_order = B_MEDIA_LITTLE_ENDIAN;
-+			break;
-+		case AF_FORMAT_S16_BE:
-+			hspec.format = media_raw_audio_format::B_AUDIO_SHORT;
-+			hspec.byte_order = B_MEDIA_BIG_ENDIAN;
-+			break;
-+		case AF_FORMAT_FLOAT_LE:
-+			hspec.format = media_raw_audio_format::B_AUDIO_FLOAT;
-+			hspec.byte_order = B_MEDIA_LITTLE_ENDIAN;
-+			break;
-+		case AF_FORMAT_FLOAT_BE:
-+			hspec.format = media_raw_audio_format::B_AUDIO_FLOAT;
-+			hspec.byte_order = B_MEDIA_BIG_ENDIAN;
-+			break;
-+		default:
-+			hspec.format = media_raw_audio_format::B_AUDIO_SHORT;
-+			hspec.byte_order = B_MEDIA_LITTLE_ENDIAN;
-+			ao_data.format = AF_FORMAT_S16_LE;
-+			break;
++	switch (format) {
++	case AF_FORMAT_U8:
++		hspec.format = media_raw_audio_format::B_AUDIO_UCHAR;
++		silence = 128;
++		break;
++	case AF_FORMAT_S8:
++		hspec.format = media_raw_audio_format::B_AUDIO_CHAR;
++		break;
++	case AF_FORMAT_S16_LE:
++		hspec.format = media_raw_audio_format::B_AUDIO_SHORT;
++		hspec.byte_order = B_MEDIA_LITTLE_ENDIAN;
++		break;
++	case AF_FORMAT_S16_BE:
++		hspec.format = media_raw_audio_format::B_AUDIO_SHORT;
++		hspec.byte_order = B_MEDIA_BIG_ENDIAN;
++		break;
++	case AF_FORMAT_FLOAT_LE:
++		hspec.format = media_raw_audio_format::B_AUDIO_FLOAT;
++		hspec.byte_order = B_MEDIA_LITTLE_ENDIAN;
++		break;
++	case AF_FORMAT_FLOAT_BE:
++		hspec.format = media_raw_audio_format::B_AUDIO_FLOAT;
++		hspec.byte_order = B_MEDIA_BIG_ENDIAN;
++		break;
++	default:
++		hspec.format = media_raw_audio_format::B_AUDIO_SHORT;
++		hspec.byte_order = B_MEDIA_LITTLE_ENDIAN;
++		ao_data.format = AF_FORMAT_S16_LE;
++		break;
 +	}
 +
-+	hspec.buffer_size = CHUNK_SIZE / (af_fmt2bits(ao_data.format) / 8);
-+	ao_data.bps = channels * rate * (af_fmt2bits(ao_data.format) / 8);
++	bits = af_fmt2bits(ao_data.format);
++	if (bits < 8)
++		bits = 16;
++	ao_data.bps = channels * rate * (bits / 8);
 +
 +	player = new BSoundPlayer(&hspec, "MPlayer", proc);
-+
-+	if(player->InitCheck() != B_OK) {
++	if (player->InitCheck() != B_OK) {
 +		delete player;
 +		player = NULL;
++		free(pcm_buf);
++		pcm_buf = NULL;
 +		return 0;
 +	}
 +
 +	player->Start();
 +	player->SetHasData(true);
-+
 +	return 1;
 +}
 +
-+// close audio device
-+static void uninit(int immed){
-+
++static void uninit(int immed)
++{
++	if (player == NULL)
++		return;
 +	if (!immed)
 +		usec_sleep(get_delay() * 1000 * 1000);
-+
 +	player->SetHasData(false);
 +	delete player;
-+
-+	av_fifo_free(buffer);
++	player = NULL;
++	free(pcm_buf);
++	pcm_buf = NULL;
++	pcm_cap = 0;
++	pcm_count = 0;
 +}
 +
-+static void reset(void){
-+
-+	av_fifo_reset(buffer);
++static void reset(void)
++{
++	pcm_r = 0;
++	pcm_w = 0;
++	pcm_count = 0;
 +}
 +
 +static void audio_pause(void)
 +{
-+	player->Stop();
++	if (player != NULL)
++		player->Stop();
 +}
 +
 +static void audio_resume(void)
 +{
++	if (player == NULL)
++		return;
 +	player->Start();
 +	player->SetHasData(true);
 +}
 +
-+static int get_space(void){
-+	return av_fifo_space(buffer);
++static int get_space(void)
++{
++	if (pcm_buf == NULL)
++		return 0;
++	return pcm_cap - pcm_count;
 +}
 +
-+static int play(void* data,int len,int flags){
++static int play(void *data, int len, int flags)
++{
 +	if (!(flags & AOPLAY_FINAL_CHUNK))
-+	len = (len/ao_data.outburst)*ao_data.outburst;
-+	return write_buffer((unsigned char*)data, len);
++		len = (len / ao_data.outburst) * ao_data.outburst;
++	return write_buffer((unsigned char *)data, len);
 +}
 +
-+static float get_delay(void){
-+	int buffered = av_fifo_size(buffer); // could be less
-+	return (float)(buffered + ao_data.buffersize)/(float)ao_data.bps;
++static float get_delay(void)
++{
++	if (ao_data.bps == 0)
++		return 0;
++	return (float)(pcm_count + ao_data.buffersize) / (float)ao_data.bps;
 +}
 diff --git a/libao2/audio_out.c b/libao2/audio_out.c
-index 1b4caf1..890d663 100644
+index 1b4caf1..31f1aa3 100644
 --- a/libao2/audio_out.c
 +++ b/libao2/audio_out.c
 @@ -43,6 +43,7 @@ extern const ao_functions_t audio_out_alsa;
@@ -359,13 +446,10 @@ index 1b4caf1..890d663 100644
  extern const ao_functions_t audio_out_sun;
  extern const ao_functions_t audio_out_sgi;
  extern const ao_functions_t audio_out_win32;
-@@ -107,6 +108,12 @@ const ao_functions_t* const audio_out_drivers[] =
+@@ -107,6 +108,9 @@ const ao_functions_t* const audio_out_drivers[] =
  #ifdef CONFIG_SDL
          &audio_out_sdl,
  #endif
-+#ifdef CONFIG_HAIKU
-+        &audio_out_haiku,
-+#endif
 +#ifdef CONFIG_HAIKU
 +        &audio_out_haiku,
 +#endif
@@ -374,10 +458,10 @@ index 1b4caf1..890d663 100644
  #endif
 diff --git a/libvo/haiku_common.cpp b/libvo/haiku_common.cpp
 new file mode 100644
-index 0000000..17aea4e
+index 0000000..5cdd4c6
 --- /dev/null
 +++ b/libvo/haiku_common.cpp
-@@ -0,0 +1,304 @@
+@@ -0,0 +1,307 @@
 +/*
 + * Copyright 2011 3dEyes** <3dEyes@gmail.com>
 + * All rights reserved. Distributed under the terms of the MIT license.
@@ -403,9 +487,8 @@ index 0000000..17aea4e
 +
 +
 +FBView::FBView(BRect rect) :
-+	BView(rect, "FBView", B_FOLLOW_ALL, B_WILL_DRAW)
++	FBView(rect, rect.IntegerWidth() + 1, rect.IntegerHeight() + 1)
 +{
-+	FBView(rect, rect.IntegerWidth(), rect.IntegerHeight());
 +}
 +
 +FBView::FBView(BRect rect, int width, int height) :
@@ -508,13 +591,14 @@ index 0000000..17aea4e
 +void
 +FBView::Paint()
 +{
-+	if(LockLooper())	{
-+	bufferView->LockLooper();
-+	SetDrawingMode(B_OP_COPY);
-+	 DrawBitmap(bufferBitmap,bufferView->Bounds(),Bounds());
-+	 bufferView->UnlockLooper();
-+	 UnlockLooper();
++	if (!LockLooper())
++		return;
++	if (bufferBitmap != NULL && bufferView->LockLooper()) {
++		SetDrawingMode(B_OP_COPY);
++		DrawBitmap(bufferBitmap, bufferView->Bounds(), Bounds());
++		bufferView->UnlockLooper();
 +	}
++	UnlockLooper();
 +}
 +
 +uint32 *
@@ -601,6 +685,9 @@ index 0000000..17aea4e
 +{
 +	int d_width=width;
 +	int d_height=height;
++
++	if (height <= 0 || image_height <= 0 || image_width <= 0)
++		return;
 +
 +	float winaspect = width/height;
 +	float videoaspect = image_width/image_height;
@@ -757,393 +844,6 @@ index 0000000..e745b30
 +#endif //MPLAYER_HAIKU_COMMON_H
 +
 +
-diff --git a/libvo/haiku_view.cpp b/libvo/haiku_view.cpp
-new file mode 100644
-index 0000000..4840eb5
---- /dev/null
-+++ b/libvo/haiku_view.cpp
-@@ -0,0 +1,171 @@
-+/*
-+ * Copyright 2010 Your Name <your@email.address>
-+ * All rights reserved. Distributed under the terms of the MIT license.
-+ */
-+
-+#include "haiku_window.h"
-+#include "haiku_view.h"
-+
-+#include <stdio.h>
-+
-+extern "C" {
-+#include "config.h"
-+#include "mp_msg.h"
-+#include "m_option.h"
-+#include "mp_fifo.h"
-+#include "mpbswap.h"
-+#include "sub/sub.h"
-+#include "video_out.h"
-+
-+#include "input/input.h"
-+#include "input/mouse.h"
-+}
-+
-+extern void haiku_fullscreen(void);
-+
-+FBView::FBView(BRect rect) :
-+	BView(rect, "FBView", B_FOLLOW_ALL, B_WILL_DRAW) //B_WILL_DRAW|B_PULSE_NEEDED|B_FRAME_EVENTS
-+{
-+	FBView(rect, rect.IntegerWidth(), rect.IntegerHeight());
-+}
-+
-+FBView::FBView(BRect rect, int width, int height) :
-+	BView(rect, "FBView", B_FOLLOW_ALL, B_WILL_DRAW) //B_WILL_DRAW|B_PULSE_NEEDED|B_FRAME_EVENTS
-+{
-+	renderRect = Bounds();
-+
-+	buffer_width = width;
-+	buffer_height = height;
-+
-+	BRect	fbRect = BRect(0,0,buffer_width-1,buffer_height-1);
-+	bufferView = new BView(fbRect, "bufferView", B_FOLLOW_ALL_SIDES, 0);
-+	bufferBitmap = new BBitmap(fbRect, B_RGB32, true);
-+	bufferBitmap->AddChild(bufferView);
-+}
-+
-+FBView::~FBView()
-+{
-+
-+}
-+
-+void
-+FBView::MouseDown(BPoint point)
-+{
-+	uint32 buttons = Window()->CurrentMessage()->FindInt32("buttons");
-+	int32 clicks = Window()->CurrentMessage()->FindInt32("clicks");
-+
-+	if( buttons & B_PRIMARY_MOUSE_BUTTON ) {
-+		if(clicks==1)
-+			mplayer_put_key(MOUSE_BTN0);
-+		else {
-+			vo_fs = !vo_fs;
-+			haiku_fullscreen();
-+			mplayer_put_key(MOUSE_BTN0);
-+		}
-+	}
-+	if( buttons & B_SECONDARY_MOUSE_BUTTON ) {
-+		mplayer_put_key(clicks==1?MOUSE_BTN2:MOUSE_BTN2_DBL);
-+	}
-+	if( buttons &  B_TERTIARY_MOUSE_BUTTON ) {
-+		mplayer_put_key(clicks==1?MOUSE_BTN1:MOUSE_BTN1_DBL);
-+	}
-+}
-+
-+void
-+FBView::MouseWheelChanged(BMessage *msg)
-+{
-+	float dy;
-+	if (msg->FindFloat("be:wheel_delta_y", &dy) == B_OK) {
-+		if(dy>0)
-+			mplayer_put_key(MOUSE_BTN3);
-+		else
-+			mplayer_put_key(MOUSE_BTN4);
-+	}
-+}
-+
-+void
-+FBView::MouseMoved(BPoint point, uint32 transit,const BMessage *message)
-+{
-+	switch(transit)
-+	{
-+		case B_INSIDE_VIEW:
-+		case B_ENTERED_VIEW:
-+			{
-+				BPoint p = point;
-+				vo_mouse_movement(p.x, p.y);
-+				break;
-+			}
-+	}
-+}
-+
-+void
-+FBView::MessageReceived(BMessage *pmsg)
-+{
-+	switch (pmsg->what) {
-+		case B_MOUSE_WHEEL_CHANGED:
-+			MouseWheelChanged(pmsg);
-+			break;
-+		default:
-+			BView::MessageReceived(pmsg);
-+			break;
-+	}
-+}
-+
-+void
-+FBView::Draw(BRect rect)
-+{
-+	Paint();
-+}
-+
-+void
-+FBView::SetRenderRect(BRect rect)
-+{
-+	renderRect = rect;
-+	MoveTo(rect.left, rect.top);
-+	ResizeTo(rect.Width(),rect.Height());
-+	Paint();
-+}
-+
-+void
-+FBView::Paint()
-+{
-+	if(LockLooper())	{
-+	bufferView->LockLooper();
-+	SetDrawingMode(B_OP_COPY);
-+	DrawBitmap(bufferBitmap,bufferView->Bounds(),B_FILTER_BITMAP_BILINEAR,Bounds());
-+	bufferView->UnlockLooper();
-+	UnlockLooper();
-+	}
-+}
-+
-+uint32 *
-+FBView::GetBuffer()
-+{
-+	if(bufferBitmap) {
-+		return (uint32*)bufferBitmap->Bits();
-+	}
-+	return NULL;
-+}
-+
-+uint32
-+FBView::GetBufferSize()
-+{
-+	if(bufferBitmap) {
-+		return bufferBitmap->BitsLength()/4;
-+	}
-+	return 0;
-+}
-+
-+int
-+FBView::Width()
-+{
-+	return buffer_width;
-+}
-+
-+int
-+FBView::Height()
-+{
-+	return buffer_height;
-+}
-+
-+
-diff --git a/libvo/haiku_view.h b/libvo/haiku_view.h
-new file mode 100644
-index 0000000..0f7ed82
---- /dev/null
-+++ b/libvo/haiku_view.h
-@@ -0,0 +1,36 @@
-+#ifndef _H_FBVIEW_
-+#define _H_FBVIEW_
-+
-+#include <SupportDefs.h>
-+#include <Bitmap.h>
-+#include <View.h>
-+#include <Rect.h>
-+
-+class FBView : public BView
-+{
-+ public:
-+		FBView(BRect rect);
-+		FBView(BRect rect, int width, int height);
-+		~FBView();
-+
-+		void 	SetRenderRect(BRect r);
-+		void 	Paint(void);
-+		uint32	*GetBuffer();
-+		uint32	GetBufferSize();
-+		void Draw(BRect rect);
-+		virtual void MouseDown(BPoint point);
-+		virtual void MouseMoved(BPoint point, uint32 transit,const BMessage *message);
-+		void MouseWheelChanged(BMessage *msg);
-+		void MessageReceived(BMessage *pmsg);
-+
-+		int		Width();
-+		int		Height();
-+ private:
-+ 		int		buffer_width;
-+ 		int		buffer_height;
-+		BView	*bufferView;
-+		BBitmap *bufferBitmap;
-+		BRect	renderRect;
-+};
-+
-+#endif
-diff --git a/libvo/haiku_window.cpp b/libvo/haiku_window.cpp
-new file mode 100644
-index 0000000..0165aa4
---- /dev/null
-+++ b/libvo/haiku_window.cpp
-@@ -0,0 +1,125 @@
-+#include <stdio.h>
-+
-+extern "C" {
-+#include "config.h"
-+#include "command.h"
-+#include "mp_fifo.h"
-+#include "aspect.h"
-+#include "osdep/keycodes.h"
-+#include "mp_msg.h"
-+#include "help_mp.h"
-+#include "sub/sub.h"
-+#include "video_out.h"
-+}
-+
-+extern void haiku_fullscreen(void);
-+#include "haiku_window.h"
-+
-+
-+TestWindow::TestWindow(int width, int height, const char* title)
-+	: BWindow(BRect(100,100,100+width,100+height), title, B_TITLED_WINDOW_LOOK,B_NORMAL_WINDOW_FEEL,0)//B_NOT_RESIZABLE|B_NOT_ZOOMABLE)
-+{
-+	image_width = width;
-+	image_height = height;
-+	renderRect = Bounds();
-+	BView *view = new BView(Bounds(),"back",B_FOLLOW_ALL, B_WILL_DRAW);
-+	view->SetViewColor(0,0,0);
-+	AddChild(view);
-+
-+	fb = new FBView(Bounds(), width, height);
-+	fb->SetViewColor(B_TRANSPARENT_32_BIT);
-+	view->AddChild(fb);
-+}
-+
-+
-+TestWindow::~TestWindow()
-+{
-+
-+}
-+
-+void
-+TestWindow::FrameResized(float width, float height)
-+{
-+	int d_width=width;
-+	int d_height=height;
-+
-+	float winaspect = width/height;
-+	float videoaspect = image_width/image_height;
-+
-+		d_width = width;
-+		d_height = width/videoaspect;
-+
-+		if(d_height>height) {
-+		d_height = height;
-+			d_width = height*videoaspect;
-+		}
-+
-+	renderRect.left = (width - d_width) / 2;
-+	renderRect.top = (height - d_height) / 2;
-+	renderRect.right = renderRect.left + d_width;
-+	renderRect.bottom = renderRect.top + d_height;
-+	fb->SetRenderRect(renderRect);
-+}
-+
-+void
-+TestWindow::Zoom(BPoint origin, float width,float height)
-+{
-+ 	vo_fs = !vo_fs;
-+ 	haiku_fullscreen();
-+}
-+
-+void
-+TestWindow::MessageReceived(BMessage *message)
-+{
-+	switch (message->what) {
-+		case B_KEY_DOWN:
-+		{
-+			uint32 code = message->FindInt32("key");
-+			uint32 raw_char = message->FindInt32("raw_char");
-+			switch (raw_char) {
-+				case B_ESCAPE:
-+					if(vo_fs==1) {
-+						vo_fs = !vo_fs;
-+						haiku_fullscreen();
-+					} else {
-+						mplayer_put_key(KEY_ESC);
-+					}
-+					break;
-+				case B_LEFT_ARROW:
-+					mplayer_put_key(KEY_LEFT);
-+					break;
-+				case B_RIGHT_ARROW:
-+					mplayer_put_key(KEY_RIGHT);
-+					break;
-+				case B_UP_ARROW:
-+					mplayer_put_key(KEY_UP);
-+					break;
-+				case B_DOWN_ARROW:
-+					mplayer_put_key(KEY_DOWN);
-+					break;
-+				case B_FUNCTION_KEY:
-+					mplayer_put_key(KEY_F+code-1);
-+					break;
-+				case B_ENTER:
-+					mplayer_put_key(KEY_ENTER);
-+					break;
-+				default:
-+					mplayer_put_key(raw_char);
-+					break;
-+
-+			}
-+			break;
-+		}
-+		default:
-+			BWindow::MessageReceived(message);
-+			break;
-+	}
-+}
-+
-+bool
-+TestWindow::QuitRequested()
-+{
-+	mplayer_put_key(KEY_CLOSE_WIN);
-+	//be_app->PostMessage(B_QUIT_REQUESTED);
-+	return true;
-+}
-diff --git a/libvo/haiku_window.h b/libvo/haiku_window.h
-new file mode 100644
-index 0000000..fefe6d2
---- /dev/null
-+++ b/libvo/haiku_window.h
-@@ -0,0 +1,31 @@
-+#ifndef _TEST_WINDOW_H
-+#define _TEST_WINDOW_H
-+
-+#include <Application.h>
-+#include <Window.h>
-+#include <View.h>
-+#include <OS.h>
-+
-+#include "haiku_window.h"
-+#include "haiku_view.h"
-+
-+class TestWindow : public BWindow {
-+	public:
-+						TestWindow(int w, int h, const char* name);
-+		virtual			~TestWindow();
-+
-+		virtual void 	MessageReceived(BMessage *message);
-+		virtual void FrameResized(float width, float height);
-+		virtual void Zoom(BPoint origin, float width,float height);
-+		bool			QuitRequested();
-+
-+		FBView			*fb;
-+public:
-+		BRect			renderRect;
-+		thread_id 		renderer_thread;
-+		float 			image_width, image_height;
-+};
-+
-+#endif
-+
-+
 diff --git a/libvo/video_out.c b/libvo/video_out.c
 index 3457037..a58fec9 100644
 --- a/libvo/video_out.c
@@ -1168,10 +868,10 @@ index 3457037..a58fec9 100644
  #endif
 diff --git a/libvo/vo_haiku.cpp b/libvo/vo_haiku.cpp
 new file mode 100644
-index 0000000..21b9ed8
+index 0000000..9dfad0d
 --- /dev/null
 +++ b/libvo/vo_haiku.cpp
-@@ -0,0 +1,201 @@
+@@ -0,0 +1,187 @@
 +/*
 + * Copyright 2011 3dEyes** <3dEyes@gmail.com>
 + * All rights reserved. Distributed under the terms of the MIT license.
@@ -1197,11 +897,7 @@ index 0000000..21b9ed8
 +#include "libmpcodecs/vf_scale.h"
 +}
 +
-+static int cnt = 0;
 +static MWindow	*haiku_wnd=NULL;
-+
-+#define BLOCK 16384
-+static port_id port=B_BAD_VALUE;
 +
 +static const vo_info_t info =
 +{
@@ -1210,6 +906,17 @@ index 0000000..21b9ed8
 +	"3dEyes**",
 +	""
 +};
++
++static int preinit(const char *arg);
++static int config(uint32_t width, uint32_t height, uint32_t d_width,
++	uint32_t d_height, uint32_t flags, char *title, uint32_t format);
++static int control(uint32_t request, void *data);
++static int draw_frame(uint8_t *src[]);
++static int draw_slice(uint8_t *image[], int stride[], int w, int h, int x, int y);
++static void draw_osd(void);
++static void flip_page(void);
++static void check_events(void);
++static void uninit(void);
 +
 +extern "C" {
 +vo_functions_t video_out_haiku =
@@ -1259,33 +966,16 @@ index 0000000..21b9ed8
 +static void
 +flip_page(void)
 +{
-+	if(haiku_wnd) {
++	if (haiku_wnd)
 +		haiku_wnd->fb->Paint();
-+	} else {
-+		int32 msg_code='RGBA';
-+		int32 w = image_width, h = image_height, cmd = 0;
-+		int32 sizeBuf = w*h*4;
-+		unsigned char *pbuffer = (unsigned char *)image_data;
-+
-+		int n = sizeBuf/BLOCK;
-+			int ln = sizeBuf%BLOCK;
-+			unsigned char* ptr=pbuffer;
-+
-+		write_port(port,'BITS',(void*)&cmd, sizeof(int));
-+
-+		write_port(port,msg_code,(void*)&w, sizeof(int));
-+		write_port(port,msg_code,(void*)&h, sizeof(int));
-+
-+			for(int i=0;i<n;i++,ptr+=BLOCK)
-+				write_port(port,msg_code,(void*)ptr, BLOCK);
-+			write_port(port,msg_code,(void*)ptr, ln);
-+	}
 +}
 +
 +static int
 +draw_frame(uint8_t *src[])
 +{
-+	memcpy(image_data,src[0],image_size);
++	if (image_data == NULL || src[0] == NULL)
++		return 0;
++	memcpy(image_data, src[0], image_size);
 +	return 0;
 +}
 +
@@ -1311,20 +1001,12 @@ index 0000000..21b9ed8
 +	aspect_save_orig(width,height);
 +	aspect_save_prescale(d_width,d_height);
 +
-+	//printf("WinID=%d\n",WinID);
-+	port=find_port("WID:12345");
-+
-+	if(port==B_NAME_NOT_FOUND || port==B_BAD_VALUE)	{
-+		haiku_wnd = new MWindow(image_width,image_height, title);
-+		image_data=(unsigned char *)haiku_wnd->fb->GetBuffer();
-+		haiku_wnd->Show();
-+		if(flags&VOFLAG_FULLSCREEN) {
-+			vo_fs=1;
-+			if(haiku_wnd)
-+				haiku_wnd->SetFullscreen(vo_fs);
-+		}
-+	} else {
-+		image_data=(unsigned char *)malloc(image_size);
++	haiku_wnd = new MWindow(image_width, image_height, title);
++	image_data = (unsigned char *)haiku_wnd->fb->GetBuffer();
++	haiku_wnd->Show();
++	if (flags & VOFLAG_FULLSCREEN) {
++		vo_fs = 1;
++		haiku_wnd->SetFullscreen(vo_fs);
 +	}
 +
 +	return 0;
@@ -1333,8 +1015,12 @@ index 0000000..21b9ed8
 +static void
 +uninit(void)
 +{
-+	if(!haiku_wnd)
-+		free(image_data);
++	if (haiku_wnd) {
++		haiku_wnd->Lock();
++		haiku_wnd->Quit();
++		haiku_wnd = NULL;
++		image_data = NULL;
++	}
 +}
 +
 +
@@ -1416,16 +1102,6 @@ index e6287d2..e5c4cd9 100644
  	len = strlen(homedir) + strlen(config_dir) + 1;
  	if (filename == NULL) {
  		if ((buff = malloc(len)) == NULL)
--- 
-2.52.0
-
-
-From bc4c54be2d2039e6f8b9ddd2bd494688ffa209bc Mon Sep 17 00:00:00 2001
-From: Luc Schrijvers <begasus@gmail.com>
-Date: Sat, 4 Apr 2026 14:32:02 +0200
-Subject: Fix build with samba4
-
-
 diff --git a/stream/stream_smb.c b/stream/stream_smb.c
 index 53fd821..824848e 100644
 --- a/stream/stream_smb.c
@@ -1440,5 +1116,5 @@ index 53fd821..824848e 100644
  
  #include "mp_msg.h"
 -- 
-2.52.0
+2.43.0
 
