@@ -18,14 +18,14 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 77 green, 5 yellow, 23 red, 45 not started.
+Counts: 79 green, 5 yellow, 21 red, 45 not started.
 
-Triage of the 23 red rows. Leave a group alone until the missing piece exists.
+Triage of the 21 red rows. Leave a group alone until the missing piece exists.
 
 - Game kit, parked: babybe, bemines, bespider, bshisen, lightsoff, minesweeper, organizer, scoundrel, timebomb, wakeup.
 - Decorators, parked: hakidecors. The decorator add-on uses private app_server types.
 - Device publisher still to do: drive_encryption is the disk locker (TrueCrypt), not the CD player. It stays skipped. Linux already opens those volumes with `cryptsetup --type tcrypt`.
-- Tried again and still red: batchrename, catkeyseditor, eventual, fontboy, mrpeeps, peek, querywatcher, stylededitplus, takenotes, taskmanager, thememanager. The note on the row is the first error.
+- Tried again and still red: batchrename, catkeyseditor, eventual, mrpeeps, querywatcher, stylededitplus, takenotes, taskmanager, thememanager. The note on the row is the first error.
 
 The not-started rows are media and network clients, screensavers, and the large applications, plus LnLauncher, which stays unported.
 
@@ -69,6 +69,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | filwip | green | haiku-apps | 1000 | A tool to clean temporary and unwanted files | Node-monitor `device`, `node`, and directory ids are read as `int32` and `int64`. `RLIMIT_NOVMON` has no Linux equivalent, so that call returns without setting a limit. Sources are in `src/renku/apps/filwip`. |
 | flyingtroll | green | haiku-apps | 300 | A simple app for browsing local documentation | No source change. Sources are in `src/renku/apps/flyingtroll`. |
 | foldershaper | green | haiku-apps | 1000 | A tool to retro-fit looks and layout of existing folders | No source change. Sources are in `src/renku/apps/foldershaper`. |
+| fontboy | green | haiku-apps | 1000 | A small application to show your installed fonts | The app's `ColorItem.h` and `ColorPreview.h` are included by path, so they are not the kit headers of the same name. `os/support/ByteOrder.h` is `<ByteOrder.h>`, and `htonl` needs `<arpa/inet.h>`. `TestFFont.cpp` and the SplitPane demo are separate programs and are not in the Makefile. Sources are in `src/renku/apps/fontboy`, output name `FontBoy`. |
 | functionplotter | green | haiku-apps | 1000 | Plots an abitrary number of functions in parameter form | `be/support/List.h` is `<List.h>`. `cout` is `std::cout`. Sources are in `src/renku/apps/functionplotter`. |
 | getconf | green | sys-apps | 1000 | Prints out values of POSIX configuration variables | No source change. Sources are in `src/renku/apps/getconf`, output name `getconf`. |
 | hdialog | green | haiku-apps | 1000 | Create GUI dialogs from shell scripts | No source change. Sources are in `src/renku/apps/hdialog`, output name `hdialog`. |
@@ -83,6 +84,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | netpulse | green | haiku-apps | 1000 | A replicant showing the network status | No source change. Sources are in `src/renku/apps/netpulse`. |
 | openoriginpackage | green | haiku-apps | 1000 | A Tracker add-on to find the package a file originates from | No source change. The binary name is `Open Origin Package`. Sources are in `src/renku/apps/openoriginpackage`. |
 | pad | green | app-text | 1000 | A freeware notepad program, similar to Apple's Notepad app | The headers lived beside `code/`, so both directories are flattened into the app directory. Sources are in `src/renku/apps/pad`. |
+| peek | green | haiku-apps | 1000 | Free image browser and viewer | `time` needs `<ctime>`. The mouse actions are `long` and are passed to `Set` as `int32`. `B_BACKGROUND_ERASE_TEXT` is `B_BACKGROUND_TEXT_OUTLINE`. `FindData` writes the byte count as `ssize_t`. `ViewImage.cpp` is not in the Makefile. Sources are in `src/renku/apps/peek`, output name `Peek`. |
 | ponpokodiff | green | haiku-apps | 1000 | A tool to compare text files | Node-monitor `device` and `node` are read as `int32` and `int64`. `DiffData.h` includes `Path.h`. `TextFileFilter.cpp` includes `string.h`. `DirectoryData.cpp` is not in the upstream Makefile and is excluded. Sources are in `src/renku/apps/ponpokodiff`. |
 | ppviewer | green | haiku-apps | 1000 | Decrypts your PowerPacker encrypted files | `ppcrack.c` is a separate program and is not in the build. Sources are in `src/renku/apps/ppviewer`, output name `ppviewer`. |
 | quicklaunch | green | haiku-apps | 100 | A tool to quickly start any installed application | No source change. The Deskbar replicant is compiled into the executable, which is what the upstream Makefile does. Sources are in `src/renku/apps/quicklaunch`. |
@@ -125,13 +127,11 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 
 | drive_encryption | red | haiku-apps | 1000 | A tool to encrypt devices and file images | `DriveEncryption.cpp` includes `KernelExport.h`, which is not in the tree. Also provides an add-on. |
 | eventual | red | haiku-apps | 1000 | A time management system | `ostream.h` is not in the tree. The archive builds four programs. |
-| fontboy | red | haiku-apps | 1000 | A small application to show your installed fonts | `ColorPreview` does not name a type. `alien/FFont` includes `os/support/ByteOrder.h`. A SplitPane demo is a second program. |
 | hakidecors | red | haiku-misc | 1000 | Haki Decorators Pack for Haiku | `HakiDecorator.h` includes `DecorManager.h`, which is not in the tree. |
 | lightsoff | red | haiku-games | 1000 | A puzzle game based on the original handheld game Lights Out | `FileGameSound.h`. The game kit is not ported. |
 | minesweeper | red | haiku-games | 1000 | A Windows Minesweeper clone | `SimpleGameSound.h`. The game kit is not ported. |
 | mrpeeps | red | haiku-apps | 1000 | A simple, powerful contact manager | `Locale` does not name a type. |
 | organizer | red | haiku-apps | 1000 | An organizer to keep track on your appointments, notes and stuff | `main.cpp` pulls in `game/DirectWindow.h`, which is not in the tree. |
-| peek | red | haiku-apps | 1000 | Free image browser and viewer | `time` is used without `<ctime>`. `ViewImage` does not name a type. |
 | querywatcher | red | haiku-apps | 1000 | An application that monitors Tracker queries | `be/kernel/fs_info.h` is not on the include path. `Preference.h` and `CLVListItem.h` are missing too. |
 | scoundrel | red | games-board | 1000 | A rogue-like card game | `FileGameSound.h` and `SimpleGameSound.h`. The game kit is not ported. `BObjectList` is also still constructed with the old `(count, owning)` arguments. |
 | stylededitplus | red | haiku-apps | 1000 | An improved version of StyledEdit | `main.cpp` includes `App.h`, which is not in the archive. |
