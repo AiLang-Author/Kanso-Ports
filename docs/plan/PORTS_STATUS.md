@@ -18,7 +18,7 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 89 green, 6 yellow, 15 red, 26 not started.
+Counts: 92 green, 6 yellow, 15 red, 23 not started.
 
 Triage of the 15 red rows. Leave a group alone until the missing piece exists.
 
@@ -42,6 +42,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | 8dock | green | haiku-apps | 100 | App and file launcher | Same `dev_t` / `ino_t` widening as Remember, in `EntryMoved`. Sources are in `src/renku/apps/8dock`, output name `8Dock`. |
 | a_book | green | haiku-apps | 100 | A small calendar application with reminders | `KernelKit.h` in this directory includes `OS.h` and `image.h`. The output name is `A-Book`. Sources are in `src/renku/apps/a_book`. |
 | aesaddon | green | haiku-apps | 1000 | Tracker add-on to encrypt files using AES cipher | No source change. The makefile names the binary `AESAddOn-D`. Sources are in `src/renku/apps/aesaddon`. |
+| alivejournal | green | haiku-apps | 100 | A client for the LiveJournal online journalling community | `<NetworkKit.h>` is `<NetEndpoint.h>`. Sources are in `src/renku/apps/alivejournal`, output name `AliveJournal`. |
 | animator | green | haiku-apps | 1000 | A small stop-motion tool | `list` and its iterator are `std::list`. Sources are in `src/renku/apps/animator`. |
 | app2png | green | dev-util | 1000 | Turn legacy BeOS application icons into PNGs | No source change. Sources are in `src/renku/apps/app2png`, output name `app2png`. |
 | backup | green | haiku-apps | 1000 | A backup application for Haiku | No source change. Sources are in `src/renku/apps/backup`. |
@@ -76,6 +77,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | fontboy | green | haiku-apps | 1000 | A small application to show your installed fonts | The app's `ColorItem.h` and `ColorPreview.h` are included by path, so they are not the kit headers of the same name. `os/support/ByteOrder.h` is `<ByteOrder.h>`, and `htonl` needs `<arpa/inet.h>`. `TestFFont.cpp` and the SplitPane demo are separate programs and are not in the Makefile. Sources are in `src/renku/apps/fontboy`, output name `FontBoy`. |
 | ftppositive | green | haiku-apps | 1000 | A simple graphical FTP client | Linux sockets replace `sin_len` and `SO_NONBLOCK`. The EUC-JP and Shift-JIS encoder add-ons compile and are not in the application. Also provides an add-on. Sources are in `src/renku/apps/ftppositive`. |
 | functionplotter | green | haiku-apps | 1000 | Plots an abitrary number of functions in parameter form | `be/support/List.h` is `<List.h>`. `cout` is `std::cout`. Sources are in `src/renku/apps/functionplotter`. |
+| globe | green | haiku-apps | 100 | A web editor | The app's `ToolBar.h` is included by path, so it is not the kit `BToolBar`. Sources are in `src/renku/apps/globe`, output name `Globe`. |
 | haikuwebsearch | green | haiku-apps | 1000 | A search application | The search button runs `xdg-open` on the query URL. Sources are in `src/renku/apps/haikuwebsearch`. |
 | hdialog | green | haiku-apps | 1000 | Create GUI dialogs from shell scripts | No source change. Sources are in `src/renku/apps/hdialog`, output name `hdialog`. |
 | hexvexed | green | haiku-games | 1000 | A tile puzzle game for Haiku | No source change. Sources are in `src/renku/apps/hexvexed`. |
@@ -118,6 +120,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | unicode_input_method | green | haiku-misc | 1000 | Unicode input method for Haiku | The input method compiles. Sources are in `src/renku/apps/unicode_input_method`. |
 | universalscroller | green | haiku-misc | 1000 | Enhanced input methods for BeOS and Haiku | The preferences application and the filter compile. `be/support/TypeConstants.h` is `<TypeConstants.h>`. Sources are in `src/renku/apps/universalscroller`. |
 | vcardpeople | green | haiku-misc | 1000 | Utilities to convert between VCard and BeOS 'Person' files | Two programs, `people2vcard` and `vcard2people`. Sources are in `src/renku/apps/vcardpeople`. |
+| vision | green | haiku-apps | 1000 | A fast and full-featured native IRC client | The old `app/`, `interface/`, and `storage/` prefixes are the public headers. Linux `fd_set` is a typedef, so the `struct` keyword is gone. `VERSION_STRING` is `0.10.6`. The Lua test scripts are not in the makefile. Sources are in `src/renku/apps/vision`, output name `Vision`. |
 | vwget | green | haiku-apps | 300 | A visual version for GNU's wget | Haiku window over `wget`. The upstream app is not imported. Sources are in `src/renku/apps/vwget`, output name `VWGet`. |
 | weather | green | haiku-apps | 1000 | A simple weather application | Haiku window over `curl` and Open-Meteo. The upstream app is not imported. The URL kit request classes are not in the tree. Sources are in `src/renku/apps/weather`. |
 | webwatch | green | haiku-apps | 1000 | A time utility that runs inside the Deskbar | No source change. Sources are in `src/renku/apps/webwatch`. |
@@ -146,7 +149,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | taskmanager | red | haiku-apps | 1000 | Cool NT-like system and process monitor | `NetPositive.h` is not in the tree. |
 | timebomb | red | haiku-apps | 1000 | A loud digital alarm clock | `SimpleGameSound.h`. The game kit is not ported. `cd.h` also includes `scsi.h`, which is not in the tree. |
 | wakeup | red | haiku-apps | 1000 | An application that plays a sound after a given time | `FileGameSound.h`. The game kit is not ported. |
-| alivejournal | not started | haiku-apps | 100 | A client for the LiveJournal online journalling community |  |
 | amc | not started | media-sound | 1000 | A'dam Music Composer |  |
 | auralillusion | not started | media-sound | 1000 | An audio sample editor |  |
 | bdirectconnect | not started | haiku-apps | 1000 | A P2P file sharing client for the Direct Connect Protocol |  |
@@ -156,7 +158,6 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | benettris | not started | haiku-games | 1000 | Tetris client and server |  |
 | bic | not started | haiku-apps | 1000 | WYSIWYG GUI designer |  |
 | brie | not started | haiku-apps | 1000 | An IDE for rapid development of apps |  |
-| globe | not started | haiku-apps | 100 | A web editor |  |
 | gloom3d | not started | haiku-games | 1000 | Port of the Boom3D Quake-like engine to Haiku |  |
 | internalmidi | not started | haiku-apps | 1000 | A MIDI node creator |  |
 | mev | not started | haiku-apps | 1000 | A MIDI/music sequencer |  |
@@ -170,5 +171,4 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | samedi | not started | haiku-apps | 1000 | Play back audio samples via MIDI |  |
 | sidplayer | not started | haiku-apps | 1000 | A replayer program for C64 music (SID tunes) for Haiku and Unix |  |
 | virtualbelive | not started | haiku-apps | 1000 | A basic video editing software |  |
-| vision | not started | haiku-apps | 1000 | A fast and full-featured native IRC client |  |
 | vncviewer | not started | haiku-apps | 1000 | VNC Viewer for BeOS and Haiku |  |
