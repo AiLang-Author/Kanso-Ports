@@ -9,7 +9,7 @@ new file mode 100644
 index 0000000..b100791
 --- /dev/null
 +++ b/osdialog_haiku.cpp
-@@ -0,0 +1,146 @@
+@@ -0,0 +1,145 @@
 +#include "osdialog.h"
 +#include <assert.h>
 +#include <stdio.h>
@@ -20,9 +20,8 @@ index 0000000..b100791
 +#include <Looper.h>
 +#include <Messenger.h>
 +#include <FilePanel.h>
-+#include <FindDirectory.h>
 +#include <Window.h>
-+#include <OS.h>
++#include <unistd.h>
 +
 +class DirectoryRefFilter : public BRefFilter {
 +public:
@@ -104,7 +103,7 @@ index 0000000..b100791
 +		openPanel.Show();
 +
 +		while (openPanel.IsShowing())
-+			snooze(100);
++			usleep(100);
 +
 +		printf("open %d %d (%d %d %d)\n", openDirMode, looper->GetState(), B_CANCEL, B_OK, B_ERROR);
 +
@@ -136,7 +135,7 @@ index 0000000..b100791
 +		savePanel.Show();
 +
 +		while (savePanel.IsShowing())
-+			snooze(100);
++			usleep(100);
 +
 +		if (looper->GetPath().InitCheck() == B_OK && looper->GetState() == B_OK) {
 +			BPath path = looper->GetPath();
