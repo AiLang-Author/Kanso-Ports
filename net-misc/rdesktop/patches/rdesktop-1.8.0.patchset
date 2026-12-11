@@ -9581,7 +9581,7 @@ new file mode 100644
 index 0000000..b6b17a5
 --- /dev/null
 +++ b/haiku/window_haiku.cpp
-@@ -0,0 +1,1384 @@
+@@ -0,0 +1,1401 @@
 +#include <Application.h>
 +#include <Window.h>
 +#include <View.h>
@@ -9590,6 +9590,8 @@ index 0000000..b6b17a5
 +#include <Clipboard.h>
 +#include <Screen.h>
 +#include <String.h>
++#include <pthread.h>
++#include <unistd.h>
 +
 +extern "C"
 +{
@@ -9629,7 +9631,6 @@ index 0000000..b6b17a5
 +extern int g_win_button_size;
 +
 +
-+static sem_id block_sem = -1;
 +
 +/* SeamlessRDP support */
 +typedef struct _seamless_group
@@ -9679,8 +9680,6 @@ index 0000000..b6b17a5
 +int		MouseB=0;
 +int MouseEvent=0;
 +int KeybEvent=0;
-+thread_id MainThreadID;
-+thread_id BAppThreadID;
 +int		NeedUpdate=1;
 +unsigned char   *BeBuffer=NULL;
 +BView	*BeView=NULL;
@@ -9891,13 +9890,28 @@ index 0000000..b6b17a5
 +/////////////////////////////////////////////////////////////////////////////////
 +
 +
-+int32 lister(void *data)
++static volatile int g_draw_run = 0;
++static int g_draw_started = 0;
++static pthread_t g_draw_thread;
++
++static void
++stop_draw_thread(void)
++{
++	if (!g_draw_started)
++		return;
++	g_draw_run = 0;
++	pthread_join(g_draw_thread, NULL);
++	g_draw_started = 0;
++}
++
++static void *
++lister(void *data)
 +{
 +  IterView *obj=(IterView*)data;
 +  seamless_window *sw;
 +  struct timeval now;
-+  
-+	for(;;)
++
++	while (g_draw_run)
 +	{
 +		if(NeedUpdate==1)
 +		 {
@@ -9921,8 +9935,9 @@ index 0000000..b6b17a5
 +		 }
 +	  if (g_seamless_active)
 +			sw_check_timers();		  
-+		snooze(1000000/18);
++		usleep(1000000/18);
 +	}
++	return NULL;
 +}
 +
 +
@@ -9988,8 +10003,7 @@ index 0000000..b6b17a5
 +void
 +SeamView::MyDraw(BRect r)
 +{
-+  bool s=LockLooper();
-+  if(s==true)
++  if (LockLooperWithTimeout(0) == B_OK)
 +	{
 +	 BRect from=r;	 
 +	 from.OffsetBy(Window()->Frame().left,Window()->Frame().top);
@@ -10077,7 +10091,7 @@ index 0000000..b6b17a5
 +			}
 +		case 'SCCH':
 +			{
-+			 snooze(200000);
++			 usleep(200000);
 +			 cliprdr_send_data_request(CF_TEXT);
 +			 break;
 +			}
@@ -10184,7 +10198,6 @@ index 0000000..b6b17a5
 +	AddChild(view);
 +	view->SetViewColor(0,0,0);
 +	be_clipboard->StartWatching(this);
-+	block_sem = create_sem(1, "blocker");
 +}
 +
 +TWin::~TWin()
@@ -10245,7 +10258,7 @@ index 0000000..b6b17a5
 +			}
 +		case 'SCCH':
 +			{
-+			 snooze(200000);
++			 usleep(200000);
 +			 cliprdr_send_data_request(CF_TEXT);
 +			 break;
 +			}
@@ -10266,7 +10279,7 @@ index 0000000..b6b17a5
 +{
 +	NeedUpdate=1;
 +//	g_pending_resize = True;
-+//	snooze(10000);
++//	usleep(10000);
 +//	g_height = height;
 +//	g_width = width;
 +}
@@ -10276,7 +10289,7 @@ index 0000000..b6b17a5
 +bool
 +TWin::QuitRequested()
 +{    
-+   	kill_thread(find_thread("rdpgui"));
++	stop_draw_thread();
 +	be_app->PostMessage(B_QUIT_REQUESTED);
 +	exit(0);
 +	return true;
@@ -10295,8 +10308,12 @@ index 0000000..b6b17a5
 +	BeView=bufferView;
 +	BeBitmap = buffer;
 +		
-+ 	my_thread = spawn_thread(lister,"rdpgui",1,(void*)this);
-+	resume_thread(my_thread);
++	stop_draw_thread();
++	g_draw_run = 1;
++	if (pthread_create(&g_draw_thread, NULL, lister, this) == 0)
++		g_draw_started = 1;
++	else
++		g_draw_run = 0;
 +	
 +	SetDrawingMode(B_OP_COPY); 	
 +}
@@ -10360,12 +10377,13 @@ index 0000000..b6b17a5
 +void
 +IterView::MyDraw(void)
 +{
-+  bool s=LockLooper();
-+  if(s==true)
++  if (LockLooperWithTimeout(0) == B_OK)
 +	{
-+ 	 bufferView->LockLooper();
++ 	 if (bufferView->LockLooperWithTimeout(0) == B_OK)
++	 {
 + 	 DrawBitmap(buffer, buffer->Bounds(), Bounds(), B_FILTER_BITMAP_BILINEAR);
 +	 bufferView->UnlockLooper();
++	 }
 +	 UnlockLooper();
 +	}	
 +
@@ -10384,7 +10402,7 @@ index 0000000..b6b17a5
 +int beapp_init(void)
 + {
 +  BApplication *app;
-+  if(be_app==NULL)app=new BApplication("application/x-vnd.Be-RDesktop");
++  if(be_app==NULL)app=new BApplication("application/x-vnd.Kanso-RDesktop");
 +  }
 +
 + int vga_init(void)
@@ -10473,8 +10491,7 @@ index 0000000..b6b17a5
 +  if(xdim==0 || ydim==0 || colors==0)
 +   {   	
 +    NeedUpdate=0;
-+    snooze(100000);
-+    kill_thread(find_thread("rdpgui"));
++    stop_draw_thread();
 +    if(BeWindow != NULL) {
 +    	BeWindow->Lock();
 +    	BeWindow->Quit();
@@ -10971,7 +10988,7 @@ new file mode 100644
 index 0000000..16b2f35
 --- /dev/null
 +++ b/haiku/window_haiku.h
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,67 @@
 +#include <Application.h>
 +#include <Window.h>
 +#include <View.h>
@@ -10991,7 +11008,6 @@ index 0000000..16b2f35
 +    
 +    unsigned char	*ScrBuff;
 +    
-+    thread_id 		my_thread;
 +
 +protected:
 +	virtual void	Draw(BRect r);
