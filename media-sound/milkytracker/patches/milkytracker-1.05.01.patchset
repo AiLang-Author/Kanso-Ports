@@ -1,14 +1,20 @@
-From 5de26f8643d15b0ddfc8042bd7a21ab4f3285839 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?J=C3=A9r=C3=B4me=20Duval?= <jerome.duval@gmail.com>
-Date: Tue, 17 Dec 2024 21:27:39 +0100
-Subject: Support Haiku in the CMake build
-
-
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index b05e3da..76e0546 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -155,6 +155,10 @@ elseif(WIN32)
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt	2024-11-28 04:44:05.000000000 -0500
++++ b/CMakeLists.txt	2026-12-11 18:19:12.011682897 -0500
+@@ -35,6 +35,12 @@
+ # Adhere to GNU filesystem layout conventions
+ include(GNUInstallDirs)
+ 
++# The window, audio driver, and file panel build when Application.h is
++# available. This does not test the Haiku kernel. MIDI stays on the Haiku
++# midi kit.
++include(CheckIncludeFileCXX)
++check_include_file_cxx(Application.h MILKY_HAVE_APPKIT)
++
+ # Force SDL if requested
+ option(FORCESDL "Force SDL instead of native" OFF)
+ if(FORCESDL)
+@@ -155,6 +161,10 @@
      # Windows MIDI support requires no external libraries
      message(STATUS "Enabled MIDI support (WinMM)")
      add_subdirectory(src/midi)
@@ -19,11 +25,10 @@ index b05e3da..76e0546 100644
  else()
      # Workaround for SDL bug #3295, which occurs in SDL2 <2.0.5
      # https://bugzilla.libsdl.org/show_bug.cgi?id=3295
-diff --git a/src/midi/CMakeLists.txt b/src/midi/CMakeLists.txt
-index 8481d15..ceb850e 100644
---- a/src/midi/CMakeLists.txt
-+++ b/src/midi/CMakeLists.txt
-@@ -80,6 +80,25 @@ elseif(WIN32)
+diff -ruN a/src/midi/CMakeLists.txt b/src/midi/CMakeLists.txt
+--- a/src/midi/CMakeLists.txt	2024-11-28 04:44:05.000000000 -0500
++++ b/src/midi/CMakeLists.txt	2026-12-11 18:16:54.933674416 -0500
+@@ -80,6 +80,25 @@
      )
  
      target_link_libraries(midi PUBLIC winmm)
@@ -49,15 +54,117 @@ index 8481d15..ceb850e 100644
  else()
      target_sources(midi PRIVATE
          # Sources
-diff --git a/src/milkyplay/CMakeLists.txt b/src/milkyplay/CMakeLists.txt
-index 81f70c4..9c3f886 100644
---- a/src/milkyplay/CMakeLists.txt
-+++ b/src/milkyplay/CMakeLists.txt
-@@ -198,6 +198,24 @@ elseif(WIN32)
+diff -ruN a/src/midi/haiku/MidiSetup.cpp b/src/midi/haiku/MidiSetup.cpp
+--- a/src/midi/haiku/MidiSetup.cpp	2024-11-28 04:44:05.000000000 -0500
++++ b/src/midi/haiku/MidiSetup.cpp	2026-12-11 18:18:46.703017425 -0500
+@@ -30,7 +30,7 @@
+ 
+ 
+ void
+-MidiSetup::StartMidi(Tracker* tracker, sem_id eventLock)
++MidiSetup::StartMidi(Tracker* tracker, pthread_mutex_t* eventLock)
+ {
+ 	assert(sMilkyMidiConsumer == NULL);
+ 
+diff -ruN a/src/midi/haiku/MidiSetup.h b/src/midi/haiku/MidiSetup.h
+--- a/src/midi/haiku/MidiSetup.h	2024-11-28 04:44:05.000000000 -0500
++++ b/src/midi/haiku/MidiSetup.h	2026-12-11 18:18:38.642123973 -0500
+@@ -20,9 +20,9 @@
+ #ifndef __HAIKU_MIDISETUP_H__
+ #define __HAIKU_MIDISETUP_H__
+ 
+-#include <OS.h>
+ #include <String.h>
+ #include <SupportDefs.h>
++#include <pthread.h>
+ 
+ class MilkyMidiConsumer;
+ class Tracker;
+@@ -31,7 +31,7 @@
+ class MidiSetup
+ {
+ public:
+-	static	void			StartMidi(Tracker* tracker, sem_id eventLock);
++	static	void			StartMidi(Tracker* tracker, pthread_mutex_t* eventLock);
+ 	static	void			StopMidi();
+ 
+ 	static	void			ConnectProducer(int32 id);
+diff -ruN a/src/midi/haiku/MilkyMidiConsumer.cpp b/src/midi/haiku/MilkyMidiConsumer.cpp
+--- a/src/midi/haiku/MilkyMidiConsumer.cpp	2024-11-28 04:44:05.000000000 -0500
++++ b/src/midi/haiku/MilkyMidiConsumer.cpp	2026-12-11 18:18:38.694123286 -0500
+@@ -26,7 +26,8 @@
+ #include <OS.h>
+ 
+ 
+-MilkyMidiConsumer::MilkyMidiConsumer(Tracker* tracker, sem_id trackerLock)
++MilkyMidiConsumer::MilkyMidiConsumer(Tracker* tracker,
++	pthread_mutex_t* trackerLock)
+ 	:
+ 	BMidiLocalConsumer("Milky MIDI consumer"),
+ 	fTracker(tracker),
+@@ -54,10 +55,10 @@
+ 		return;
+ 	}
+ 
+-	acquire_sem(fTrackerLock);
++	pthread_mutex_lock(fTrackerLock);
+ 	fTracker->sendNoteDown(note,
+ 		fRecordVelocity ? vol126to255(velocity - 1, fVelocityAmplify) : - 1);
+-	release_sem(fTrackerLock);
++	pthread_mutex_unlock(fTrackerLock);
+ }
+ 
+ 
+@@ -67,9 +68,9 @@
+ {
+ 	snooze_until(time, B_SYSTEM_TIMEBASE);
+ 
+-	acquire_sem(fTrackerLock);
++	pthread_mutex_lock(fTrackerLock);
+ 	fTracker->sendNoteUp(note);
+-	release_sem(fTrackerLock);
++	pthread_mutex_unlock(fTrackerLock);
+ }
+ 
+ 
+diff -ruN a/src/midi/haiku/MilkyMidiConsumer.h b/src/midi/haiku/MilkyMidiConsumer.h
+--- a/src/midi/haiku/MilkyMidiConsumer.h	2024-11-28 04:44:05.000000000 -0500
++++ b/src/midi/haiku/MilkyMidiConsumer.h	2026-12-11 18:18:38.694123286 -0500
+@@ -21,6 +21,7 @@
+ #define __HAIKU_MILKYMIDICONSUMER_H__
+ 
+ #include <MidiConsumer.h>
++#include <pthread.h>
+ 
+ class BMidiProducer;
+ class Tracker;
+@@ -28,7 +29,8 @@
+ class MilkyMidiConsumer : public BMidiLocalConsumer
+ {
+ public:
+-						MilkyMidiConsumer(Tracker* tracker, sem_id trackerLock);
++						MilkyMidiConsumer(Tracker* tracker,
++							pthread_mutex_t* trackerLock);
+ 	virtual				~MilkyMidiConsumer();
+ 
+ 	virtual	void		NoteOn(uchar channel, uchar note, uchar velocity,
+@@ -44,7 +46,7 @@
+ 							{ fVelocityAmplify = amplification; }
+ 
+ private:
+-			sem_id		fTrackerLock;
++			pthread_mutex_t*	fTrackerLock;
+ 			Tracker*	fTracker;
+ 			bool		fRecordVelocity;
+ 			int			fVelocityAmplify;
+diff -ruN a/src/milkyplay/CMakeLists.txt b/src/milkyplay/CMakeLists.txt
+--- a/src/milkyplay/CMakeLists.txt	2024-11-28 04:44:05.000000000 -0500
++++ b/src/milkyplay/CMakeLists.txt	2026-12-11 18:19:12.011682897 -0500
+@@ -198,6 +198,24 @@
          message("RtAudio support disabled (RtAudio unavailable)")
      endif()
      target_link_libraries(milkyplay PRIVATE winmm dsound)
-+elseif(HAIKU)
++elseif(HAIKU OR MILKY_HAVE_APPKIT)
 +    target_sources(milkyplay
 +        PRIVATE
 +            # Sources
@@ -78,11 +185,21 @@ index 81f70c4..9c3f886 100644
  else()
      target_compile_definitions(milkyplay PRIVATE -DDRIVER_UNIX)
  
-diff --git a/src/ppui/CMakeLists.txt b/src/ppui/CMakeLists.txt
-index df80970..899b545 100644
---- a/src/ppui/CMakeLists.txt
-+++ b/src/ppui/CMakeLists.txt
-@@ -102,12 +102,19 @@ add_library(ppui STATIC
+diff -ruN a/src/milkyplay/drivers/haiku/AudioDriver_Haiku.cpp b/src/milkyplay/drivers/haiku/AudioDriver_Haiku.cpp
+--- a/src/milkyplay/drivers/haiku/AudioDriver_Haiku.cpp	2024-11-28 04:44:05.000000000 -0500
++++ b/src/milkyplay/drivers/haiku/AudioDriver_Haiku.cpp	2026-12-11 18:18:00.593626896 -0500
+@@ -32,7 +32,6 @@
+ 
+ #include <MediaDefs.h>
+ #include <MediaRoster.h>
+-#include <OS.h>
+ #include <SoundPlayer.h>
+ 
+ #include <stdio.h>
+diff -ruN a/src/ppui/CMakeLists.txt b/src/ppui/CMakeLists.txt
+--- a/src/ppui/CMakeLists.txt	2024-11-28 04:44:05.000000000 -0500
++++ b/src/ppui/CMakeLists.txt	2026-12-11 18:19:12.052682355 -0500
+@@ -102,12 +102,19 @@
      VirtualKeys.h
  )
  
@@ -92,7 +209,7 @@ index df80970..899b545 100644
 -    PRIVATE
 -        osinterface
 -)
-+if (HAIKU)
++if (HAIKU OR MILKY_HAVE_APPKIT)
 +    target_include_directories(ppui
 +        PRIVATE
 +            osinterface
@@ -108,11 +225,11 @@ index df80970..899b545 100644
  
  target_link_libraries(ppui PRIVATE osinterface)
  
-@@ -136,6 +143,32 @@ elseif(WIN32)
+@@ -136,6 +143,32 @@
          PUBLIC
              win32
      )
-+elseif(HAIKU)
++elseif(HAIKU OR MILKY_HAVE_APPKIT)
 +    target_sources(ppui
 +        PRIVATE
 +            haiku/DisplayDevice_Haiku.cpp
@@ -141,33 +258,524 @@ index df80970..899b545 100644
  else()
      target_sources(ppui
          PRIVATE
-diff --git a/src/ppui/haiku/MilkyWindow.h b/src/ppui/haiku/MilkyWindow.h
-index fd1891b..78e9156 100644
---- a/src/ppui/haiku/MilkyWindow.h
-+++ b/src/ppui/haiku/MilkyWindow.h
-@@ -58,7 +58,7 @@ public:
+diff -ruN a/src/ppui/haiku/DisplayDevice_Haiku.cpp b/src/ppui/haiku/DisplayDevice_Haiku.cpp
+--- a/src/ppui/haiku/DisplayDevice_Haiku.cpp	2024-11-28 04:44:05.000000000 -0500
++++ b/src/ppui/haiku/DisplayDevice_Haiku.cpp	2026-12-11 18:18:00.592626909 -0500
+@@ -46,7 +46,7 @@
+ 	// In general, the Tracker will hold the lock to the display buffer since
+ 	// it could draw there anytime -- except when we block it, which we do in
+ 	// the DisplayDevice_Haiku::update() method
+-	acquire_sem(fBitmapLock);
++	pthread_mutex_lock(fBitmapLock);
+ 
+ 	PPGraphics_32bpp_generic* graphics = new PPGraphics_32bpp_generic(
+ 		fMilkyView->Bounds().IntegerWidth(),
+@@ -93,8 +93,8 @@
+ DisplayDevice_Haiku::update()
+ {
+ 	fDirtyRegion->Include(fBitmapRect);
+-	release_sem(fBitmapLock);
+-	acquire_sem(fBitmapLock);
++	pthread_mutex_unlock(fBitmapLock);
++	pthread_mutex_lock(fBitmapLock);
+ }
+ 
+ 
+@@ -106,8 +106,8 @@
+ 	updateRect.OffsetBy(fMilkyView->TopLeft());
+ 
+ 	fDirtyRegion->Include(updateRect);
+-	release_sem(fBitmapLock);
+-	acquire_sem(fBitmapLock);
++	pthread_mutex_unlock(fBitmapLock);
++	pthread_mutex_lock(fBitmapLock);
+ }
+ 
+ 
+@@ -147,7 +147,7 @@
+ 		milkyWindow->UnlockLooper();
+ 	}
+ 	else
+-		debugger("Failed to lock MilkyWindow looper");
++		fprintf(stderr, "Failed to lock MilkyWindow looper\n");
+ 
+ 	if (success)
+ 		bFullScreen = b;
+diff -ruN a/src/ppui/haiku/DisplayDevice_Haiku.h b/src/ppui/haiku/DisplayDevice_Haiku.h
+--- a/src/ppui/haiku/DisplayDevice_Haiku.h	2024-11-28 04:44:05.000000000 -0500
++++ b/src/ppui/haiku/DisplayDevice_Haiku.h	2026-12-11 18:17:53.963714529 -0500
+@@ -23,8 +23,8 @@
+ #include "BasicTypes.h"
+ #include "DisplayDeviceBase.h"
+ 
+-#include <OS.h>
+ #include <Rect.h>
++#include <pthread.h>
+ 
+ class BRegion;
+ class MilkyView;
+@@ -42,7 +42,7 @@
+ 			MilkyView*		fMilkyView;
+ 			BRegion*		fDirtyRegion;
+ 			BRect			fBitmapRect;
+-			sem_id			fBitmapLock;
++			pthread_mutex_t*	fBitmapLock;
+ 			WaitWindow*		fWaitWindow;
+ 
+ 	// --- PPDisplayDeviceBase ------------------------------------------------
+diff -ruN a/src/ppui/haiku/MilkyView.cpp b/src/ppui/haiku/MilkyView.cpp
+--- a/src/ppui/haiku/MilkyView.cpp	2024-11-28 04:44:05.000000000 -0500
++++ b/src/ppui/haiku/MilkyView.cpp	2026-12-11 18:17:53.900715362 -0500
+@@ -30,46 +30,67 @@
+ #include <Region.h>
+ #include <UTF8.h>
+ 
++#include <stdio.h>
++#include <time.h>
++#include <unistd.h>
+ 
+-MilkyView::MilkyView(BRect frame, int32 scaleFactor, sem_id trackerLock)
++
++static bigtime_t
++monotonic_us()
++{
++	struct timespec ts;
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return (bigtime_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
++}
++
++
++static void
++sleep_until_us(bigtime_t when)
++{
++	bigtime_t now = monotonic_us();
++	if (when > now)
++		usleep((useconds_t)(when - now));
++}
++
++
++MilkyView::MilkyView(BRect frame, int32 scaleFactor, pthread_mutex_t* trackerLock)
+ 	:
+ 	BView(frame, "MilkyView", B_FOLLOW_ALL, B_PULSE_NEEDED | B_WILL_DRAW),
+-	fMouseDownButtons(0),
+-	fMouseDownTime(0),
++	fDrawStarted(false),
++	fDrawRun(false),
+ 	fBitmap(new BBitmap(frame, B_RGBA32)),
+-	fBitmapRect(frame)
++	fBitmapRect(frame),
++	fMouseDownButtons(0),
++	fMouseDownTime(0)
+ {
++	(void)scaleFactor;
++	(void)trackerLock;
+ 	SetViewColor(B_TRANSPARENT_32_BIT);
+-
+-	fBitmapLock = create_sem(1, "Bitmap lock");
++	pthread_mutex_init(&fBitmapLock, NULL);
+ }
+ 
+ 
+ MilkyView::~MilkyView()
+ {
+-	// Stop drawing
+-	kill_thread(fDrawThread);
++	if (fDrawStarted) {
++		fDrawRun = false;
++		pthread_join(fDrawThread, NULL);
++	}
+ 
+-	// Release bitmap
+ 	delete fBitmap;
+-	delete_sem(fBitmapLock);
++	pthread_mutex_destroy(&fBitmapLock);
+ }
+ 
+ 
+ void
+ MilkyView::AttachedToWindow()
+ {
+-	// Start drawing thread ---------------------------------------------------
+-	fDrawThread = spawn_thread(&_DrawThread, "Milky drawing",
+-		B_URGENT_DISPLAY_PRIORITY, this);
+-
+-	if (fDrawThread < B_OK)
+-		debugger("Could not setup drawing thread");
+-
+-	status_t status = resume_thread(fDrawThread);
+-
+-	if (status < B_OK)
+-		debugger("Could not start drawing thread");
++	fDrawRun = true;
++	if (pthread_create(&fDrawThread, NULL, &_DrawThread, this) != 0) {
++		fDrawRun = false;
++		fprintf(stderr, "Could not start the Milky drawing thread\n");
++	} else
++		fDrawStarted = true;
+ 
+ 	// Various things ---------------------------------------------------------
+ 	SetEventMask(0, B_NO_POINTER_HISTORY); // Receive less mouse move events
+@@ -129,33 +150,34 @@
+ 	bigtime_t beginTime = 0;
+ 	MilkyWindow* milkyWindow = (MilkyWindow*)Window();
+ 
+-	for(;;) {
+-		beginTime = system_time();
++	while (fDrawRun) {
++		beginTime = monotonic_us();
+ 
+-		acquire_sem(fBitmapLock);
+-		milkyWindow->LockLooper();
++		pthread_mutex_lock(&fBitmapLock);
++		// A zero timeout skips the frame when the window thread holds the
++		// looper, so joining this thread cannot deadlock on that lock.
++		if (milkyWindow->LockWithTimeout(0) == B_OK) {
++			const uint32 dirtyRectCount = fDirtyRegion.CountRects();
++			for (uint32 index = 0; index < dirtyRectCount; index++)
++				Draw(fDirtyRegion.RectAt(index));
+ 
+-		const uint32 dirtyRectCount = fDirtyRegion.CountRects();
+-		for (uint32 index = 0; index < dirtyRectCount; index++)
+-			Draw(fDirtyRegion.RectAt(index));
+-//		Sync();
+-
+-		milkyWindow->UnlockLooper();
+-		fDirtyRegion.MakeEmpty();
+-		release_sem(fBitmapLock);
++			milkyWindow->UnlockLooper();
++			fDirtyRegion.MakeEmpty();
++		}
++		pthread_mutex_unlock(&fBitmapLock);
+ 
+ 		// Limit framerate to 50 fps
+-		snooze_until(beginTime + 20000, B_SYSTEM_TIMEBASE);
++		sleep_until_us(beginTime + 20000);
+ 	}
+ }
+ 
+ 
+-status_t
++void*
+ MilkyView::_DrawThread(void* data)
+ {
+ 	MilkyView* milkyView = (MilkyView*)data;
+ 	milkyView->DrawScreen();
+-	return B_OK;
++	return NULL;
+ }
+ 
+ 
+@@ -324,7 +346,7 @@
+ 	// button is held for longer than 500ms
+ 	fMouseDownButtons = buttons &
+ 		(B_PRIMARY_MOUSE_BUTTON | B_SECONDARY_MOUSE_BUTTON);
+-	fMouseDownTime = system_time();
++	fMouseDownTime = monotonic_us();
+ 	Window()->SetPulseRate(20000);
+ 
+ 	// We want to keep receive the following mouse up event even when it's
+@@ -394,7 +416,7 @@
+ 	// Limit the number of mouse move events to max 20 per second
+ 	// Without the limit, dragging scrollbars is lagging because it can't
+ 	// keep up with drawing
+-	bigtime_t currentTime = system_time();
++	bigtime_t currentTime = monotonic_us();
+ 	if (currentTime > (sMouseMoveTime + 50000)) {
+ 		sMouseMoveTime = currentTime;
+ 
+@@ -448,7 +470,7 @@
+ 	}
+ 
+ 	// Do nothing if the button press was less than 500ms ago
+-	if (system_time() < (fMouseDownTime + 500000))
++	if (monotonic_us() < (fMouseDownTime + 500000))
+ 		return;
+ 
+ 	BPoint point;
+diff -ruN a/src/ppui/haiku/MilkyView.h b/src/ppui/haiku/MilkyView.h
+--- a/src/ppui/haiku/MilkyView.h	2024-11-28 04:44:05.000000000 -0500
++++ b/src/ppui/haiku/MilkyView.h	2026-12-11 18:17:42.318868450 -0500
+@@ -22,8 +22,8 @@
+ 
+ #include <View.h>
+ 
+-#include <Locker.h>
+ #include <Region.h>
++#include <pthread.h>
+ 
+ #include "Event.h"
+ 
+@@ -33,7 +33,8 @@
+ class MilkyView : public BView
+ {
+ public:
+-							MilkyView(BRect frame,  int32 scaleFactor, sem_id trackerLock);
++							MilkyView(BRect frame,  int32 scaleFactor,
++								pthread_mutex_t* trackerLock);
+ 	virtual					~MilkyView();
+ 
+ 	virtual	void			AttachedToWindow();
+@@ -46,8 +47,8 @@
+ 
+ 			BBitmap*		Bitmap()
+ 								{ return fBitmap; }
+-			sem_id			BitmapLock()
+-								{ return fBitmapLock; }
++			pthread_mutex_t*	BitmapLock()
++								{ return &fBitmapLock; }
+ 			BRegion*		DirtyRegion()
+ 								{ return &fDirtyRegion; }
+ 			void			SetTopLeft(int x, int y)
+@@ -55,12 +56,14 @@
+ 			BPoint			TopLeft()
+ 								{ return fBitmapRect.LeftTop(); }
+ private:
+-	static	status_t		_DrawThread(void* data);
++	static	void*			_DrawThread(void* data);
+ 
+-			thread_id		fDrawThread;
++			pthread_t		fDrawThread;
++			bool			fDrawStarted;
++			volatile bool	fDrawRun;
+ 			BBitmap*		fBitmap;		// protected by fBitmapLock
+ 			BRect			fBitmapRect;
+-			sem_id			fBitmapLock;
++			pthread_mutex_t	fBitmapLock;
+ 			BRegion			fDirtyRegion;	// protected by fBitmapLock
+ 
+ // --- Keyboard input handling ------------------------------------------------
+diff -ruN a/src/ppui/haiku/MilkyWindow.cpp b/src/ppui/haiku/MilkyWindow.cpp
+--- a/src/ppui/haiku/MilkyWindow.cpp	2024-11-28 04:44:05.000000000 -0500
++++ b/src/ppui/haiku/MilkyWindow.cpp	2026-12-11 18:17:42.178870300 -0500
+@@ -32,21 +32,25 @@
+ #include <String.h>
+ #include <limits.h>
+ 
++#include <errno.h>
++#include <fcntl.h>
++#include <stdio.h>
++#include <unistd.h>
++
+ 
+ MilkyWindow::MilkyWindow(BRect frame, int32 scaleFactor, bool fullScreen,
+-	Tracker* tracker, sem_id trackerLock)
++	Tracker* tracker, pthread_mutex_t* trackerLock)
+ 	:
+ 	BWindow(frame, "", B_TITLED_WINDOW, B_NOT_RESIZABLE | B_NOT_ZOOMABLE),
+ 	fTracker(tracker),
+ 	fTrackerLock(trackerLock),
+-	fEventThread(0),
+-	fEventPort(0),
++	fEventRead(-1),
++	fEventWrite(-1),
++	fEventStarted(false),
+ 	fSwitchFullscreenResolution(false)
+ {
+ 	SetPulseRate(0);
+ 
+-	status_t status	;
+-
+ 	// Setup view and connect it to the tracker screen ------------------------
+ 	fMilkyView = new MilkyView(Bounds(), scaleFactor, trackerLock);
+ 	fDisplayDevice = new DisplayDevice_Haiku(fMilkyView, scaleFactor);
+@@ -65,18 +69,22 @@
+ 		SetFullScreen(true);
+ 
+ 	// Start event forwarding -------------------------------------------------
+-	fEventPort = create_port(64, "Milky event port");
+-
+-	fEventThread = spawn_thread(&_EventThread, "Milky event forwarder",
+-		B_DISPLAY_PRIORITY, this);
+-
+-	if (fEventPort < B_OK || fEventThread < B_OK)
+-		debugger("Could not setup event thread");
+-
+-	status = resume_thread(fEventThread);
+-
+-	if (status < B_OK)
+-		debugger("Could not start event thread");
++	int eventPipe[2];
++	if (pipe(eventPipe) != 0) {
++		fprintf(stderr, "Could not create the Milky event pipe\n");
++		return;
++	}
++	fEventRead = eventPipe[0];
++	fEventWrite = eventPipe[1];
++	int flags = fcntl(fEventWrite, F_GETFL, 0);
++	if (flags >= 0)
++		fcntl(fEventWrite, F_SETFL, flags | O_NONBLOCK);
++
++	if (pthread_create(&fEventThread, NULL, &_EventThread, this) != 0) {
++		fprintf(stderr, "Could not start the Milky event thread\n");
++		return;
++	}
++	fEventStarted = true;
+ }
+ 
+ 
+@@ -105,9 +113,19 @@
+ 	MilkyApplication* milkyApplication = (MilkyApplication*)be_app;
+ 	milkyApplication->TrackerListening() = false;
+ 
+-	// Kill event forwarder
+-	kill_thread(fEventThread);
+-	close_port(fEventPort);
++	// Stop event forwarder. Closing the write end wakes the reader.
++	if (fEventWrite >= 0) {
++		close(fEventWrite);
++		fEventWrite = -1;
++	}
++	if (fEventStarted) {
++		pthread_join(fEventThread, NULL);
++		fEventStarted = false;
++	}
++	if (fEventRead >= 0) {
++		close(fEventRead);
++		fEventRead = -1;
++	}
+ 
+ 	be_app->PostMessage(B_QUIT_REQUESTED);
+ 	return true;
+@@ -160,35 +178,59 @@
+ 
+ 
+ void
++MilkyWindow::RaiseEvent(PPEvent* event)
++{
++	if (fEventWrite < 0 || event == NULL)
++		return;
++
++	// One write of a small event is atomic up to PIPE_BUF. A full pipe
++	// returns EAGAIN, which drops the event the way a zero timeout did.
++	for (;;) {
++		ssize_t wrote = write(fEventWrite, event, sizeof(PPEvent));
++		if (wrote < 0 && errno == EINTR)
++			continue;
++		return;
++	}
++}
++
++
++void
+ MilkyWindow::ForwardEvents()
+ {
+-	int32 messageCode;
+-	PPEvent event;
+-	ssize_t size;
+ 	MilkyApplication* milkyApplication = (MilkyApplication*)be_app;
+ 
+-	// Forward events received through the event port to the tracker
+ 	for (;;) {
+-		size = read_port(fEventPort, &messageCode, &event, sizeof(PPEvent));
+-		if (size <= 0)
+-			debugger("Reading event port failed");
++		PPEvent event;
++		char* out = (char*)&event;
++		size_t got = 0;
++		while (got < sizeof(PPEvent)) {
++			ssize_t size = read(fEventRead, out + got, sizeof(PPEvent) - got);
++			if (size == 0)
++				return;
++			if (size < 0) {
++				if (errno == EINTR)
++					continue;
++				return;
++			}
++			got += size;
++		}
+ 
+ 		if (milkyApplication->TrackerListening()) {
+-			acquire_sem(fTrackerLock);
++			pthread_mutex_lock(fTrackerLock);
+ 			fTrackerScreen->raiseEvent(&event);
+-			release_sem(fTrackerLock);
++			pthread_mutex_unlock(fTrackerLock);
+ 		}
+ 	}
+ }
+ 
+ 
+-status_t
++void*
+ MilkyWindow::_EventThread(void* data)
+ {
+ 	MilkyWindow* milkyWindow = (MilkyWindow*)data;
+ 	milkyWindow->ForwardEvents();
+ 
+-	return B_OK;
++	return NULL;
+ }
+ 
+ 
+diff -ruN a/src/ppui/haiku/MilkyWindow.h b/src/ppui/haiku/MilkyWindow.h
+--- a/src/ppui/haiku/MilkyWindow.h	2024-11-28 04:44:05.000000000 -0500
++++ b/src/ppui/haiku/MilkyWindow.h	2026-12-11 18:17:05.891349946 -0500
+@@ -24,6 +24,8 @@
+ 
+ #include <Screen.h>
+ 
++#include <pthread.h>
++
+ #include "Event.h"
+ 
+ class DisplayDevice_Haiku;
+@@ -37,7 +39,7 @@
+ public:
+ 							MilkyWindow(BRect frame, int32 scaleFactor,
+ 								bool fullScreen, Tracker* tracker,
+-								sem_id trackerLock);
++								pthread_mutex_t* trackerLock);
+ 	virtual					~MilkyWindow();
+ 
+ 	virtual	bool			QuitRequested();
+@@ -49,7 +51,7 @@
+ 			DisplayDevice_Haiku* fDisplayDevice;
+ 			PPScreen*		fTrackerScreen;
+ 			Tracker*		fTracker;
+-			sem_id			fTrackerLock;
++			pthread_mutex_t*	fTrackerLock;
+ 
+ // --- Event forwarding -------------------------------------------------------
+ public:
+@@ -58,12 +60,14 @@
  								BHandler* target);
  
  			void			ForwardEvents();
 -			status_t		RaiseEvent(PPEvent* event);
 +			void			RaiseEvent(PPEvent* event);
  private:
- 	static	status_t		_EventThread(void* data);
+-	static	status_t		_EventThread(void* data);
++	static	void*			_EventThread(void* data);
  
-@@ -79,7 +79,7 @@ private:
+-			thread_id		fEventThread;
+-			port_id			fEventPort;
++			pthread_t		fEventThread;
++			int				fEventRead;
++			int				fEventWrite;
++			bool			fEventStarted;
+ 
+ // --- Fullscreen mode setting ------------------------------------------------
+ public:
+@@ -79,15 +83,4 @@
  };
  
  
 -inline status_t
-+inline void
- MilkyWindow::RaiseEvent(PPEvent* event)
- {
- 	status_t status = write_port_etc(fEventPort, 0, event, sizeof(PPEvent),
-diff --git a/src/ppui/osinterface/CMakeLists.txt b/src/ppui/osinterface/CMakeLists.txt
-index 6452f51..de18ac6 100644
---- a/src/ppui/osinterface/CMakeLists.txt
-+++ b/src/ppui/osinterface/CMakeLists.txt
-@@ -33,12 +33,19 @@ add_library(osinterface STATIC
+-MilkyWindow::RaiseEvent(PPEvent* event)
+-{
+-	status_t status = write_port_etc(fEventPort, 0, event, sizeof(PPEvent),
+-		B_TIMEOUT, 0);
+-
+-	if (status == B_BAD_PORT_ID)
+-		debugger("Event port write failed: bad port ID");
+-}
+-
+-
+ #endif // __HAIKU_MILKYWINDOW_H__
+diff -ruN a/src/ppui/osinterface/CMakeLists.txt b/src/ppui/osinterface/CMakeLists.txt
+--- a/src/ppui/osinterface/CMakeLists.txt	2024-11-28 04:44:05.000000000 -0500
++++ b/src/ppui/osinterface/CMakeLists.txt	2026-12-11 18:19:12.052682355 -0500
+@@ -33,12 +33,19 @@
      PPSystem.h
  )
  
@@ -177,7 +785,7 @@ index 6452f51..de18ac6 100644
 -    PRIVATE
 -        ${CMAKE_CURRENT_SOURCE_DIR}/..
 -)
-+if (HAIKU)
++if (HAIKU OR MILKY_HAVE_APPKIT)
 +    target_include_directories(osinterface
 +        PUBLIC
 +            ${CMAKE_CURRENT_SOURCE_DIR}
@@ -193,11 +801,11 @@ index 6452f51..de18ac6 100644
  
  # Add platform-specific sources and include paths
  if(APPLE)
-@@ -86,6 +93,35 @@ elseif(WIN32)
+@@ -86,6 +93,35 @@
          PUBLIC
              win32
      )
-+elseif(HAIKU)
++elseif(HAIKU OR MILKY_HAVE_APPKIT)
 +    target_sources(osinterface
 +        PRIVATE
 +            # Sources
@@ -229,52 +837,164 @@ index 6452f51..de18ac6 100644
  else()
      target_sources(osinterface
          PRIVATE
-diff --git a/src/tracker/CMakeLists.txt b/src/tracker/CMakeLists.txt
-index 6f3c0ab..03d8e5a 100644
---- a/src/tracker/CMakeLists.txt
-+++ b/src/tracker/CMakeLists.txt
-@@ -291,6 +291,29 @@ elseif(WIN32)
+diff -ruN a/src/ppui/osinterface/haiku/SynchronousFilePanel.cpp b/src/ppui/osinterface/haiku/SynchronousFilePanel.cpp
+--- a/src/ppui/osinterface/haiku/SynchronousFilePanel.cpp	2024-11-28 04:44:05.000000000 -0500
++++ b/src/ppui/osinterface/haiku/SynchronousFilePanel.cpp	2026-12-11 18:18:06.900543531 -0500
+@@ -28,6 +28,8 @@
+ #include <Path.h>
+ #include <Window.h>
+ 
++#include <pthread.h>
++
+ BFilePanel* SynchronousFilePanel::fOpenPanel = NULL;
+ BFilePanel* SynchronousFilePanel::fSavePanel = NULL;
+ 
+@@ -56,7 +58,9 @@
+ 
+ 	fActivePanel->SetTarget(BMessenger(this));
+ 	fActivePanel->Window()->SetTitle(caption);
+-	fPanelClosedSemaphore = create_sem(0, "File panel message wait");
++	pthread_mutex_init(&fWaitLock, NULL);
++	pthread_cond_init(&fWaitCond, NULL);
++	fPanelClosed = false;
+ 
+ 	// Start looper thread
+ 	BLooper::Run();
+@@ -81,7 +85,10 @@
+ 			if (path.InitCheck() == B_OK)
+ 				fSelectedPath = path.Path();
+ 
+-			release_sem(fPanelClosedSemaphore);
++			pthread_mutex_lock(&fWaitLock);
++			fPanelClosed = true;
++			pthread_cond_signal(&fWaitCond);
++			pthread_mutex_unlock(&fWaitLock);
+ 		} break;
+ 
+ 		case B_SAVE_REQUESTED:
+@@ -98,11 +105,17 @@
+ 				fSelectedPath << "/" << fileName;
+ 			}
+ 
+-			release_sem(fPanelClosedSemaphore);
++			pthread_mutex_lock(&fWaitLock);
++			fPanelClosed = true;
++			pthread_cond_signal(&fWaitCond);
++			pthread_mutex_unlock(&fWaitLock);
+ 		}	break;
+ 
+ 		case B_CANCEL:
+-			release_sem(fPanelClosedSemaphore);
++			pthread_mutex_lock(&fWaitLock);
++			fPanelClosed = true;
++			pthread_cond_signal(&fWaitCond);
++			pthread_mutex_unlock(&fWaitLock);
+ 			break;
+ 
+ 		default:
+@@ -115,7 +128,12 @@
+ void
+ SynchronousFilePanel::Quit()
+ {
+-	delete_sem(fPanelClosedSemaphore);
++	pthread_mutex_lock(&fWaitLock);
++	fPanelClosed = true;
++	pthread_cond_broadcast(&fWaitCond);
++	pthread_mutex_unlock(&fWaitLock);
++	pthread_cond_destroy(&fWaitCond);
++	pthread_mutex_destroy(&fWaitLock);
+ 
+ 	// Stop looper thread
+ 	BLooper::Lock();
+@@ -139,8 +157,16 @@
+ 
+ 	milkyApplication->TrackerListening() = false;
+ 
++	pthread_mutex_lock(&fWaitLock);
++	fPanelClosed = false;
++	pthread_mutex_unlock(&fWaitLock);
++
+ 	fActivePanel->Show();
+-	acquire_sem(fPanelClosedSemaphore);
++
++	pthread_mutex_lock(&fWaitLock);
++	while (!fPanelClosed)
++		pthread_cond_wait(&fWaitCond, &fWaitLock);
++	pthread_mutex_unlock(&fWaitLock);
+ 
+ 	milkyApplication->TrackerListening() = true;
+ 
+diff -ruN a/src/ppui/osinterface/haiku/SynchronousFilePanel.h b/src/ppui/osinterface/haiku/SynchronousFilePanel.h
+--- a/src/ppui/osinterface/haiku/SynchronousFilePanel.h	2024-11-28 04:44:05.000000000 -0500
++++ b/src/ppui/osinterface/haiku/SynchronousFilePanel.h	2026-12-11 18:18:00.699625494 -0500
+@@ -24,6 +24,7 @@
+ #include <Looper.h>
+ #include <FilePanel.h>
+ #include <String.h>
++#include <pthread.h>
+ 
+ 
+ class SynchronousFilePanel : public BLooper
+@@ -47,7 +48,9 @@
+ 
+ 			BString					fSelectedPath;
+ 
+-			sem_id					fPanelClosedSemaphore;
++			pthread_mutex_t			fWaitLock;
++			pthread_cond_t			fWaitCond;
++			bool					fPanelClosed;
+ };
+ 
+ #endif // __HAIKU_SYNCHRONOUSFILEPANEL_H__
+diff -ruN a/src/tracker/CMakeLists.txt b/src/tracker/CMakeLists.txt
+--- a/src/tracker/CMakeLists.txt	2024-11-28 04:44:05.000000000 -0500
++++ b/src/tracker/CMakeLists.txt	2026-12-11 18:19:12.053682342 -0500
+@@ -291,6 +291,31 @@
          win32/ThreadTimer.h
          win32/Win32_resource.h
      )
-+elseif(HAIKU)
++elseif(HAIKU OR MILKY_HAVE_APPKIT)
 +    target_sources(tracker PRIVATE
 +        haiku/Haiku_main.cpp
 +        haiku/Tools.cpp
 +        haiku/MilkyApplication.cpp
 +    )
 +
-+    target_include_directories(tracker
-+        PRIVATE
-+        ${PROJECT_SOURCE_DIR}/src/midi/haiku
-+    )
 +    target_compile_options(tracker PRIVATE -iquote ${PROJECT_SOURCE_DIR}/src/ppui)
 +
++    if(HAIKU)
++        target_include_directories(tracker
++            PRIVATE
++            ${PROJECT_SOURCE_DIR}/src/midi/haiku
++        )
 +
-+    add_executable(settings
-+        haiku/MilkySettings/main.cpp
-+        haiku/MilkySettings/InterfaceSettingsView.cpp
-+        haiku/MilkySettings/MidiSettingsView.cpp
-+        haiku/MilkySettings/MilkySettingsApplication.cpp
-+        haiku/MilkySettings/SettingsWindow.cpp
-+    )
++        add_executable(settings
++            haiku/MilkySettings/main.cpp
++            haiku/MilkySettings/InterfaceSettingsView.cpp
++            haiku/MilkySettings/MidiSettingsView.cpp
++            haiku/MilkySettings/MilkySettingsApplication.cpp
++            haiku/MilkySettings/SettingsWindow.cpp
++        )
 +
-+    set_target_properties(settings PROPERTIES OUTPUT_NAME MilkySettings)
++        set_target_properties(settings PROPERTIES OUTPUT_NAME MilkySettings)
++    endif()
  else()
      target_sources(tracker PRIVATE
          # Sources
-@@ -358,6 +381,10 @@ elseif(WIN32)
+@@ -358,6 +383,12 @@
      set_target_properties(tracker PROPERTIES WIN32_EXECUTABLE TRUE)
  
      target_link_libraries(tracker midi)
-+elseif(HAIKU)
-+    target_link_libraries(tracker midi be libtracker.so)
-+
-+    target_link_libraries(settings midi2 be)
++elseif(HAIKU OR MILKY_HAVE_APPKIT)
++    target_link_libraries(tracker be)
++    if(HAIKU)
++        target_link_libraries(tracker midi libtracker.so)
++        target_link_libraries(settings midi2 be)
++    endif()
  else()
      if(ALSA_FOUND AND RTMIDI_FOUND)
          target_compile_definitions(tracker PRIVATE -DHAVE_LIBRTMIDI)
-@@ -387,3 +414,7 @@ else()
+@@ -387,3 +418,7 @@
  endif()
  
  install(TARGETS tracker DESTINATION ${INSTALL_DEST})
@@ -282,11 +1002,286 @@ index 6f3c0ab..03d8e5a 100644
 +if(HAIKU)
 +    install(TARGETS settings DESTINATION ${INSTALL_DEST})
 +endif()
-diff --git a/src/tracker/Tracker.h b/src/tracker/Tracker.h
-index 1155df2..9cd10d4 100644
---- a/src/tracker/Tracker.h
-+++ b/src/tracker/Tracker.h
-@@ -98,7 +98,7 @@ private:
+diff -ruN a/src/tracker/haiku/MilkyApplication.cpp b/src/tracker/haiku/MilkyApplication.cpp
+--- a/src/tracker/haiku/MilkyApplication.cpp	2024-11-28 04:44:05.000000000 -0500
++++ b/src/tracker/haiku/MilkyApplication.cpp	2026-12-11 18:19:49.774183755 -0500
+@@ -21,7 +21,9 @@
+ #include "MilkyApplication.h"
+ 
+ #include "KeyCodeMap.h"
++#ifdef __HAIKU__
+ #include "MidiSetup.h"
++#endif
+ #include "MilkyWindow.h"
+ #include "Screen.h"
+ #include "Tracker.h"
+@@ -38,6 +40,26 @@
+ 
+ #include <stdio.h>
+ #include <string.h>
++#include <time.h>
++#include <unistd.h>
++
++
++static bigtime_t
++monotonic_us()
++{
++	struct timespec ts;
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return (bigtime_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
++}
++
++
++static void
++sleep_until_us(bigtime_t when)
++{
++	bigtime_t now = monotonic_us();
++	if (when > now)
++		usleep((useconds_t)(when - now));
++}
+ 
+ 
+ const char*	kMilkySignature	= "application/x-vnd.Milky-MilkyTracker";
+@@ -48,11 +70,12 @@
+ 	BApplication(kMilkySignature),
+ 	fMilkyWindow(NULL),
+ 	fTracker(NULL),
+-	fTrackerLock(0),
+ 	fTrackerListening(false),
+ 	fLaunchOpenFile(NULL),
+-	fClockThread(0)
++	fClockStarted(false),
++	fClockRun(false)
+ {
++	pthread_mutex_init(&fTrackerLock, NULL);
+ }
+ 
+ 
+@@ -65,22 +88,16 @@
+ void
+ MilkyApplication::ReadyToRun()
+ {
+-	status_t status;
+-
+ 	// Setup tracker ----------------------------------------------------------
+ 	fTracker = new Tracker();
+ 	PPSize windowSize  = fTracker->getWindowSizeFromDatabase();
+ 	int32  scaleFactor = fTracker->getScreenScaleFactorFromDatabase();
+ 	bool   fullScreen  = fTracker->getFullScreenFlagFromDatabase();
+-	fTrackerLock = create_sem(1, "MilkyTracker lock");
+-
+-	if (fTrackerLock < B_OK)
+-		debugger("Could not create tracker lock");
+ 
+ 	// Setup main window ------------------------------------------------------
+ 	fMilkyWindow = new MilkyWindow(BRect(100, 100,
+ 		100 + windowSize.width, 100 + windowSize.height), scaleFactor,
+-		fullScreen, fTracker, fTrackerLock);
++		fullScreen, fTracker, &fTrackerLock);
+ 	fMilkyWindow->Show();
+ 
+ 	// Start tracker ----------------------------------------------------------
+@@ -94,19 +111,17 @@
+ 	}
+ 
+ 	// Start main clock -------------------------------------------------------
+-	fClockThread = spawn_thread(&_ClockThread, "Milky clock",
+-		B_URGENT_DISPLAY_PRIORITY, this);
+-
+-	if (fClockThread < B_OK)
+-		debugger("Could not setup clock thread");
+-
+-	status = resume_thread(fClockThread);
+-
+-	if (status < B_OK)
+-		debugger("Could not start clock thread");
+-
+-	// Start listening for MIDI input -----------------------------------------
+-	MidiSetup::StartMidi(fTracker, fTrackerLock);
++	fClockRun = true;
++	if (pthread_create(&fClockThread, NULL, &_ClockThread, this) != 0) {
++		fClockRun = false;
++		fprintf(stderr, "Could not start the Milky clock thread\n");
++	} else
++		fClockStarted = true;
++
++#ifdef __HAIKU__
++	// MIDI stays on the Haiku midi kit. This port does not build it.
++	MidiSetup::StartMidi(fTracker, &fTrackerLock);
++#endif
+ 
+ 	// Load platform-specific settings from file ------------------------------
+ 	_LoadPlatformSettings();
+@@ -120,13 +135,18 @@
+ 	fTrackerListening = false;
+ 
+ 	// Stop clock
+-	kill_thread(fClockThread);
++	fClockRun = false;
++	if (fClockStarted) {
++		pthread_join(fClockThread, NULL);
++		fClockStarted = false;
++	}
+ 
+-	// Stop listening to MIDI input
++#ifdef __HAIKU__
+ 	MidiSetup::StopMidi();
++#endif
+ 
+ 	// Nobody should be using the tracker now anymore
+-	delete_sem(fTrackerLock);
++	pthread_mutex_destroy(&fTrackerLock);
+ 	delete fTracker;
+ 
+ 	return true;
+@@ -149,6 +169,7 @@
+ 				message->FindBool("on"));
+ 			break;
+ 
++#ifdef __HAIKU__
+ 		case kMsg_MidiInputSelected:
+ 			MidiSetup::ConnectProducer(message->FindInt32("id"));
+ 			break;
+@@ -160,6 +181,7 @@
+ 		case kMsg_MidiVelocityAmplificationChanged:
+ 			MidiSetup::SetVelocityAmplify(message->FindInt32("value"));
+ 			break;
++#endif
+ 
+ 		default:
+ 			BApplication::MessageReceived(message);
+@@ -203,6 +225,7 @@
+ 		fMilkyWindow->SetSwitchFullscreenResolution(
+ 			changeFullscreenResolution);
+ 
++#ifdef __HAIKU__
+ 	bool recordVelocity;
+ 	status = settings.FindBool("record_velocity",
+ 		&recordVelocity);
+@@ -219,6 +242,7 @@
+ 	status = settings.FindString("midi_input", &midiInputName);
+ 	if (status == B_OK)
+ 		MidiSetup::ConnectProducer(midiInputName);
++#endif
+ }
+ 
+ 
+@@ -324,26 +348,26 @@
+ 	PPEvent event(eTimer);
+ 	bigtime_t beginTime;
+ 
+-	// Send clock events to the tracker every 15ms
+-	for(;;) {
+-		beginTime = system_time();
++	// Send clock events to the tracker every 20ms
++	while (fClockRun) {
++		beginTime = monotonic_us();
+ 
+ 		if (fTrackerListening) {
+-			acquire_sem(fTrackerLock);
++			pthread_mutex_lock(&fTrackerLock);
+ 			fMilkyWindow->TrackerScreen()->raiseEvent(&event);
+-			release_sem(fTrackerLock);
++			pthread_mutex_unlock(&fTrackerLock);
+ 		}
+ 
+-		snooze_until(beginTime + 20000, B_SYSTEM_TIMEBASE);
++		sleep_until_us(beginTime + 20000);
+ 	}
+ }
+ 
+ 
+-status_t
++void*
+ MilkyApplication::_ClockThread(void* data)
+ {
+ 	MilkyApplication* app = (MilkyApplication*)data;
+ 	app->GenerateClock();
+ 
+-	return B_OK;
++	return NULL;
+ }
+diff -ruN a/src/tracker/haiku/MilkyApplication.h b/src/tracker/haiku/MilkyApplication.h
+--- a/src/tracker/haiku/MilkyApplication.h	2024-11-28 04:44:05.000000000 -0500
++++ b/src/tracker/haiku/MilkyApplication.h	2026-12-11 18:18:20.802359778 -0500
+@@ -23,6 +23,8 @@
+ 
+ #include <Application.h>
+ 
++#include <pthread.h>
++
+ #include "BasicTypes.h"
+ #include "Event.h"
+ 
+@@ -41,7 +43,7 @@
+ private:
+ 			MilkyWindow*	fMilkyWindow;
+ 			Tracker*		fTracker;
+-			sem_id			fTrackerLock;
++			pthread_mutex_t	fTrackerLock;
+ 			bool			fTrackerListening;
+ 
+ // --- Platform-specific settings ---------------------------------------------
+@@ -69,9 +71,11 @@
+ 			bool&			TrackerListening()
+ 								{ return fTrackerListening; }
+ private:
+-	static	status_t		_ClockThread(void* data);
++	static	void*			_ClockThread(void* data);
+ 
+-			thread_id		fClockThread;
++			pthread_t		fClockThread;
++			bool			fClockStarted;
++			volatile bool	fClockRun;
+ };
+ 
+ #endif // __MILKYAPPLICATION_H__
+diff -ruN a/src/tracker/haiku/MilkyTracker.rdef b/src/tracker/haiku/MilkyTracker.rdef
+--- a/src/tracker/haiku/MilkyTracker.rdef	2024-11-28 04:44:05.000000000 -0500
++++ b/src/tracker/haiku/MilkyTracker.rdef	2026-12-11 18:16:54.934708277 -0500
+@@ -4,10 +4,10 @@
+ 
+ resource app_version
+ {
+-	major = 0,
+-	middle = 90,
+-	minor = 85,
+-	variety = B_APPV_DEVELOPMENT,
++	major  = @MAJOR@,
++	middle = @MIDDLE@,
++	minor  = @MINOR@,
++	variety = B_APPV_FINAL,
+ 	internal = 0,
+ 	short_info = "MilkyTracker",
+ 	long_info = "MilkyTracker"
+diff -ruN a/src/tracker/haiku/Tools.cpp b/src/tracker/haiku/Tools.cpp
+--- a/src/tracker/haiku/Tools.cpp	2024-11-28 04:44:05.000000000 -0500
++++ b/src/tracker/haiku/Tools.cpp	2026-12-11 18:18:00.699625494 -0500
+@@ -22,7 +22,8 @@
+ #include "PPUI.h"
+ 
+ #include <InterfaceDefs.h>
+-#include <OS.h>
++
++#include <time.h>
+ 
+ 
+ extern bool gSwapCommandControl;
+@@ -31,7 +32,9 @@
+ pp_uint32
+ PPGetTickCount()
+ {
+-	return (system_time() / 1000);
++	struct timespec ts;
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return (pp_uint32)(ts.tv_sec * 1000 + ts.tv_nsec / 1000000);
+ }
+ 
+ 
+diff -ruN a/src/tracker/Tracker.h b/src/tracker/Tracker.h
+--- a/src/tracker/Tracker.h	2024-11-28 04:44:05.000000000 -0500
++++ b/src/tracker/Tracker.h	2026-12-11 18:16:54.934353685 -0500
+@@ -98,7 +98,7 @@
  		PanelTop_Sample,
  		PanelTop_Instrument
  	};
@@ -295,11 +1290,10 @@ index 1155df2..9cd10d4 100644
  
  	// I've replaced some constants
  #ifndef __LOWRES__
-diff --git a/src/tracker/TrackerKeyboard.cpp b/src/tracker/TrackerKeyboard.cpp
-index 82b1bbe..340fa3d 100644
---- a/src/tracker/TrackerKeyboard.cpp
-+++ b/src/tracker/TrackerKeyboard.cpp
-@@ -451,18 +451,18 @@ void Tracker::eventKeyDownBinding_RotatePanels()
+diff -ruN a/src/tracker/TrackerKeyboard.cpp b/src/tracker/TrackerKeyboard.cpp
+--- a/src/tracker/TrackerKeyboard.cpp	2024-11-28 04:44:05.000000000 -0500
++++ b/src/tracker/TrackerKeyboard.cpp	2026-12-11 18:16:54.934550419 -0500
+@@ -451,18 +451,18 @@
  		return;
  
  	switch( panelrotate ){
@@ -324,35 +1318,3 @@ index 82b1bbe..340fa3d 100644
  			sectionSwitcher->showBottomSection(SectionSwitcher::ActiveBottomSectionNone);
  			break;
  		}
--- 
-2.45.2
-
-
-From 24d6d935b10887f36870004f788ca21a406ead3d Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?J=C3=A9r=C3=B4me=20Duval?= <jerome.duval@gmail.com>
-Date: Tue, 17 Dec 2024 22:03:52 +0100
-Subject: rdef version variable
-
-
-diff --git a/src/tracker/haiku/MilkyTracker.rdef b/src/tracker/haiku/MilkyTracker.rdef
-index 7544e36..0f99554 100644
---- a/src/tracker/haiku/MilkyTracker.rdef
-+++ b/src/tracker/haiku/MilkyTracker.rdef
-@@ -4,10 +4,10 @@ resource app_flags B_MULTIPLE_LAUNCH;
- 
- resource app_version
- {
--	major = 0,
--	middle = 90,
--	minor = 85,
--	variety = B_APPV_DEVELOPMENT,
-+	major  = @MAJOR@,
-+	middle = @MIDDLE@,
-+	minor  = @MINOR@,
-+	variety = B_APPV_FINAL,
- 	internal = 0,
- 	short_info = "MilkyTracker",
- 	long_info = "MilkyTracker"
--- 
-2.45.2
-
