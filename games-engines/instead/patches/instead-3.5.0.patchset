@@ -13,7 +13,7 @@ index 5a12b45..67ea14a 100644
  SDL_LFLAGS=$(shell sdl2-config --libs) -lSDL2_ttf -lSDL2_mixer -lSDL2_image -lm
  
 -CFLAGS	+= -Wall -Dunix -D_USE_UNPACK # -D_SDL_MOD_BUG
-+CFLAGS	+= -O2 -Wall -Dunix -D_USE_UNPACK -D_USE_BROWSE -D_LOCAL_APPDATA # -D_SDL_MOD_BUG
++CFLAGS	+= -O2 -Wall -Dunix -D_USE_UNPACK -D_USE_BROWSE -D_LOCAL_APPDATA -DINSTEAD_FILE_PANEL # -D_SDL_MOD_BUG
 +EXTRA_LDFLAGS += -ltracker -lbe -lstdc++
  
  INSTALLD=install -d -m 0755
@@ -32,7 +32,7 @@ new file mode 100644
 index 0000000..c54b321
 --- /dev/null
 +++ b/src/haiku.cpp
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,146 @@
 +#include <FilePanel.h>
 +#include <FindDirectory.h>
 +#include <Looper.h>
@@ -42,6 +42,9 @@ index 0000000..c54b321
 +#include <MenuItem.h>
 +#include <MenuBar.h>
 +#include <stdio.h>
++#include <stdlib.h>
++#include <limits.h>
++#include <pthread.h>
 +#include <compat/sys/stat.h>
 +#include <string.h>
 +
@@ -78,14 +81,17 @@ index 0000000..c54b321
 +	FileHandler()
 +		: BLooper("filepanel listener")
 +	{
-+		lock = create_sem(0, "filepanel sem");
++		pthread_mutex_init(&lock, NULL);
++		pthread_cond_init(&ready, NULL);
++		done = false;
 +		path = NULL;
 +		Run();
 +	}
 +
 +	~FileHandler()
 +	{
-+		delete_sem(lock);
++		pthread_cond_destroy(&ready);
++		pthread_mutex_destroy(&lock);
 +		if (path != NULL)
 +			free(path);
 +	}
@@ -110,17 +116,25 @@ index 0000000..c54b321
 +				BHandler::MessageReceived(message);
 +				return;
 +		}
-+		release_sem(lock);
++		pthread_mutex_lock(&lock);
++		done = true;
++		pthread_cond_signal(&ready);
++		pthread_mutex_unlock(&lock);
 +	}
 +
 +	void Wait() {
-+		acquire_sem(lock);
++		pthread_mutex_lock(&lock);
++		while (!done)
++			pthread_cond_wait(&ready, &lock);
++		pthread_mutex_unlock(&lock);
 +	}
 +
 +	char* path;
 +
 +	private:
-+		sem_id lock;
++		pthread_mutex_t lock;
++		pthread_cond_t ready;
++		bool done;
 +};
 +
 +static char ret[PATH_MAX];
@@ -155,8 +169,12 @@ index 0000000..c54b321
 +char *appdir(void)
 +{
 +	static char dir[PATH_MAX] = "";
-+	if (find_directory(B_USER_SETTINGS_DIRECTORY, -1, false, dir, sizeof(dir)) != B_OK)
-+		sprintf(dir, "/boot/home/config/settings");
++	if (find_directory(B_USER_SETTINGS_DIRECTORY, -1, false, dir, sizeof(dir)) != B_OK) {
++		const char* home = getenv("HOME");
++		if (home == NULL)
++			home = "/tmp";
++		snprintf(dir, sizeof(dir), "%s", home);
++	}
 +	strncat(dir, "/Instead", sizeof(dir));
 +	dir[sizeof(dir) - 1] = 0;
 +	return dir;
@@ -169,7 +187,7 @@ index 6dbda98..0b63327 100644
  
  extern char *BROWSE_MENU;
  
-+#ifndef __HAIKU__
++#if !defined(__HAIKU__) && !defined(INSTEAD_FILE_PANEL)
  char *open_file_dialog(void)
  {
  #ifndef _USE_GTK
