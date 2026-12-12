@@ -101,7 +101,7 @@ new file mode 100644
 index 0000000..46f99de
 --- /dev/null
 +++ b/ui/haiku.cpp
-@@ -0,0 +1,908 @@
+@@ -0,0 +1,905 @@
 +/*
 + * QEMU Haiku display driver
 + *
@@ -131,12 +131,13 @@ index 0000000..46f99de
 +#include <Cursor.h>
 +#include <Path.h>
 +#include <Screen.h>
-+#include <WindowScreen.h>
++#include <game/WindowScreen.h>
 +
 +#include <stdio.h>
 +#include <stdlib.h>
 +
 +#include <signal.h>
++#include <pthread.h>
 +
 +struct QemuConsole;
 +
@@ -152,7 +153,6 @@ index 0000000..46f99de
 +static int sHeight = 100;
 +static BPoint sCenter;
 +static BPoint sPreviousLocation;
-+static thread_id sMainThread = -1;
 +
 +static const uint32 kMessageBlockSignals = 'bksg';
 +
@@ -318,7 +318,6 @@ index 0000000..46f99de
 +haiku_main(void)
 +{
 +	block_signals(true);
-+	sMainThread = find_thread(NULL);
 +	QEMUApplication *app = new QEMUApplication();
 +
 +	sApplication->InitDisplay();
@@ -331,15 +330,13 @@ index 0000000..46f99de
 +
 +
 +QEMUApplication::QEMUApplication()
-+	:	BApplication("application/x-vnd.mmlr.QEMU"),
-+		fThread(0),
++	:	BApplication("application/x-vnd.Kanso-QEMU"),
 +		fWindow(NULL)
 +{
 +	sApplication = this;
 +
 +	qemu_mutex_unlock_iothread();
-+	fThread = spawn_thread(&RunQEMUMain, "qemu_main", B_LOW_PRIORITY, this);
-+	resume_thread(fThread);
++	pthread_create(&fThread, NULL, &RunQEMUMain, this);
 +}
 +
 +
@@ -363,7 +360,7 @@ index 0000000..46f99de
 +}
 +
 +
-+int32
++void *
 +QEMUApplication::RunQEMUMain(void *arg)
 +{
 +	QEMUApplication *app = (QEMUApplication *)arg;
@@ -375,7 +372,7 @@ index 0000000..46f99de
 +	qemu_mutex_unlock_iothread();
 +
 +	app->PostMessage(B_QUIT_REQUESTED);
-+	return B_OK;
++	return NULL;
 +}
 +
 +
@@ -1015,7 +1012,7 @@ new file mode 100644
 index 0000000..74ff982
 --- /dev/null
 +++ b/ui/haiku.h
-@@ -0,0 +1,113 @@
+@@ -0,0 +1,114 @@
 +/*
 + * QEMU Haiku display driver
 + *
@@ -1051,6 +1048,7 @@ index 0000000..74ff982
 +#include <MessageQueue.h>
 +#include <View.h>
 +#include <Window.h>
++#include <pthread.h>
 +
 +class QEMUWindow;
 +class QEMUView;
@@ -1063,9 +1061,9 @@ index 0000000..74ff982
 +		void				InitDisplay();
 +
 +private:
-+static	int32				RunQEMUMain(void *arg);
++static	void *				RunQEMUMain(void *arg);
 +
-+		thread_id			fThread;
++		pthread_t			fThread;
 +		QEMUWindow *		fWindow;
 +};
 +

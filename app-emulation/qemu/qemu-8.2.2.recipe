@@ -225,7 +225,7 @@ INSTALL()
 
 	for archItem in $archList; do
 		echo $archItem
-		local APP_SIGNATURE="application/x-vnd.qemu-system-$archItem"
+		local APP_SIGNATURE="application/x-vnd.Kanso-qemu-system-$archItem"
 		sed \
 			-e "s|@APP_SIGNATURE@|$APP_SIGNATURE|" \
 			-e "s|@MAJOR@|$MAJOR|" \
