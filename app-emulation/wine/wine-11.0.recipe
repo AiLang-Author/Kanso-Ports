@@ -2,11 +2,13 @@ SUMMARY="Program which allows running Microsoft Windows programs"
 DESCRIPTION="Wine is a program which allows running Microsoft Windows programs \
 (including DOS, Windows 3.x, Win32, and Win64 executables) on Unix. \
 This build is Wine 11.0 stable. The window is a Kanso BView. \
-Win64 executables only."
+Win64 executables only. The prefix is /root/prefix, private to the account. \
+C: holds Program Files and installed programs. Documents, Desktop, and \
+Downloads are D:, E:, and F:. Shared is S:. There is no Z: drive."
 HOMEPAGE="https://www.winehq.org/"
 COPYRIGHT="1993-2026 the Wine project authors"
 LICENSE="GNU LGPL v2.1"
-REVISION="1"
+REVISION="2"
 SOURCE_URI="https://github.com/wine-mirror/wine/archive/refs/tags/wine-${portVersion}.tar.gz"
 CHECKSUM_SHA256="f09e8153aa46a581d2b56a5b1363b04832070b9409d9244a68cf482b243ff14a"
 SOURCE_DIR="wine-wine-${portVersion}"
@@ -88,6 +90,9 @@ BUILD()
 INSTALL()
 {
 	make install
+
+	# /usr/bin is noexec in the jail. The server is a real file next to ntdll.
+	cp -a $prefix/bin/wineserver $prefix/lib/wine/wineserver
 
 	local MAJOR="`echo "$portVersion" | cut -d. -f1`"
 	local MIDDLE="`echo "$portVersion" | cut -d. -f2`"

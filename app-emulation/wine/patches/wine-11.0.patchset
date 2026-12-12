@@ -1342,3 +1342,139 @@ new file mode 100644
 +    got = read(g_pipe[0], event, sizeof(*event));
 +    return got == (ssize_t)sizeof(*event);
 +}
+diff --git a/dlls/ntdll/unix/loader.c b/dlls/ntdll/unix/loader.c
+--- a/dlls/ntdll/unix/loader.c
++++ b/dlls/ntdll/unix/loader.c
+@@ -440,9 +440,8 @@
+     }
+     else
+     {
+-        if (!home_dir) fatal_error( "could not determine your home directory\n" );
+-        if (home_dir[0] != '/') fatal_error( "the home directory %s is not an absolute path\n", home_dir );
+-        config_dir = build_path( home_dir, ".wine" );
++        /* Jail prefix. An absolute WINEPREFIX still wins. */
++        config_dir = strdup( "/root/prefix" );
+     }
+ }
+ 
+@@ -579,6 +578,8 @@
+     if (build_dir)
+         return build_path_and_exec( pid, build_dir, "server/wineserver", argv );
+ 
++    /* /usr/bin is noexec in the jail. The server is installed next to ntdll. */
++    if (dll_dir && !build_path_and_exec( pid, dll_dir, "wineserver", argv )) return 0;
+     if (!build_path_and_exec( pid, bin_dir, "wineserver", argv )) return 0;
+     if ((path = getenv( "WINESERVER" )) && !build_path_and_exec( pid, "", path, argv )) return 0;
+ 
+diff --git a/dlls/ntdll/unix/server.c b/dlls/ntdll/unix/server.c
+--- a/dlls/ntdll/unix/server.c
++++ b/dlls/ntdll/unix/server.c
+@@ -1350,8 +1350,13 @@
+     if (!mkdir( "dosdevices", 0777 ))
+     {
+         mkdir( "drive_c", 0777 );
++        /* C: is drive_c inside /root/prefix. The registry sits beside it.
++           D: Documents, E: Desktop, F: Downloads, S: shared. No Z: drive. */
+         symlink( "../drive_c", "dosdevices/c:" );
+-        symlink( "/", "dosdevices/z:" );
++        symlink( "/root/Documents", "dosdevices/d:" );
++        symlink( "/root/Desktop", "dosdevices/e:" );
++        symlink( "/root/Downloads", "dosdevices/f:" );
++        symlink( "/root/Shared", "dosdevices/s:" );
+     }
+     else if (errno != EEXIST) fatal_perror( "cannot create %s/dosdevices", config_dir );
+ 
+diff --git a/dlls/mountmgr.sys/unixlib.c b/dlls/mountmgr.sys/unixlib.c
+--- a/dlls/mountmgr.sys/unixlib.c
++++ b/dlls/mountmgr.sys/unixlib.c
+@@ -95,7 +95,7 @@
+     if (prefix)
+         asprintf( &path, "%s/dosdevices/%s", prefix, dev );
+     else
+-        asprintf( &path, "%s/.wine/dosdevices/%s", getenv( "HOME" ), dev );
++        asprintf( &path, "/root/prefix/dosdevices/%s", dev );
+ 
+     return path;
+ }
+diff --git a/dlls/shell32/shellpath.c b/dlls/shell32/shellpath.c
+--- a/dlls/shell32/shellpath.c
++++ b/dlls/shell32/shellpath.c
+@@ -2223,6 +2223,21 @@
+     if (!pszPath)
+         return E_INVALIDARG;
+ 
++    /* Documents, Desktop, and Downloads are drives, not prefix folders. */
++    switch (folder)
++    {
++    case CSIDL_PERSONAL:
++        lstrcpyW( pszPath, L"D:\\" );
++        return S_OK;
++    case CSIDL_DESKTOP:
++    case CSIDL_DESKTOPDIRECTORY:
++        lstrcpyW( pszPath, L"E:\\" );
++        return S_OK;
++    case CSIDL_DOWNLOADS:
++        lstrcpyW( pszPath, L"F:\\" );
++        return S_OK;
++    }
++
+     if (!is_win64)
+     {
+         BOOL is_wow64;
+@@ -2815,12 +2830,6 @@
+     DWORD folder = nFolder & CSIDL_FOLDER_MASK;
+ 
+     switch (folder) {
+-        case CSIDL_PERSONAL:
+-            create_link( path, "XDG_DOCUMENTS_DIR", "$HOME/Documents" );
+-            break;
+-        case CSIDL_DESKTOPDIRECTORY:
+-            create_link( path, "XDG_DESKTOP_DIR", "$HOME/Desktop" );
+-            break;
+         case CSIDL_MYPICTURES:
+             create_link( path, "XDG_PICTURES_DIR", "$HOME/Pictures" );
+             break;
+@@ -2830,9 +2839,6 @@
+         case CSIDL_MYMUSIC:
+             create_link( path, "XDG_MUSIC_DIR", "$HOME/Music" );
+             break;
+-        case CSIDL_DOWNLOADS:
+-            create_link( path, "XDG_DOWNLOAD_DIR", "$HOME/Downloads" );
+-            break;
+         case CSIDL_TEMPLATES:
+             create_link( path, "XDG_TEMPLATES_DIR", "$HOME/Templates" );
+             break;
+diff --git a/server/request.c b/server/request.c
+--- a/server/request.c
++++ b/server/request.c
+@@ -23,9 +23,6 @@
+ #include <assert.h>
+ #include <errno.h>
+ #include <fcntl.h>
+-#ifdef HAVE_PWD_H
+-#include <pwd.h>
+-#endif
+ #include <signal.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -612,18 +609,8 @@
+     }
+     else
+     {
+-        const char *home = getenv( "HOME" );
+-        if (!home)
+-        {
+-            struct passwd *pwd = getpwuid( getuid() );
+-            if (pwd) home = pwd->pw_dir;
+-        }
+-        if (!home) fatal_error( "could not determine your home directory\n" );
+-        if (home[0] != '/') fatal_error( "your home directory %s is not an absolute path\n", home );
+-        if (!(config_dir = malloc( strlen(home) + sizeof("/.wine") ))) fatal_error( "out of memory\n" );
+-        strcpy( config_dir, home );
+-        for (p = config_dir + strlen(config_dir); p > config_dir; p--) if (p[-1] != '/') break;
+-        strcpy( p, "/.wine" );
++        /* Same default as ntdll. ntdll does not publish WINEPREFIX. */
++        if (!(config_dir = strdup( "/root/prefix" ))) fatal_error( "out of memory\n" );
+     }
+ 
+     if (chdir( config_dir ) == -1)
