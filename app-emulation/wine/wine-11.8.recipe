@@ -12,7 +12,8 @@ SOURCE_DIR="wine-wine-${portVersion}"
 PATCHES="wine-$portVersion.patchset"
 ADDITIONAL_FILES="wine.rdef.in"
 
-ARCHITECTURES="all !x86_gcc2"
+# Wine 11.0 is the build. This Wayland recipe stays in the tree.
+ARCHITECTURES="!all !x86_gcc2"
 #SECONDARY_ARCHITECTURES="x86" # Untested
 
 PROVIDES="
