@@ -43,7 +43,7 @@ BUILD()
 	cmake .. -DCMAKE_BUILD_TYPE=Release -DUSE_HAIKU=ON
 	make $jobArgs
 
-	signature="application/x-vnd.unreal-speccy-portable"
+	signature="application/x-vnd.Kanso-UnrealSpeccy"
 	for file in $sourceDir/platform/haiku/locales/*.catkeys
 	do
 		filename=$(basename "$file")

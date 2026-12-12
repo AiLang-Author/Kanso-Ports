@@ -51,7 +51,7 @@ index fa05f2f..1c40757 100644
 +
 +#Haiku
 +file(GLOB SRCCXX_PLATFORM_HAIKU "../../platform/haiku/*.cpp")
-+add_definitions(-DAPP_SIGNATURE="application/x-vnd.unreal-speccy-portable" -DUSE_HAIKU -DUSE_PNG -DUSE_UI -DUSE_CONFIG -DUSE_ZIP)
++add_definitions(-DAPP_SIGNATURE="application/x-vnd.Kanso-UnrealSpeccy" -DUSE_HAIKU -DUSE_PNG -DUSE_UI -DUSE_CONFIG -DUSE_ZIP)
 +if(USE_WEB)
 +add_definitions(-DUSE_WEB)
 +endif(USE_WEB)
@@ -96,7 +96,7 @@ new file mode 100644
 index 0000000..6b11b13
 --- /dev/null
 +++ b/platform/haiku/haiku.cpp
-@@ -0,0 +1,139 @@
+@@ -0,0 +1,141 @@
 +/*
 +Portable ZX-Spectrum emulator.
 +Copyright (C) 2001-2021 SMT, Dexus, Alone Coder, deathsoft, djdron, scor, 3dEyes
@@ -123,6 +123,8 @@ index 0000000..6b11b13
 +#include <AppKit.h>
 +#include <StorageKit.h>
 +#include <FindDirectory.h>
++#include <pthread.h>
++#include <unistd.h>
 +
 +#include "haiku_app.h"
 +
@@ -141,7 +143,7 @@ index 0000000..6b11b13
 +void DoneJoystick();
 +void ProcessJoystick();
 +
-+static int32 appThreadFunc(void *data)
++static void *appThreadFunc(void *data)
 +{
 +	USPApplication *application = new USPApplication(APP_SIGNATURE);
 +
@@ -154,20 +156,20 @@ index 0000000..6b11b13
 +
 +	application->Run();
 +
-+	return 0;
++	return NULL;
 +}
 +
 +static bool Init()
 +{
-+	thread_id appThreadId = spawn_thread(appThreadFunc, "USPApplication", B_NORMAL_PRIORITY, NULL);
-+	resume_thread(appThreadId);
++	pthread_t appThread;
++	pthread_create(&appThread, NULL, appThreadFunc, NULL);
 +	
 +	while(true) {
 +		if (be_app) {
 +			if (!be_app->IsLaunching())
 +				break;
 +		}
-+		snooze(1000);
++		usleep(1000);
 +	}
 +
 +    BPath settings_path;
@@ -211,7 +213,7 @@ index 0000000..6b11b13
 +		UpdateAudio();
 +
 +		while(last_tick.Passed().Ms() < 15)
-+			snooze(3000);
++			usleep(3000);
 +
 +		last_tick.SetCurrent();
 +		if(OpQuit())
@@ -2569,7 +2571,7 @@ new file mode 100644
 index 0000000..a7d3c48
 --- /dev/null
 +++ b/platform/haiku/haiku_window.cpp
-@@ -0,0 +1,1504 @@
+@@ -0,0 +1,1505 @@
 +/*
 +Portable ZX-Spectrum emulator.
 +Copyright (C) 2001-2021 SMT, Dexus, Alone Coder, deathsoft, djdron, scor, 3dEyes
@@ -2595,6 +2597,7 @@ index 0000000..a7d3c48
 +
 +#include "haiku_app.h"
 +#include "haiku_window.h"
++#include <unistd.h>
 +
 +#undef  B_TRANSLATION_CONTEXT
 +#define B_TRANSLATION_CONTEXT "USPWindow"
@@ -4174,9 +4177,9 @@ index 0000000..8394024
 +#define SEND_EXTEND_KEY(key, shifted, flags) \
 +	Handler()->OnKey('c', 0); \
 +	Handler()->OnKey('s', 0); \
-+	snooze(25000); \
++	usleep(25000); \
 +	Handler()->OnKey(flags & KF_SHIFT ? key : shifted, KF_DOWN | KF_ALT); \
-+	snooze(25000); \
++	usleep(25000); \
 +	Handler()->OnKey(flags & KF_SHIFT ? key : shifted, 0)
 +
 +namespace xPlatform
