@@ -2596,7 +2596,7 @@ new file mode 100644
 index 0000000..c6f197a
 --- /dev/null
 +++ b/src/haiku/iuphaiku_filedlg.cpp
-@@ -0,0 +1,221 @@
+@@ -0,0 +1,233 @@
 +/** \file
 + * \brief IupFileDlg pre-defined dialog
 + *
@@ -2615,6 +2615,7 @@ index 0000000..c6f197a
 +#include <Messenger.h>
 +#include <Path.h>
 +#include <Window.h>
++#include <pthread.h>
 +
 +#include "iup.h"
 +#include "iupcbs.h"
@@ -2638,7 +2639,9 @@ index 0000000..c6f197a
 +	FileHandler()
 +		: BLooper("filepanel listener")
 +	{
-+		lock = create_sem(0, "filepanel sem");
++		pthread_mutex_init(&lock, NULL);
++		pthread_cond_init(&ready, NULL);
++		done = false;
 +		path = NULL;
 +
 +		Run();
@@ -2646,7 +2649,8 @@ index 0000000..c6f197a
 +
 +	~FileHandler()
 +	{
-+		delete_sem(lock);
++		pthread_cond_destroy(&ready);
++		pthread_mutex_destroy(&lock);
 +		free(path);
 +	}
 +
@@ -2697,17 +2701,25 @@ index 0000000..c6f197a
 +				return;
 +		}
 +
-+		release_sem(lock);
++		pthread_mutex_lock(&lock);
++		done = true;
++		pthread_cond_signal(&ready);
++		pthread_mutex_unlock(&lock);
 +	}
 +
 +	void Wait() {
-+		acquire_sem(lock);
++		pthread_mutex_lock(&lock);
++		while (!done)
++			pthread_cond_wait(&ready, &lock);
++		pthread_mutex_unlock(&lock);
 +	}
 +
 +	char* path;
 +
 +	private:
-+		sem_id lock;
++		pthread_mutex_t lock;
++		pthread_cond_t ready;
++		bool done;
 +};
 +
 +static int gtkFileDlgPopup(Ihandle* ih, int x, int y)
@@ -4636,7 +4648,7 @@ new file mode 100644
 index 0000000..db60cb5
 --- /dev/null
 +++ b/src/haiku/iuphaiku_loop.cpp
-@@ -0,0 +1,109 @@
+@@ -0,0 +1,117 @@
 +/** \file
 + * \brief GTK Message Loop
 + *
@@ -4648,7 +4660,10 @@ index 0000000..db60cb5
 +
 +#include <Application.h>
 +#include <MessageQueue.h>
++#include <Messenger.h>
 +#include <Window.h>
++#include <pthread.h>
++#include <unistd.h>
 +
 +#include "iup.h"
 +#include "iupcbs.h"
@@ -4699,8 +4714,12 @@ index 0000000..db60cb5
 +	// We likely need to do some changes to IUP dialog code to get it right.
 +    BWindow* win = be_app->WindowAt(be_app->CountWindows() - 1);
 +	thread_id tid = win->Thread();
-+	status_t result;
-+	wait_for_thread(tid, &result);
++	if (tid >= 0 && tid != find_thread(NULL)) {
++		// The looper deletes itself on quit. IsValid follows the port, not the pointer.
++		BMessenger target(win);
++		while (target.IsValid())
++			usleep(10000);
++	}
 +  }
 +  return IUP_NOERROR;
 +}
@@ -4711,18 +4730,19 @@ index 0000000..db60cb5
 +  return IUP_DEFAULT;
 +}
 +
-+int32 appLoop(void*)
++static void *appLoop(void *)
 +{
 +	be_app->LockLooper();
 +	be_app->Run();
++	return NULL;
 +}
 +
 +int IupLoopStep(void)
 +{
 +  if(!isRunning) {
 +	isRunning = true;
-+	thread_id id = spawn_thread(appLoop, "IUP Application", B_NORMAL_PRIORITY, NULL);
-+	resume_thread(id);
++	pthread_t appThread;
++	pthread_create(&appThread, NULL, appLoop, NULL);
 +	be_app->UnlockLooper();
 +  }
 +
