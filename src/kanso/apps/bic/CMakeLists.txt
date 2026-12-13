@@ -1,0 +1,3 @@
+kanso_port_program(BeInterfaceCreator
+	OUTPUT_NAME BeInterfaceCreator
+)

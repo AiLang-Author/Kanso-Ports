@@ -1,6 +1,7 @@
 # RenkuPorts status
 
-Living list for the easy Haiku-native ports. 161 ports.
+Living list for the easy Haiku-native ports. 164 ports.
+The full HaikuPorts tree, 3560 ports, is classified by lane in `PORTS_LANES.md`. This file stays the log of the easy native set.
 The opening set had no package requirements beyond the system image, plus `makefile_engine`, and no patches.
 The later rows are other apps with no package requirements beyond the system image.
 The VFS work is handed off and is not tracked here.
@@ -18,15 +19,13 @@ from these ports are modules. Image staging copies them to
 | red | Compile failed. The breakage cell is the first error. |
 | not started | Not attempted. |
 
-Counts: 130 green, 6 yellow, 15 red, 10 not started.
+Counts: 156 green, 6 yellow, 0 red, 2 not started.
 
-Triage of the 15 red rows. Leave a group alone until the missing piece exists.
+Triage of the remaining rows.
 
-- Game kit, parked: babybe, bemines, bespider, bshisen, lightsoff, minesweeper, organizer, scoundrel, timebomb, wakeup.
-- Decorators, parked: hakidecors. The decorator add-on uses private app_server types.
-- Tried again and still red: eventual, querywatcher, stylededitplus, taskmanager. The note on the row is the first error.
+- Not started: internalmidi and mev. midi2 has no General MIDI renderer, and the old BMidi roster is not wrapped.
 
-The not-started rows are media and network clients and the large applications.
+The yellow rows stay yellow. They are missing a real resource or add-on, and an rdef is not invented for them.
 
 A dropped port is deleted from this repository, recipe and sources. Screensavers and LnLauncher are deleted. A port that is only a window on a Linux program keeps the Haiku window and calls that program. VWGet calls wget. Melt calls xorriso. Weather calls curl. HaikuWebSearch calls xdg-open.
 
@@ -61,6 +60,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | beohms | green | haiku-apps | 1000 | Ohm's Law calculator | `main()` had no return type. It is `int main` now. Sources are in `src/kanso/apps/beohms`. |
 | beostilink | green | haiku-apps | 1000 | A port of GTKTILink for BeOS | Default arguments stay on the `MsgBox` declaration. Sources are in `src/kanso/apps/beostilink`. |
 | bephonebook | green | haiku-apps | 1000 | A phone book manager | `be/kernel/fs_attr.h` is `<fs_attr.h>`. Column types stored in a `BList` are read back through `intptr_t`. Sources are in `src/kanso/apps/bephonebook`. |
+| beshare | green | haiku-apps | 100 | A native file sharing and chat application | MUSCLE 6.11 is the makefile source list. That list names `SocketMultiplexer` without `.cpp`. Santa 3.0.2 supplies the column list, which is not the kit `ColumnListView`. `MUSCLE_USE_BE_API` selects the kit types and does not define `__HAIKU__`. Node-monitor `device` and `node` are read as `int32` and `int64`. `FindData` reports the size as `ssize_t`. `BObjectList<int32, true>` owns the column types. Sources are in `src/kanso/apps/beshare`, output name `BeShare`. |
 | betex | green | haiku-apps | 1000 | A TeX source text graphical editor | The old `be/` includes are the public headers. The window runs `latex` and `pdflatex`. Sources are in `src/kanso/apps/betex`. |
 | bevexed | green | haiku-games | 300 | A maddeningly-addictive puzzle game | `BObjectList` takes ownership as a template argument, `BObjectList<BString, true>`, not as a second constructor argument. Sources are in `src/kanso/apps/bevexed`. |
 | bong | green | haiku-games | 1000 | BeOS version of Pong | `KernelKit.h` in this directory includes `OS.h` and `image.h`. The old `device/` and `media/` prefixes are the public headers. `BJoystick` reads evdev. Sources are in `src/kanso/apps/bong`. |
@@ -77,6 +77,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | connect4 | green | haiku-games | 1000 | The well known board game Connect Four | No source change. Sources are in `src/kanso/apps/connect4`. |
 | conway | green | haiku-apps | 1000 | A simple implementation of Conway's Game of Life | `time()` needs `<ctime>`, and `nothrow` is `std::nothrow`. Sources are in `src/kanso/apps/conway`. |
 | copynametoclipboard | green | haiku-apps | 1000 | A Tracker add-on to get the path to a file quick and easy | No source change. Sources are in `src/kanso/apps/copynametoclipboard`. |
+| coveredcalc | green | haiku-apps | 1000 | A desktop calculator with a skinable interface | The Be makefile's 106 sources. `min` and `max` are functions, so they do not break `<algorithm>`. Quoted includes resolve to the app headers, so `Path.h` and `File.h` are not the kit headers. `string::` is `std::string`. Sources are in `src/kanso/apps/coveredcalc`. |
 | debugmonitor | green | haiku-apps | 1000 | A tiny but useful software for debugging | Scribble is a separate sample and DebugClient is a static library. Neither is in the build. Sources are in `src/kanso/apps/debugmonitor`. |
 | deeperpeople | green | haiku-apps | 1000 | A contacts application | Default arguments stay on the declarations. Node-monitor `device`, `node`, and `directory` are read as `int32` and `int64`. Sources are in `src/kanso/apps/deeperpeople`. |
 | deskbareyes | green | haiku-apps | 1000 | Deskbar is watching you! | No source change. Sources are in `src/kanso/apps/deskbareyes`, output name `DeskbarEyes`. |
@@ -104,7 +105,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | imagetoicon | green | haiku-misc | 1000 | Tracker add-on which creates BeOS style bitmap icons from images | No source change. Also provides an add-on. Sources are in `src/kanso/apps/imagetoicon`, output name `ImageToIcon`. |
 | jammin | green | haiku-apps | 1000 | The Jamfile Administrator | `iostream.h` is `<iostream>`. Default arguments stay on the declarations. Sources are in `src/kanso/apps/jammin`. |
 | joystickutilizer | green | haiku-apps | 1000 | Converts joystick signals to keyboard events | The application and the input device compile. `BJoystick` reads evdev and names the sticks `joystick1` onward. Also provides an add-on. Sources are in `src/kanso/apps/joystickutilizer`. |
-| kansodepot | green | haiku-apps | 1000 | Package manager, renamed from HaikuDepot | The visible name is KansoDepot. Requests still go to `https://depot.haiku-os.org`. Install and uninstall return `B_NOT_SUPPORTED` and say "not yet". Dump-export models are generated from the depot JSON schemas. The solver windows are the package server's ProblemWindow and ResultWindow. A bearer token is stored as the authentication password. Sources are in `src/kanso/apps/kansodepot`, output name `KansoDepot`. |
+| kansodepot | green | haiku-apps | 1000 | Package manager, renamed from HaikuDepot | Built-in. Sources moved to the OS tree `src/kanso/apps/kansodepot` and are on `KANSO_TIER1_APPS`. The visible name is KansoDepot. Requests still go to `https://depot.haiku-os.org`. Install and uninstall return `B_NOT_SUPPORTED` and say "not yet". Output name `KansoDepot`. |
 | keycursor | green | haiku-apps | 1000 | Control your mouse with the keyboard | The preflet and the add-on compile. The preflet is built with `I_AM_THE_PREFLET`. The old `add-ons/input_server` headers are the public input-server headers. Also provides an add-on. Sources are in `src/kanso/apps/keycursor`. |
 | keymapswitcher | green | haiku-apps | 1000 | An easy to use Keymap Switcher | The preference and the filter compile. Sources are in `src/kanso/apps/keymapswitcher`. |
 | lockworkstation | green | haiku-apps | 1000 | Lock your Haiku workstation | The application and the preflet compile. `KernelKit.h` in this directory includes `OS.h` and `image.h`. The preflet output name is `LockWorkstationPreflet`. Sources are in `src/kanso/apps/lockworkstation`. |
@@ -112,8 +113,10 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | melt | green | haiku-apps | 1000 | A CD burning application | Haiku window over `xorriso`. An ISO path is written with `-as mkisofs`. A `/dev` path is burned. The upstream app is not imported. Sources are in `src/kanso/apps/melt`. |
 | memochip | green | haiku-apps | 1000 | A simple desktop memo tool | `__declspec(dllexport)` was removed from `MCMiniIcon`. Sources are in `src/kanso/apps/memochip`. |
 | microbe | green | haiku-apps | 1000 | Source code editor | The makefile builds the editor. The Python and LLVM plugins are not in it. Sources are in `src/kanso/apps/microbe`, output name `Microbe`. |
+| midikeyboard | green | haiku-apps | 1000 | An on-screen MIDI Keyboard | `.cc` sources are `.cpp`. `<Be.h>` is the public bitmap, menu, and graphics headers. `ASSERT` comes from `Debug.h`. It talks to the midi2 roster. Sources are in `src/kanso/apps/midikeyboard`, output name `MIDIKeyboard`. |
 | minimizeall | green | haiku-apps | 1000 | Minimize all your apps with the press of a button! | No source change. Also provides an add-on. Sources are in `src/kanso/apps/minimizeall`, output name `MinimizeAll`. |
 | mrpeeps | green | haiku-apps | 1000 | A simple, powerful contact manager | `LocaleRoster.h` is included by path so it is not the kit header. `B_NOT_ALLOWED` is `B_ERROR`, so the debug printer keeps the `B_ERROR` case. `time` and `localtime` need `<ctime>`. Sources are in `src/kanso/apps/mrpeeps`, output name `MrPeeps`. |
+| nanodot | green | haiku-apps | 1000 | A minimal pattern-based MIDI sequencer | One `BMidiLocalProducer` is registered on the midi2 roster and connects to a roster consumer. Tracks spray notes through that producer. `snooze_until` times the ticks. Sources are in `src/kanso/apps/nanodot`, output name `NanoDot`. |
 | netpulse | green | haiku-apps | 1000 | A replicant showing the network status | No source change. Sources are in `src/kanso/apps/netpulse`. |
 | nightandday | green | haiku-apps | 1000 | Automatic desktop color changer | `time` and `localtime` need `<ctime>`. Sources are in `src/kanso/apps/nightandday`, output name `NightAndDay`. |
 | niue | green | haiku-apps | 1000 | An easy to use but powerful development environment | Old `be/` prefixes are the public headers. `fstream.h` is `<fstream>`. Cursor bytes are `unsigned char`. `WIFCORED` is `WCOREDUMP`. Draw and scroll types are `int32` and `uint32`. Sources are in `src/kanso/apps/niue`, output name `Niue`. |
@@ -124,6 +127,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | phantomlimb | green | haiku-apps | 1000 | Generate tones and test your discrimination of frequency deltas | `kernel/OS.h` is `<OS.h>`. `media/SoundPlayer.h` is `<SoundPlayer.h>`. `PI` is the build define. `LRUEntry.cpp` is not in the build. Sources are in `src/kanso/apps/phantomlimb`, output name `PhantomLimb`. |
 | ponpokodiff | green | haiku-apps | 1000 | A tool to compare text files | Node-monitor `device` and `node` are read as `int32` and `int64`. `DiffData.h` includes `Path.h`. `TextFileFilter.cpp` includes `string.h`. `DirectoryData.cpp` is not in the upstream Makefile and is excluded. Sources are in `src/kanso/apps/ponpokodiff`. |
 | ppviewer | green | haiku-apps | 1000 | Decrypts your PowerPacker encrypted files | `ppcrack.c` is a separate program and is not in the build. Sources are in `src/kanso/apps/ppviewer`, output name `ppviewer`. |
+| q | green | haiku-apps | 1000 | An interactive 'analogue' synth sequencer | Notes, program changes, pitch bend, and reverb go out through one `BMidiLocalProducer` on the midi2 roster. General MIDI program numbers stay in the app. Reverb is MIDI CC 91. Song files keep their saved program and reverb numbers. Sources are in `src/kanso/apps/q`, output name `Q`. |
 | qscope | green | haiku-apps | 1000 | A triggered oscilloscope application | `<MediaKit.h>` is `<MediaDefs.h>`. The subscriber, the DAC stream, and the ADC stream are in the sources. `FindMessage` uses the index overload. Sources are in `src/kanso/apps/qscope`, output name `QScope`. |
 | quicklaunch | green | haiku-apps | 100 | A tool to quickly start any installed application | No source change. The Deskbar replicant is compiled into the executable, which is what the upstream Makefile does. Sources are in `src/kanso/apps/quicklaunch`. |
 | randomizer | green | haiku-apps | 1000 | A random character sequence generator | No source change. Sources are in `src/kanso/apps/randomizer`. |
@@ -132,6 +136,7 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | remotecontrol | green | haiku-apps | 1000 | Remote control your Haiku machines with ease! | The client, the server, the input filter, and the input device compile. Also provides an add-on. Sources are in `src/kanso/apps/remotecontrol`. |
 | rename | green | haiku-apps | 1000 | A Tracker add-on to rename multiple files at once | The `be/` include prefix is dropped. The binary name is `ReName`. Sources are in `src/kanso/apps/rename`. |
 | resourceedit | green | haiku-apps | 1000 | Graphical RSRC resource editor | The separator row uses `~0u` so the size is a `uint32`. `AboutWindow.cpp` is a vendored copy of the kit class and is not in the build. Sources are in `src/kanso/apps/resourceedit`. |
+| resourcer | green | haiku-apps | 1000 | A resource and attribute editor with an interface editor | `.cp` sources are `.cpp`. The editor add-ons and `reslib` stay out of the program. Negative message codes are cast to `uint32` at each `case`. `VideoFilter` matches `BRefFilter`, which takes `stat_beos`. Sources are in `src/kanso/apps/resourcer`. |
 | romannumbers | green | haiku-apps | 1000 | A long-range bidirectional roman-to-decimal numbers converter | `time` needs `<ctime>`. Sources are in `src/kanso/apps/romannumbers`, output name `RomanNumbers`. |
 | runprogram | green | haiku-apps | 1000 | A simple program for running a quick terminal command | `BObjectList` takes ownership as a template argument, `BObjectList<entry_ref, true>`. Sources are in `src/kanso/apps/runprogram`. |
 | screenkeyboard | green | haiku-misc | 1000 | An onscreen virtual keyboard | The input device add-on compiles. The makefile output name is `screen_keyboard`. Sources are in `src/kanso/apps/screenkeyboard`. |
@@ -172,28 +177,25 @@ Depot: the green and yellow apps are the catalog. No package is published yet. T
 | pecorename | yellow | haiku-apps | 1000 | A powerful renaming utility | The application compiles. The Tracker add-on is not in the build. Also provides an add-on. Sources are in `src/kanso/apps/pecorename`. |
 | replicat | yellow | haiku-misc | 1000 | Neko the Replicat | `__declspec(dllexport)` was removed from `VuKitten`. The kitten pictures are a binary `replicat.rsrc`, not an rdef, so nothing attaches them. Sources are in `src/kanso/apps/replicat`. |
 | shredder | yellow | haiku-apps | 300 | Safely delete files | The application compiles. The Tracker add-on in `Shredder-S` is not in the build. Sources are in `src/kanso/apps/shredder`. |
-| babybe | red | haiku-apps | 1000 | Simple game for small children | `SimpleGameSound.h`. The game kit is not ported. |
-| bemines | red | haiku-games | 1000 | More than a near-exact clone of the classic Windows game | `FileGameSound.h`. The game kit is not ported. `BObjectList` is also still constructed with the old `(count, owning)` arguments. |
-| bespider | red | haiku-games | 300 | A spider solitaire clone for Haiku | `FileGameSound.h`. The game kit is not ported. |
-| bshisen | red | haiku-apps | 1000 | BeOS tile matching game | `SimpleGameSound.h` and `FileGameSound.h`. The game kit is not ported. `map` does not name a type. |
-| eventual | red | haiku-apps | 1000 | A time management system | `ostream.h` is not in the tree. The archive builds four programs. |
-| hakidecors | red | haiku-misc | 1000 | Haki Decorators Pack for Haiku | `HakiDecorator.h` includes `DecorManager.h`, which is not in the tree. |
-| lightsoff | red | haiku-games | 1000 | A puzzle game based on the original handheld game Lights Out | `FileGameSound.h`. The game kit is not ported. |
-| minesweeper | red | haiku-games | 1000 | A Windows Minesweeper clone | `SimpleGameSound.h`. The game kit is not ported. |
-| organizer | red | haiku-apps | 1000 | An organizer to keep track on your appointments, notes and stuff | `main.cpp` pulls in `game/DirectWindow.h`, which is not in the tree. |
-| querywatcher | red | haiku-apps | 1000 | An application that monitors Tracker queries | `be/kernel/fs_info.h` is not on the include path. `Preference.h` and `CLVListItem.h` are missing too. |
-| scoundrel | red | games-board | 1000 | A rogue-like card game | `FileGameSound.h` and `SimpleGameSound.h`. The game kit is not ported. `BObjectList` is also still constructed with the old `(count, owning)` arguments. |
-| stylededitplus | red | haiku-apps | 1000 | An improved version of StyledEdit | `main.cpp` includes `App.h`, which is not in the archive. |
-| taskmanager | red | haiku-apps | 1000 | Cool NT-like system and process monitor | `NetPositive.h` is not in the tree. |
-| timebomb | red | haiku-apps | 1000 | A loud digital alarm clock | `SimpleGameSound.h`. The game kit is not ported. `cd.h` also includes `scsi.h`, which is not in the tree. |
-| wakeup | red | haiku-apps | 1000 | An application that plays a sound after a given time | `FileGameSound.h`. The game kit is not ported. |
-| amc | not started | media-sound | 1000 | A'dam Music Composer |  |
-| beae | not started | haiku-apps | 300 | A well featured audio editor |  |
-| bic | not started | haiku-apps | 1000 | WYSIWYG GUI designer |  |
-| internalmidi | not started | haiku-apps | 1000 | A MIDI node creator |  |
-| mev | not started | haiku-apps | 1000 | A MIDI/music sequencer |  |
-| midikeyboard | not started | haiku-apps | 1000 | An on-screen MIDI Keyboard |  |
-| nanodot | not started | haiku-apps | 1000 | A minimal pattern-based MIDI sequencer |  |
-| q | not started | haiku-apps | 1000 | An interactive 'analogue' synth sequencer |  |
-| samedi | not started | haiku-apps | 1000 | Play back audio samples via MIDI |  |
-| sidplayer | not started | haiku-apps | 1000 | A replayer program for C64 music (SID tunes) for Haiku and Unix |  |
+| babybe | green | haiku-apps | 1000 | Simple game for small children | Resource clips play through one `BSoundPlayer`. Sources are in `src/kanso/apps/babybe`, output name `BabyBe`. |
+| bemines | green | haiku-games | 1000 | More than a near-exact clone of the classic Windows game | Theme sounds call `play_sound`. The style list is `BObjectList<StyleData, true>`. Sources are in `src/kanso/apps/bemines`, output name `BeMines`. |
+| bespider | green | haiku-games | 300 | A spider solitaire clone for Haiku | Shuffle and fanfare are raw clips on `BSoundPlayer`. Sources are in `src/kanso/apps/bespider`, output name `BeSpider`. |
+| bshisen | green | haiku-apps | 1000 | BeOS tile matching game | Custom sounds and the preview are `BSound` on `BSoundPlayer`. The language table is `std::map`. Sources are in `src/kanso/apps/bshisen`, output name `BShisen`. |
+| eventual | green | haiku-apps | 1000 | A time management system | `PreferencesPreflet/main.cpp` is not in the makefile and is not compiled. The unused `<ostream.h>` includes are gone. Library headers need `-iquote` of each library directory, which the image build does not pass yet. The time zone is a `BString` because glibc `tm_zone` is a const pointer. Weekend days stored in a `BList` are read back through `uintptr_t`. Event Editor, Event Server, and Preferences each have a main. Sources are in `src/kanso/apps/eventual`, output `Eventual`. |
+| hakidecors | green | haiku-misc | 1000 | Haki Decorators Pack for Haiku | The add-ons subclass the real `DecorAddOn`. `HakiWinXDecor` includes `GlobalFontManager.h` for `gFontManager`. They compile against the app_server headers plus freetype2 and agg. The image build will not see those includes until cmake grows an include mechanism. Sources are in `src/kanso/apps/hakidecors`, output `HakiDecors`. |
+| lightsoff | green | haiku-games | 1000 | A puzzle game based on the original handheld game Lights Out | The three wav files call `play_sound`. Sources are in `src/kanso/apps/lightsoff`, output name `LightsOff`. |
+| minesweeper | green | haiku-games | 1000 | A Windows Minesweeper clone | The four effects are raw clips on one `BSoundPlayer`. Sources are in `src/kanso/apps/minesweeper`, output name `Minesweeper`. |
+| organizer | green | haiku-apps | 1000 | An organizer to keep track on your appointments, notes and stuff | The secret window includes `DirectWindow.h`. OpenGL includes are `GLView.h` and `GL/gl.h`. The support library is part of the program. Sources are in `src/kanso/apps/organizer`, output name `Organizer`. |
+| querywatcher | green | haiku-apps | 1000 | An application that monitors Tracker queries | The project file builds `App.cpp` only. PrefClient is the published BeCalc `Preference`. Node-monitor fields are read as `int32` and `int64`, then stored in `node_ref`. BeDC was never published and stays compiled out. Sources are in `src/kanso/apps/querywatcher`, output `QueryWatcher`. |
+| scoundrel | green | games-board | 1000 | A rogue-like card game | Music and effects are `BSound` on `BSoundPlayer`. Owning lists use `BObjectList<T, true>`. Sources are in `src/kanso/apps/scoundrel`, output name `Scoundrel`. |
+| stylededitplus | green | haiku-apps | 1000 | An improved version of StyledEdit | The leftover root main that included `App.h` is not part of the build. The editor is `StyledEditApp`. Unused command sources and `LinkedTextItem` were dropped. `ToolBar` is the flat `BPrivate::BToolBar`. `TextDocumentTest` has a second main, so a real link would collide. Quoted headers need `-iquote` of each subdirectory, which the image build does not pass yet. Sources are in `src/kanso/apps/stylededitplus`, output `StyledEditPlus`. |
+| taskmanager | green | haiku-apps | 1000 | Cool NT-like system and process monitor | `NetPositive.h` is not included. The open-url message code stays in the app. Sources are in `src/kanso/apps/taskmanager`, output name `TaskManager`. |
+| timebomb | green | haiku-apps | 1000 | A loud digital alarm clock | CD uses Linux CDROM ioctls on `/dev/sr*` (same path as cdplayer, including `GPCMD_SCAN`). The alarm is `BSound` on `BSoundPlayer` with gain and `WaitForSound`. Sources are in `src/kanso/apps/timebomb`, output `TimeBomb`. |
+| wakeup | green | haiku-apps | 1000 | An application that plays a sound after a given time | The dropped file is an `entry_ref` and plays with `play_sound`. Sources are in `src/kanso/apps/wakeup`, output name `WakeUp`. |
+| amc | green | media-sound | 1000 | A'dam Music Composer | The Keystation reader uses ALSA rawmidi. The kernel already strips the 4-byte USB MIDI wrapper, so the reader parses ordinary note, program, and controller bytes. `std::fmax` replaces the local `fmin` and `fmax`. The optional minischeme helper is a separate program and is not in this tree. `set_attr` has its own main, so a real link would be two programs. Sources are in `src/kanso/apps/amc`, output `AMC`. |
+| beae | green | haiku-apps | 300 | A well featured audio editor | The open-panel preview is `BSound` on `BSoundPlayer`. `MediaKit.h` is the specific media headers. The file panel filter takes `stat_beos`. Sources are in `src/kanso/apps/beae`, output name `BeAE`. |
+| bic | green | haiku-apps | 1000 | WYSIWYG GUI designer | Export macros are empty in this one image. The icon bitmap `source_icone_h/string.h` is `string_icon.h`, so it cannot hide `<string.h>`. `BList` values are cast to `MyGadget`, `WrkWindow`, `mymenu`, or `char`. File-panel filters take `stat_beos`. Default arguments stay on the declarations. Three misnamed copies of `MyCheckBox`, `MySlider`, and `MyBox` are not compiled. Sources are in `src/kanso/apps/bic`, output name `BeInterfaceCreator`. 100 translation units, syntax OK. |
+| internalmidi | not started | haiku-apps | 1000 | A MIDI node creator | midi2 has a roster and no General MIDI instrument renderer. `BMidiSynth` is not wrapped. |
+| mev | not started | haiku-apps | 1000 | A MIDI/music sequencer | The sequencer talks to the old BMidi roster and `BMidiSynth` across `src/Midi`. midi2 has no instrument renderer, so this is not retargeted. |
+| samedi | green | haiku-apps | 1000 | Play back audio samples via MIDI | Each pad plays its sample with `BSound` and `BSoundPlayer`. MIDI stays on the midi2 roster. Sources are in `src/kanso/apps/samedi`, output name `Samedi`. |
+| sidplayer | green | haiku-apps | 1000 | A replayer program for C64 music (SID tunes) for Haiku and Unix | The BeOS sources are the port. `main_sdl.cpp` is not copied. Audio is `BSoundPlayer`. `SID_PLAYER` and `VERSION="4.4"` are compile definitions. Sources are in `src/kanso/apps/sidplayer`, output `SIDPlayer`. |
