@@ -1,9 +1,20 @@
 /*
- * Deskbar launcher. This process is a Haiku application so Tracker can
- * hand it refs. The engine is the Linux Mailhound binary.
+ * Deskbar launcher. This process is a Kanso application so Tracker and
+ * BRoster can hand it mailto URLs and .eml files. The engine is the
+ * Linux Mailhound binary. A second launch of that binary does not remote,
+ * so a URL for an engine that is already running is delivered as
+ * B_ARGV_RECEIVED to application/x-vnd.icedove. The widget drops the
+ * first of those messages, so a one-argument primer is sent ahead of
+ * the URL.
+ *
+ * A cold start is jailed. jaild accepts arguments as data only: a
+ * mailto URL or a filesystem path, never an option. Thunderbird opens
+ * a compose window for a positional mailto URL, and a message window
+ * for a path that ends in .eml. -compose is not passed.
  */
 
 #include <app/Application.h>
+#include <app/Messenger.h>
 #include <app/Roster.h>
 #include <image.h>
 #include <OS.h>
@@ -16,22 +27,27 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
+#include <unistd.h>
 #include <vector>
 
 static const char* const kSignature = "application/x-vnd.kanso-mailhound";
+static const char* const kEngineSignature = "application/x-vnd.icedove";
 static const char* const kEngine = "/usr/lib/mailhound/mailhound";
 
 class Launcher : public BApplication {
 public:
 	Launcher()
-		: BApplication(kSignature)
+		: BApplication(kSignature),
+		  fReady(false)
 	{
 	}
 
 	void ArgvReceived(int32 argc, char** argv) override
 	{
-		for (int32 i = 1; i < argc; i++)
-			AddRefOrText(argv[i]);
+		TakeArgv(argc, argv);
+		if (fReady)
+			OpenCollected();
 	}
 
 	void RefsReceived(BMessage* message) override
@@ -41,48 +57,51 @@ public:
 			AddRef(ref);
 		BString url;
 		for (int32 i = 0; message->FindString("url", i, &url) == B_OK; i++)
-			Add(url.String());
+			AddItem(url.String());
+		if (fReady)
+			OpenCollected();
 	}
 
 	void ReadyToRun() override
 	{
-		BString engine(kEngine);
-		if (!BEntry(engine.String()).Exists()) {
-			fprintf(stderr, "Mailhound: %s is not installed\n", kEngine);
-			Quit();
-			return;
-		}
-		std::vector<const char*> args;
-		args.push_back(engine.String());
-		for (int32 i = 0; i < fArgs.CountStrings(); i++)
-			args.push_back(fArgs.StringAt(i).String());
-		args.push_back(nullptr);
-		thread_id thread = load_image(args.size() - 1, args.data(),
-			const_cast<const char**>(environ));
-		if (thread >= B_OK)
-			resume_thread(thread);
-		else
-			fprintf(stderr, "Mailhound: could not start %s\n", kEngine);
+		fReady = true;
+		OpenCollected();
 		Quit();
 	}
 
 private:
-	void Add(const char* arg)
+	void AddItem(const char* item)
 	{
-		if (arg && arg[0] != '\0')
-			fArgs.Add(BString(arg));
+		if (item != NULL && item[0] != '\0')
+			fItems.Add(BString(item));
 	}
 
-	void AddRefOrText(const char* arg)
+	void TakeArgv(int32 argc, char** argv)
 	{
-		BEntry entry(arg, true);
-		if (!entry.Exists()) {
-			Add(arg);
-			return;
+		for (int32 i = 1; i < argc; i++) {
+			const char* arg = argv[i];
+			if (arg == NULL || arg[0] == '\0')
+				continue;
+			if (strcmp(arg, "be:url") == 0 && i + 1 < argc) {
+				AddItem(argv[++i]);
+				continue;
+			}
+			BEntry entry(arg, true);
+			if (entry.Exists()) {
+				entry_ref ref;
+				if (entry.GetRef(&ref) == B_OK)
+					AddRef(ref);
+				continue;
+			}
+			// An option cannot cross the jail. A mailto URL and a
+			// document path do not start with '-'.
+			if (arg[0] == '-') {
+				fprintf(stderr, "Mailhound: option %s not passed to the jail\n",
+					arg);
+				continue;
+			}
+			AddItem(arg);
 		}
-		entry_ref ref;
-		if (entry.GetRef(&ref) == B_OK)
-			AddRef(ref);
 	}
 
 	void AddRef(const entry_ref& ref)
@@ -94,19 +113,98 @@ private:
 				sizeof(url) - 1);
 			if (n > 0) {
 				url[n] = '\0';
-				Add(url);
+				AddItem(url);
 				return;
 			}
 		}
 		BPath path(&ref);
 		if (path.InitCheck() != B_OK)
 			return;
-		BString file("file://");
-		file += path.Path();
-		Add(file.String());
+		AddItem(path.Path());
 	}
 
-	BStringList fArgs;
+	bool EngineRunning() const
+	{
+		return be_roster->IsRunning(kEngineSignature);
+	}
+
+	bool SendArgv(const std::vector<const char*>& argv) const
+	{
+		BMessenger messenger(kEngineSignature);
+		if (!messenger.IsValid())
+			return false;
+		BMessage message(B_ARGV_RECEIVED);
+		message.AddInt32("argc", (int32)argv.size());
+		for (const char* arg : argv)
+			message.AddString("argv", arg);
+		char cwd[B_PATH_NAME_LENGTH];
+		if (getcwd(cwd, sizeof(cwd)) != NULL)
+			message.AddString("cwd", cwd);
+		return messenger.SendMessage(&message) == B_OK;
+	}
+
+	void SendToEngine() const
+	{
+		// The engine ignores its first B_ARGV_RECEIVED. A primer of
+		// argc 1 takes that skip, and is ignored when the skip has
+		// already happened.
+		SendArgv({"mailhound"});
+		for (int32 i = 0; i < fItems.CountStrings(); i++) {
+			BString item = fItems.StringAt(i);
+			fprintf(stderr, "Mailhound: open %s\n", item.String());
+			SendArgv({"mailhound", item.String()});
+		}
+	}
+
+	void StartEngine()
+	{
+		if (!BEntry(kEngine).Exists()) {
+			fprintf(stderr, "Mailhound: %s is not installed\n", kEngine);
+			return;
+		}
+		std::vector<BString> items;
+		items.reserve(fItems.CountStrings());
+		for (int32 i = 0; i < fItems.CountStrings(); i++)
+			items.push_back(fItems.StringAt(i));
+
+		std::vector<const char*> args;
+		args.push_back(kEngine);
+		for (const BString& item : items) {
+			args.push_back(item.String());
+			fprintf(stderr, "Mailhound: start %s\n", item.String());
+		}
+		args.push_back(NULL);
+		thread_id thread = load_image((int32)args.size() - 1, args.data(),
+			const_cast<const char**>(environ));
+		if (thread >= B_OK)
+			resume_thread(thread);
+		else {
+			fprintf(stderr, "Mailhound: could not start %s (error %d)\n",
+				kEngine, static_cast<int>(thread));
+		}
+	}
+
+	void OpenCollected()
+	{
+		if (fItems.CountStrings() == 0) {
+			if (EngineRunning()) {
+				BMessenger messenger(kEngineSignature);
+				if (messenger.IsValid())
+					messenger.SendMessage(B_SILENT_RELAUNCH);
+				return;
+			}
+			StartEngine();
+			return;
+		}
+		if (EngineRunning()) {
+			SendToEngine();
+			return;
+		}
+		StartEngine();
+	}
+
+	BStringList fItems;
+	bool fReady;
 };
 
 int main()

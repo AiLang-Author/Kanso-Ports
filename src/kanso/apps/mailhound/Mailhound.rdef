@@ -1,4 +1,10 @@
 resource app_signature "application/x-vnd.kanso-mailhound";
+
+resource(1, "BEOS:FILE_TYPES") message {
+	"types" = "application/x-vnd.Be.URL.mailto",
+	"types" = "message/rfc822",
+	"types" = "text/x-email"
+};
 resource app_version {
 	major  = 160,
 	middle = 0,

@@ -40,7 +40,24 @@ if grep -q '^+.*"unix/nsGNOMERegistry.cpp"' \
 	"$ROOT/patches/0003-haiku-exthandler.patch"; then
 	fail "exthandler patch adds the GNOME registry"
 fi
-grep -q 'ensure_browser' "${KANSO_OS:-$HOME/kanso-wt/main}/scripts/kanso-bootattrs.sh"
-grep -q 'application/x-vnd.Kanso-Iceweasel' \
-	"${KANSO_OS:-$HOME/kanso-wt/main}/scripts/kanso-bootattrs.sh"
+grep -q 'GetPossibleLocalHandlers' "$ROOT/patches/0003-haiku-exthandler.patch"
+grep -q 'GetSupportingApps' "$ROOT/patches/0003-haiku-exthandler.patch"
+grep -q 'file.name' "$ROOT/patches/0003-haiku-exthandler.patch"
+if grep -q 'SetPreferredApp\|FindApp' "$ROOT/patches/0003-haiku-exthandler.patch"; then
+	fail "chooser writes the Kanso database or looks the binary up by signature"
+fi
+OS=${KANSO_OS:-$HOME/kanso-wt/main}
+grep -q 'apply_defaults' "$OS/scripts/kanso-bootattrs.sh"
+if grep -q 'ensure_browser' "$OS/scripts/kanso-bootattrs.sh"; then
+	fail "bootattrs still hardcodes the browser"
+fi
+grep -q 'application/x-vnd.kanso-mailhound' "$OS/src/kanso/data/default-apps"
+grep -q 'application/x-vnd.Be.URL.mailto' "$ROOT/Mailhound.rdef"
+grep -q 'message/rfc822' "$ROOT/Mailhound.rdef"
+grep -q 'text/x-email' "$ROOT/Mailhound.rdef"
+grep -q 'application/x-vnd.icedove' "$ROOT/Mailhound.cpp"
+grep -q 'SendArgv({"mailhound"})' "$ROOT/Mailhound.cpp"
+if grep -q '"-compose"' "$ROOT/Mailhound.cpp"; then
+	fail "launcher passes -compose, which the jail refuses"
+fi
 echo PASS
