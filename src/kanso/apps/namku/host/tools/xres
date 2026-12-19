@@ -1,0 +1,23 @@
+#!/bin/sh
+# Kanso's xres refuses to write resources into an ELF (B_NOT_SUPPORTED).
+# The kits read a non-allocated .kanso.rsrc section instead.
+out=""
+prev=""
+rsrc=""
+for a in "$@"; do
+	if [ "$prev" = "-o" ]; then
+		out="$a"
+	fi
+	prev="$a"
+	case "$a" in
+		-*) ;;
+		*) rsrc="$a" ;;
+	esac
+done
+if [ -z "$out" ] || [ -z "$rsrc" ] || [ ! -f "$rsrc" ]; then
+	echo "xres: usage: xres -o binary resources" >&2
+	exit 1
+fi
+objcopy --remove-section .kanso.rsrc "$out" 2>/dev/null || true
+exec objcopy --add-section ".kanso.rsrc=$rsrc" \
+	--set-section-flags .kanso.rsrc=readonly,noload "$out"

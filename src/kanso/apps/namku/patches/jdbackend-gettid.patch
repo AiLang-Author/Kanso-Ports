@@ -1,0 +1,54 @@
+diff --git a/haiku/jdbackend/backend/mediakit/mediakit_backend.cpp b/haiku/jdbackend/backend/mediakit/mediakit_backend.cpp
+index 0505c97..e7c0bea 100644
+--- a/haiku/jdbackend/backend/mediakit/mediakit_backend.cpp
++++ b/haiku/jdbackend/backend/mediakit/mediakit_backend.cpp
+@@ -140,7 +140,10 @@
+ #include <math.h>
+ #include <new>
+ #include <pthread.h>
++#include <sched.h>
+ #include <samplerate.h>
++#include <sys/syscall.h>
++#include <unistd.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -3626,12 +3629,36 @@ int mk_disconnect(const char *source, const char *destination)
+     return 0;
+ }
+ 
++// Kanso's thread_id is the kernel tid. Haiku's get_pthread_thread_id() is not
++// in the kit, so the child publishes gettid() and the parent raises it.
++struct MkRtStart {
++    void *(*fn)(void *);
++    void *arg;
++    std::atomic<int32> tid;
++};
++
++static void *mk_rt_start(void *raw)
++{
++    MkRtStart *start = static_cast<MkRtStart *>(raw);
++    void *(*fn)(void *) = start->fn;
++    void *arg = start->arg;
++    start->tid.store((int32)syscall(SYS_gettid), std::memory_order_release);
++    return fn(arg);
++}
++
+ int mk_create_rt_thread(pthread_t *thread, void *(*fn)(void *), void *arg)
+ {
+-    if (pthread_create(thread, NULL, fn, arg) != 0)
++    MkRtStart start;
++    start.fn = fn;
++    start.arg = arg;
++    start.tid.store(0, std::memory_order_relaxed);
++    if (pthread_create(thread, NULL, mk_rt_start, &start) != 0)
+         return -1;
++    int32 tid = 0;
++    while ((tid = start.tid.load(std::memory_order_acquire)) == 0)
++        sched_yield();
+     // The same priority as the node's control thread, which runs the cycle.
+-    set_thread_priority(get_pthread_thread_id(*thread), B_URGENT_PRIORITY);
++    set_thread_priority(tid, B_URGENT_PRIORITY);
+     return 0;
+ }
+ 
