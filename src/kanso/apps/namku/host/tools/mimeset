@@ -1,0 +1,4 @@
+#!/bin/sh
+# The host has no Registrar mime database. The guest reads the type from
+# the .kanso.rsrc section.
+exit 0
