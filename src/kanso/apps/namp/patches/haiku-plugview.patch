@@ -1,0 +1,109 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4ec5edb..49d9c62 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -191,10 +191,13 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+ set(NAMP_WINDOWS OFF)
+ set(NAMP_MACOS OFF)
+ set(NAMP_LINUX OFF)
++set(NAMP_HAIKU OFF)
+ if(WIN32)
+     set(NAMP_WINDOWS ON)
+ elseif(APPLE)
+     set(NAMP_MACOS ON)
++elseif(HAIKU)
++    set(NAMP_HAIKU ON)
+ else()
+     set(NAMP_LINUX ON)
+ endif()
+diff --git a/core/platform/plugview.h b/core/platform/plugview.h
+index 8b731db..94d4d45 100644
+--- a/core/platform/plugview.h
++++ b/core/platform/plugview.h
+@@ -44,6 +44,8 @@
+ #include "platform/win32plugview.h"
+ #elif SMTG_OS_MACOS
+ #include "platform/macplugview.h"
++#elif defined(NAMP_HAIKU_VIEW)
++#include "platform/haikuplugview.h"
+ #else
+ #include "platform/x11plugview.h"
+ #endif
+@@ -55,6 +57,8 @@ namespace Steinberg
+ using NativePlugView = Win32PlugView;
+ #elif SMTG_OS_MACOS
+ using NativePlugView = MacPlugView;
++#elif defined(NAMP_HAIKU_VIEW)
++using NativePlugView = HaikuCairoPlugView;
+ #else
+ using NativePlugView = X11PlugView;
+ #endif
+diff --git a/products/rations/CMakeLists.txt b/products/rations/CMakeLists.txt
+index 7c42507..3174aa3 100644
+--- a/products/rations/CMakeLists.txt
++++ b/products/rations/CMakeLists.txt
+@@ -437,6 +437,9 @@ elseif(NAMP_MACOS)
+     # that links those is loadable on the build machine and on no other.
+     set(PKG_CONFIG_ARGN --static)
+     pkg_check_modules(CAIRO REQUIRED IMPORTED_TARGET cairo cairo-ft freetype2)
++elseif(NAMP_HAIKU)
++    # Same image surface as Windows. The BView blits it; there is no X11.
++    pkg_check_modules(CAIRO REQUIRED IMPORTED_TARGET cairo cairo-ft freetype2)
+ else()
+     pkg_check_modules(CAIRO REQUIRED IMPORTED_TARGET cairo cairo-ft freetype2 fontconfig)
+     # The editor embeds into the host's X11 window; cairo-xlib paints it.
+@@ -458,6 +461,9 @@ elseif(NAMP_MACOS)
+     # and keeps this list a complete statement of what the window layer needs.
+     set(NAMP_PLATFORM_GUI_LIBS
+         "-framework Cocoa" "-framework CoreGraphics" "-framework CoreFoundation")
++elseif(NAMP_HAIKU)
++    # Imported by the Kanso host cmake. The child view is a BView.
++    set(NAMP_PLATFORM_GUI_LIBS be)
+ else()
+     set(NAMP_PLATFORM_GUI_LIBS PkgConfig::CAIROX11)
+ endif()
+@@ -577,6 +583,15 @@ elseif(NAMP_MACOS)
+         src/platform/macplugview.h
+         src/platform/macplugview.mm
+     )
++elseif(NAMP_HAIKU)
++    if(NOT NAMP_HAIKU_VIEW_DIR OR NOT EXISTS "${NAMP_HAIKU_VIEW_DIR}/platform/haikuplugview.cpp")
++        message(FATAL_ERROR
++            "[Rations] NAMP_HAIKU_VIEW_DIR must point at the Kanso Haiku view sources")
++    endif()
++    set(NAMP_PLATFORM_VIEW_SOURCES
++        ${NAMP_HAIKU_VIEW_DIR}/platform/haikuplugview.h
++        ${NAMP_HAIKU_VIEW_DIR}/platform/haikuplugview.cpp
++    )
+ else()
+     set(NAMP_PLATFORM_VIEW_SOURCES
+         ${NAMP_CORE_DIR}/platform/x11plugview.h
+@@ -748,6 +763,18 @@ if(NAMP_LINUX)
+     message(STATUS "[Rations] bundle binary -> ${RATIONS_LINUX_OUTDIR}")
+ endif()
+ 
++# Kasen loads Contents/<machine>-haiku/<stem>.so. SMTG_HAIKU names that folder.
++if(NAMP_HAIKU)
++    get_target_property(RATIONS_HAIKU_OUTDIR Rations LIBRARY_OUTPUT_DIRECTORY)
++    get_filename_component(RATIONS_HAIKU_ARCH "${RATIONS_HAIKU_OUTDIR}" NAME)
++    if(NOT RATIONS_HAIKU_ARCH STREQUAL "x86_64-haiku")
++        message(FATAL_ERROR
++            "[Rations] the SDK chose architecture folder '${RATIONS_HAIKU_ARCH}', expected "
++            "'x86_64-haiku'. Set HAIKU before the SDK is added so SMTG_HAIKU is on.")
++    endif()
++    message(STATUS "[Rations] bundle binary -> ${RATIONS_HAIKU_OUTDIR}")
++endif()
++
+ # ---------------------------------------------------------------------------
+ # The macOS bundle's Info.plist.
+ #
+@@ -813,6 +840,9 @@ if(NAMP_MACOS)
+     set_target_properties(Rations PROPERTIES OBJCXX_STANDARD 17 OBJCXX_STANDARD_REQUIRED ON)
+ endif()
+ target_include_directories(Rations PRIVATE ${NAMP_PRODUCT_DIR}/src ${NAMP_CORE_INCLUDES})
++if(NAMP_HAIKU)
++    target_include_directories(Rations PRIVATE ${NAMP_HAIKU_VIEW_DIR})
++endif()
+ 
+ target_link_libraries(Rations
+     PRIVATE
