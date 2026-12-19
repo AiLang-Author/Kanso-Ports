@@ -23,10 +23,12 @@ jobs:
       - uses: actions/checkout@v7
       - name: 'Set up HaikuPorter'
         run: |
-          cd .. && git clone https://github.com/haikuports/haikuporter.git --depth=1 && cd haikuports
-          printf 'TREE_PATH="'`pwd`'"\nPACKAGER="Nobody <server@fake>"\nTARGET_ARCHITECTURE="x86"\n' >haikuports.conf
-          wget https://github.com/waddlesplash/haiku-licenses/archive/master.zip && unzip master.zip
-          echo "$(pwd)/../haikuporter" >> $GITHUB_PATH
+          cd "$GITHUB_WORKSPACE/.."
+          git clone https://github.com/haikuports/haikuporter.git --depth=1
+          printf 'TREE_PATH="%s"\nPACKAGER="Nobody <server@fake>"\nTARGET_ARCHITECTURE="x86"\n' "$GITHUB_WORKSPACE" >"$GITHUB_WORKSPACE/haikuports.conf"
+          wget https://github.com/waddlesplash/haiku-licenses/archive/master.zip -O "$GITHUB_WORKSPACE/master.zip"
+          unzip -o "$GITHUB_WORKSPACE/master.zip" -d "$GITHUB_WORKSPACE"
+          echo "$GITHUB_WORKSPACE/../haikuporter" >> "$GITHUB_PATH"
       - name: 'Let HaikuPorter update local repository data'
         run: |
           haikuporter --config=haikuports.conf --licenses=haiku-licenses-master --repository-update --quiet
