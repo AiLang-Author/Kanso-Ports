@@ -8,6 +8,8 @@ This fork, `88a75025b`, still has **2148 recipes** in **1971 ports**. The other 
 
 Every port is one row in `ports-lanes.tsv`.
 
+Ardour is not one of those rows. Its native UI is one program of work, written in `docs/plan/ardour-beapi-ui.md`: the whole GTK editor, including the menus, the piano roll, automation curves, and every dialog. No phase of that program is a release cut.
+
 ## Order of work
 
 1. **haiku-addon.** Close this lane first. The core add-ons already live in the OS tree. The extras HaikuPorts split into the ports tree land in `src/kanso/add-ons` too.
