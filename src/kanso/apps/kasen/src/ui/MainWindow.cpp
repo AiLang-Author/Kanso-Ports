@@ -2,6 +2,7 @@
 
 #include <Alert.h>
 #include <Application.h>
+#include <Directory.h>
 #include <Entry.h>
 #include <FilePanel.h>
 #include <InterfaceDefs.h>
@@ -220,6 +221,32 @@ public:
     }
 };
 
+// A file (or a folder of files) dropped on any view of this window. Tracker
+// delivers B_SIMPLE_DATA with entry_refs. The open panel's B_REFS_RECEIVED is
+// not a drop, so it still reaches MessageReceived once and is not loaded twice.
+class AudioDropFilter : public BMessageFilter
+{
+public:
+    AudioDropFilter() : BMessageFilter(B_DROPPED_DELIVERY, B_ANY_SOURCE)
+    {
+    }
+
+    filter_result Filter(BMessage *message, BHandler **target) override
+    {
+        (void)target;
+        if (message->what != B_SIMPLE_DATA && message->what != B_REFS_RECEIVED)
+            return B_DISPATCH_MESSAGE;
+        entry_ref ref;
+        if (message->FindRef("refs", &ref) != B_OK)
+            return B_DISPATCH_MESSAGE;
+        BMessage load(B_REFS_RECEIVED);
+        for (int32 i = 0; message->FindRef("refs", i, &ref) == B_OK; i++)
+            load.AddRef("refs", &ref);
+        Looper()->PostMessage(&load);
+        return B_SKIP_MESSAGE;
+    }
+};
+
 // Clicking anywhere that is not the focused text field releases that field's
 // focus and selection — window-wide, so a stuck BPM/timesig entry can't
 // swallow the transport keys.
@@ -303,6 +330,7 @@ MainWindow::MainWindow(JackDawProject *project)
 
     AddCommonFilter(new TransportKeyFilter());
     AddCommonFilter(new FocusReleaseFilter());
+    AddCommonFilter(new AudioDropFilter());
 
     // Diagnostic switch: KASEN_NO_TICK=1 disables the periodic UI refresh,
     // to isolate whether the 30 Hz redraw traffic is implicated in xruns.
@@ -690,31 +718,63 @@ void MainWindow::LoadFileAsTrack(const char *path)
 {
     if (!path || !*path)
         return;
-    GError *err = NULL;
-    AudioClip *clip = audio_clip_new(path, &err);
-    if (!clip) {
-        BString msg("Could not load audio file:\n");
-        msg << (err ? err->message : path);
-        if (err)
-            g_error_free(err);
-        (new BAlert("Load error", msg.String(), "OK", NULL, NULL, B_WIDTH_AS_USUAL, B_STOP_ALERT))
-            ->Go();
-        return;
-    }
 
-    // Name the track after the file's leaf. Engine first (allocates the slot +
-    // playback ringbuffers) so views build against a fully-wired track.
-    BPath bp(path);
-    JackDawTrack *t = jackdaw_track_new(bp.Leaf(), NULL);
-    if (jackdaw_engine_add_track(t)) {
-        audio_clip_free(clip);
+    // One file onto a new track at the start. report is false while walking a
+    // dropped folder, so a sidecar that is not audio does not raise an alert.
+    auto loadOne = [this](const char *one, bool report) -> bool {
+        GError *err = NULL;
+        AudioClip *clip = audio_clip_new(one, &err);
+        if (!clip) {
+            if (report) {
+                BString msg("Could not load audio file:\n");
+                msg << (err ? err->message : one);
+                (new BAlert("Load error", msg.String(), "OK", NULL, NULL, B_WIDTH_AS_USUAL,
+                            B_STOP_ALERT))
+                    ->Go();
+            }
+            if (err)
+                g_error_free(err);
+            return false;
+        }
+
+        // Name the track after the file's leaf. Engine first (allocates the slot +
+        // playback ringbuffers) so views build against a fully-wired track.
+        BPath bp(one);
+        JackDawTrack *t = jackdaw_track_new(bp.Leaf(), NULL);
+        if (jackdaw_engine_add_track(t)) {
+            audio_clip_free(clip);
+            g_object_unref(t);
+            return false;
+        }
+        jackdaw_track_place_clip(t, clip, 0); // consumes the clip reference
+        jackdaw_project_add_track(m_project, t);
+        jackdaw_project_select_single(m_project, t);
         g_object_unref(t);
+        return true;
+    };
+
+    BEntry entry(path, true);
+    if (entry.InitCheck() == B_OK && entry.IsDirectory()) {
+        BDirectory dir(&entry);
+        BEntry child;
+        int loaded = 0;
+        while (dir.GetNextEntry(&child, true) == B_OK) {
+            if (child.IsDirectory())
+                continue;
+            BPath childPath;
+            if (child.GetPath(&childPath) == B_OK && loadOne(childPath.Path(), false))
+                loaded++;
+        }
+        if (loaded == 0) {
+            BString msg("That folder has no audio Kasen can read:\n");
+            msg << path;
+            (new BAlert("Load error", msg.String(), "OK", NULL, NULL, B_WIDTH_AS_USUAL,
+                        B_STOP_ALERT))
+                ->Go();
+        }
         return;
     }
-    jackdaw_track_place_clip(t, clip, 0); // consumes the clip reference
-    jackdaw_project_add_track(m_project, t);
-    jackdaw_project_select_single(m_project, t);
-    g_object_unref(t);
+    loadOne(path, true);
 }
 
 // ---- Project save / load ---------------------------------------------------
